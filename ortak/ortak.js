@@ -191,3 +191,6 @@ const Skor = (() => {
     },
   };
 })();
+
+// İnternetsiz oynama (sw.js); yalnızca https'te ya da localhost'ta çalışır
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
