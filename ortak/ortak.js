@@ -5,6 +5,14 @@ const Kayit = (() => {
   try {
     veri = { ...veri, ...JSON.parse(localStorage.getItem(ANAHTAR) || '{}') };
   } catch { /* kayıt okunamazsa baştan başla */ }
+  // Skor tablosu sıfırlandığında SIFIR bir artırılır: her cihaz eski puanları ve oyuncu adını bir kez siler.
+  // Açılan bölümler, yıldızlar, karakter ve müzik seçimi kalır.
+  const SIFIR = 1;
+  if (veri.sifir !== SIFIR) {
+    for (const k of ['skorlar', 'oyuncu', 'dunya', 'profil']) delete veri[k];
+    veri.sifir = SIFIR;
+    try { localStorage.setItem(ANAHTAR, JSON.stringify(veri)); } catch { /* gizli sekme */ }
+  }
   // Misafirin adı seçilen dildedir: dil değişince eskisi ("Guest" / "Misafir") puanlarıyla birlikte yenisine geçer
   {
     const yeni = T('Misafir', 'Guest'), eski = T('Guest', 'Misafir');
