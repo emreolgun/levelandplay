@@ -7,13 +7,16 @@
   };
   const CIP = [['🥁', 'Güm', 'Boom'], ['👏', 'Şak', 'Clap'], ['✨', 'Zil', 'Hi-hat'], ['🪘', 'Tom', 'Tom'], ['🔊', 'Derin', 'Deep'], ['🦘', 'Zıpzıp', 'Hop'], ['⚙️', 'Motor', 'Motor'], ['🛝', 'Kaydırak', 'Slide'],
     ['🎹', 'Piyano', 'Piano'], ['🎮', 'Piksel', 'Pixel'], ['🪈', 'Flüt', 'Flute'], ['🎸', 'Gitar', 'Guitar'], ['⚡', 'Lazer', 'Laser'], ['🫧', 'Balon', 'Bubble'], ['🌬️', 'Rüzgâr', 'Wind'], ['📡', 'Radar', 'Radar'],
-    ['👻', 'Uuu', 'Ooh'], ['😮', 'Aaa', 'Aah'], ['📣', 'Hey!', 'Hey!'], ['🎤', 'Dumda', 'Dum-da']].map(([simge, tr, en]) => ({ simge, ad: T(tr, en) }));
+    ['👻', 'Uuu', 'Ooh'], ['😮', 'Aaa', 'Aah'], ['📣', 'Hey!', 'Hey!'], ['🎤', 'Dumda', 'Dum-da'],
+    ['🔔', 'Çan', 'Bell'], ['🧂', 'Tuzluk', 'Shaker'], ['🐸', 'Kurbağa', 'Frog'], ['🎺', 'Tuba', 'Tuba'], ['🎻', 'Keman', 'Violin'], ['🦴', 'Kemik', 'Bones'], ['🚨', 'Siren', 'Siren'], ['💿', 'Plak', 'Scratch'], ['🐱', 'Miyav', 'Meow'], ['🤖', 'Bip bop', 'Bip-bop']].map(([simge, tr, en]) => ({ simge, ad: T(tr, en) }));
   const DUNYA = [{ ad: T('Neon Şehir', 'Neon City'), simge: '🌃', renk: ['#14083c', '#ff4fd8', '#2ee6d0'] }, { ad: T('Derin Uzay', 'Deep Space'), simge: '🪐', renk: ['#04142e', '#8f7bff', '#ffe14d'] }, { ad: T('Lav Partisi', 'Lava Party'), simge: '🌋', renk: ['#2a0717', '#ff7a3d', '#ffd02e'] }];
   const GIZLI = [
     { ad: T('Gece Treni', 'Night Train'), ipucu: T('Güm güm kalkar, zili çalar; yolu derin, gitarı yanında.', 'It goes boom, rings its hi-hat, rides deep and brings a guitar.') },
     { ad: T('Orman Şenliği', 'Jungle Party'), ipucu: T('Tom çalar, kaydıraktan kayar, balon patlatır, “dumda” der.', 'It plays the tom, goes down a slide, pops a bubble and says “dum-da”.') },
     { ad: T('Hayalet Gemi', 'Ghost Ship'), ipucu: T('Rüzgârla gider, radarda görünür. Flüt çalan “uuu” diyor.', 'The wind moves it, the radar sees it. A flute plays and someone says “ooh”.') },
     { ad: T('Robot Maçı', 'Robot Match'), ipucu: T('Seyirci alkışlar, “hey!” diye bağırır. Motor çalışır, lazer parlar.', 'Fans clap and shout “hey!”. The motor runs and the laser shines.') },
+    { ad: T('Çiftlik Diskosu', 'Farm Disco'), ipucu: T('Çan çalar, kurbağa vıraklar, kedi miyavlar. Kemancı da gelmiş!', 'A bell rings, a frog sings, a cat says meow. The violin player is here, too!') },
+    { ad: T('Uzaylı Polis', 'Alien Police'), ipucu: T('Siren çalar, plak döner. Kemikler tıkırdar, robot “bip bop” der.', 'The siren is on and the DJ makes a scratch. Bones click and a robot says “bip-bop”.') },
   ];
   const t = { s: null, dunya: 0, sira: 0, ne: 0, kuyruk: [], saat: 0, parla: [0, 0, 0, 0, 0, 0], vurus: 0, hedef: false, secCip: -1, secRobot: -1, sov: 0, kay: null, cal: null, bekle: false };
 
@@ -27,7 +30,7 @@
       [T('↔️ Artık yer de önemli: robotu sürükleyip yerini değiştir.', '↔️ Now the place matters: drag a robot to move it.')],
       [T('🅰️🅱️ Her çipin iki ritmi var. Robotun altındaki A/B düğmesiyle değiştir.', '🅰️🅱️ Every chip has two beats. Change them with the A/B button.'), T('🟡 Sarı ışık: çip doğru, ritim yanlış.', '🟡 Yellow light: right chip, wrong beat.')],
       [T('🎪 Daha çok çip, daha çok istek!', '🎪 More chips and more wishes!')], [T('🌙 Uzun istek listesi. Önce kesin olanları bul.', '🌙 A long list of wishes. Start with the easy ones.')],
-      [T('🕵️ Dört ses birden. Her seferinde tek bir sese odaklan.', '🕵️ Four sounds together. Listen to one sound at a time.')], [T('🌍 20 çipin hepsi sahnede. Bir turda renkler de gizli!', '🌍 All 20 chips are here. In one round, the colors are hidden!')],
+      [T('🕵️ Dört ses birden. Her seferinde tek bir sese odaklan.', '🕵️ Four sounds together. Listen to one sound at a time.')], [T('🌍 30 çipin hepsi sahnede. Bir turda renkler de gizli!', '🌍 All 30 chips are here. In one round, the colors are hidden!')],
     ][n - 1],
     ekran(a) { kutu.hidden = !a; birak(); },
     basla(n) { t.s = M.yeni(n); t.dunya = n ? (n - 1) % 3 : A.kayit.dunya || 0; t.sira = 0; t.sov = 0; t.cal = null; t.kay = null; t.acilan = -1; t.bekle = false; turKur(); },
@@ -210,7 +213,7 @@
   // Taban (0,0), boy yaklaşık 170. Aile gövdeyi, çip yüzü ve aksesuarı belirler.
   function robot(c, i, q, saat, p, karanlik, gizli, v) {
     c.lineCap = c.lineJoin = 'round';
-    const a = q ? M.aile(q.c) : null, renk = a && !(karanlik && gizli) ? AILE[a].renk : '#6d78ad', k = q ? q.c % 4 : 0;
+    const a = q ? M.aile(q.c) : null, renk = a && !(karanlik && gizli) ? AILE[a].renk : '#6d78ad', k = q ? M.kacinci(q.c) : 0;
     c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(0, 0, 40, 7, 0, 0, 7); c.fill();
     if (!q) {                                                          // uyuyan robot
       c.globalAlpha = 0.75; c.strokeStyle = '#6d78ad'; c.fillStyle = '#141a3c'; c.lineWidth = 3; c.setLineDash([7, 7]); c.beginPath(); c.roundRect(-28, -72, 56, 58, 14); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-25, -124, 50, 42, 14); c.fill(); c.stroke(); c.setLineDash([]);
@@ -230,7 +233,7 @@
       c.fillStyle = koyu;
       if (a === 'davul') { c.beginPath(); c.ellipse(0, -46, 20, 20, 0, 0, 7); c.fill(); c.fillStyle = renk; c.beginPath(); c.arc(0, -46, 9 + p * 8, 0, 7); c.fill(); }
       else if (a === 'bas') { c.beginPath(); c.arc(0, -45, 23, 0, 7); c.fill(); c.strokeStyle = renk; c.beginPath(); c.arc(0, -45, 11 + p * 8, 0, 7); c.stroke(); c.fillStyle = renk; c.beginPath(); c.arc(0, -45, 5, 0, 7); c.fill(); }
-      else if (a === 'ezgi') { c.fillRect(-20, -60, 40, 28); for (let n = 0; n < 5; n++) { c.fillStyle = p > 0.3 && n === k ? renk : '#fff'; c.fillRect(-18 + n * 7.4, -58, 6, 24); } }
+      else if (a === 'ezgi') { c.fillRect(-20, -60, 40, 28); for (let n = 0; n < 5; n++) { c.fillStyle = p > 0.3 && n === k % 5 ? renk : '#fff'; c.fillRect(-18 + n * 7.4, -58, 6, 24); } }
       else if (a === 'sinyal') { c.beginPath(); c.roundRect(-19, -62, 38, 32, 6); c.fill(); c.strokeStyle = renk; c.lineWidth = 3; c.beginPath(); for (let x = -16; x <= 16; x += 2) c.lineTo(x, -46 + Math.sin(x * 0.45 + saat * 7) * (3 + p * 9)); c.stroke(); }
       else { for (let n = -1; n <= 1; n++) { c.beginPath(); const b = 8 + p * 16 * (n ? 0.6 : 1); c.roundRect(n * 12 - 4, -46 - b / 2, 8, b, 4); c.fill(); } }
     }
@@ -246,7 +249,7 @@
     if (karanlik) { c.fillStyle = renk; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 34px system-ui'; c.fillText('?', 0, -24); return; }
     // ekran yüz: göz biçimi çipe göre, ağız sesle açılır
     c.fillStyle = '#0b1026'; c.beginPath(); c.roundRect(-22, -41, 44, 33, 11); c.fill(); c.fillStyle = c.strokeStyle = renk; c.lineWidth = 3.5;
-    for (const x of [-10, 10]) { c.beginPath(); if (k === 0) { c.arc(x, -30, 4.5, 0, 7); c.fill(); } else if (k === 1) { c.arc(x, -28, 5, Math.PI, 0); c.stroke(); } else if (k === 2) { c.fillRect(x - 5, -33, 10, 6); } else { c.moveTo(x - 4, -34); c.lineTo(x + (x < 0 ? 4 : -4), -30); c.lineTo(x - 4, -26); if (x > 0) { c.beginPath(); c.moveTo(x + 4, -34); c.lineTo(x - 4, -30); c.lineTo(x + 4, -26); } c.stroke(); } }
+    for (const x of [-10, 10]) { c.beginPath(); if (k === 0) { c.arc(x, -30, 4.5, 0, 7); c.fill(); } else if (k === 1) { c.arc(x, -28, 5, Math.PI, 0); c.stroke(); } else if (k === 2) { c.fillRect(x - 5, -33, 10, 6); } else if (k === 4) { c.arc(x, -30, 5, 0, 7); c.stroke(); } else if (k === 5) { c.moveTo(x, -36); c.lineTo(x + 5, -30); c.lineTo(x, -24); c.lineTo(x - 5, -30); c.fill(); } else { c.moveTo(x - 4, -34); c.lineTo(x + (x < 0 ? 4 : -4), -30); c.lineTo(x - 4, -26); if (x > 0) { c.beginPath(); c.moveTo(x + 4, -34); c.lineTo(x - 4, -30); c.lineTo(x + 4, -26); } c.stroke(); } }
     c.beginPath(); c.ellipse(0, -16, a === 'ses' ? 6 + p * 4 : 8, 1.6 + p * (a === 'ses' ? 7 : 4), 0, 0, 7); c.fill();
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '20px system-ui'; c.fillText(CIP[q.c].simge, 30, 2);   // takılı çip
     if (q.b) { c.fillStyle = '#ffb300'; c.beginPath(); c.arc(-31, 2, 10, 0, 7); c.fill(); c.fillStyle = '#0b1026'; c.font = '900 14px system-ui'; c.fillText('B', -31, 3); }

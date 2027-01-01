@@ -1,22 +1,26 @@
 // Çip Ekibi kuralları (ekransız, sessiz). 6 robot, her çip bir kez takılır. Robotun ritmi A ya da B olabilir.
 const CipMotor = (() => {
   const AILE = ['davul', 'bas', 'ezgi', 'sinyal', 'ses'], ROBOT = 6, HAK = 4, IPUCU = 2;
-  const CIP = ['kik', 'alkis', 'zil', 'tom', 'derin', 'zipzip', 'robobas', 'kaydirak', 'piyano', 'arp', 'flut', 'gitar', 'lazer', 'balon', 'ruzgar', 'radar', 'uu', 'aa', 'hey', 'dumda']
-    .map((id, i) => ({ id, no: i, aile: AILE[i >> 2] }));
-  const aile = c => AILE[c >> 2];
+  // İlk 20 çip aile aile dörder, sonradan eklenen 10 çip ikişer. Numaralar değişmez: kayıtlı şarkılar onları kullanır.
+  const aileNo = c => (c < 20 ? c >> 2 : (c - 20) >> 1), aile = c => AILE[aileNo(c)];
+  const kacinci = c => (c < 20 ? c % 4 : 4 + c % 2);                  // ailesinin kaçıncı çipi (0-5)
+  const CIP = ['kik', 'alkis', 'zil', 'tom', 'derin', 'zipzip', 'robobas', 'kaydirak', 'piyano', 'arp', 'flut', 'gitar', 'lazer', 'balon', 'ruzgar', 'radar', 'uu', 'aa', 'hey', 'dumda',
+    'can', 'tuzluk', 'kurbaga', 'tuba', 'keman', 'ksilofon', 'siren', 'plak', 'miyav', 'bipbop'].map((id, no) => ({ id, no, aile: aile(no) }));
+  // n çiplik raf, aileler yan yana
+  const rafYap = n => [...Array(20).keys(), 20, 22, 24, 26, 28, 21, 23, 25, 27, 29].slice(0, n).sort((a, b) => aileNo(a) - aileNo(b) || a - b);
   // cip: raftaki çipler, ritim: A/B açık mı, tur: [tür, sayı, renkler gizli mi]
   const BOLUM = [
-    { cip: [0, 1, 4, 8, 12, 16], tur: [['istek', 2], ['dinle', 2], ['istek', 3]] },
-    { cip: [0, 1, 2, 4, 5, 8, 12, 16], tur: [['istek', 3], ['dinle', 2], ['dinle', 3]] },
-    { cip: [0, 1, 2, 4, 5, 8, 9, 12, 16, 17], tur: [['istek', 4], ['dinle', 3], ['istek', 4]] },
-    { cip: [0, 1, 2, 4, 6, 8, 9, 13, 16, 18], ritim: true, tur: [['istek', 4], ['dinle', 2], ['dinle', 3]] },
-    { cip: [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 16, 17], ritim: true, tur: [['istek', 5], ['dinle', 3], ['dinle', 4]] },
-    { cip: [0, 1, 2, 3, 4, 5, 6, 8, 10, 11, 13, 15, 16, 18], ritim: true, tur: [['istek', 5], ['dinle', 4], ['istek', 6]] },
-    { cip: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 19], ritim: true, tur: [['dinle', 4], ['istek', 6], ['dinle', 4]] },
-    { cip: CIP.map(c => c.no), ritim: true, tur: [['istek', 6], ['dinle', 4, true], ['dinle', 5]] },
+    { cip: rafYap(20), tur: [['istek', 2], ['dinle', 2], ['istek', 3]] },
+    { cip: rafYap(20), tur: [['istek', 3], ['dinle', 2], ['dinle', 3]] },
+    { cip: rafYap(22), tur: [['istek', 4], ['dinle', 3], ['istek', 4]] },
+    { cip: rafYap(24), ritim: true, tur: [['istek', 4], ['dinle', 2], ['dinle', 3]] },
+    { cip: rafYap(25), ritim: true, tur: [['istek', 5], ['dinle', 3], ['dinle', 4]] },
+    { cip: rafYap(27), ritim: true, tur: [['istek', 5], ['dinle', 4], ['istek', 6]] },
+    { cip: rafYap(30), ritim: true, tur: [['dinle', 4], ['istek', 6], ['dinle', 4]] },
+    { cip: rafYap(30), ritim: true, tur: [['istek', 6], ['dinle', 4, true], ['dinle', 5]] },
   ];
   // Serbest sahnedeki gizli şovlar: bu çipler birlikte çalınca açılır
-  const GIZLI = [[0, 2, 4, 11], [3, 7, 13, 19], [10, 14, 15, 16], [1, 6, 12, 18]];
+  const GIZLI = [[0, 2, 4, 11], [3, 7, 13, 19], [10, 14, 15, 16], [1, 6, 12, 18], [20, 22, 24, 28], [25, 26, 27, 29]];
 
   const bos = () => Array.from({ length: ROBOT }, () => null);
   const karis = (d, r) => { d = [...d]; for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; };
@@ -57,7 +61,7 @@ const CipMotor = (() => {
     return { tur: 'dinle', hedef: sec, gizli: !!gizli, hak: HAK };
   }
   function yeni(no, r = Math.random) {
-    const b = no ? BOLUM[no - 1] : { cip: CIP.map(c => c.no), ritim: true, tur: [] };
+    const b = no ? BOLUM[no - 1] : { cip: rafYap(30), ritim: true, tur: [] };
     const s = { no, b, r, robot: bos(), tur: -1, hata: 0, ipucu: IPUCU, sure: 0, durum: 'oyun', sonuc: null };
     if (no) turGec(s);
     return s;
@@ -97,6 +101,6 @@ const CipMotor = (() => {
   const yildiz = s => (ceza(s) <= 1 ? 3 : ceza(s) <= 4 ? 2 : 1);
   const puan = s => Math.max(200, Math.round(1000 - s.hata * 60 - (IPUCU - s.ipucu) * 80 - Math.min(200, Math.max(0, s.sure - 180) / 2)));
   const gizliBul = rb => GIZLI.findIndex(g => g.every(c => rb.some(q => q && q.c === c)));
-  return { AILE, CIP, BOLUM, GIZLI, ROBOT, HAK, IPUCU, aile, bos, uyar, yeni, turGec, takili, tak, cikar, degis, ritim, istekTamam, kontrol, ipucuVer, yildiz, puan, gizliBul };
+  return { AILE, CIP, BOLUM, GIZLI, ROBOT, HAK, IPUCU, aile, kacinci, bos, uyar, yeni, turGec, takili, tak, cikar, degis, ritim, istekTamam, kontrol, ipucuVer, yildiz, puan, gizliBul };
 })();
 if (typeof module !== 'undefined') module.exports = CipMotor;
