@@ -5,6 +5,14 @@ const Kayit = (() => {
   try {
     veri = { ...veri, ...JSON.parse(localStorage.getItem(ANAHTAR) || '{}') };
   } catch { /* kayıt okunamazsa baştan başla */ }
+  // Misafirin adı seçilen dildedir: dil değişince eskisi ("Guest" / "Misafir") puanlarıyla birlikte yenisine geçer
+  {
+    const yeni = T('Misafir', 'Guest'), eski = T('Guest', 'Misafir');
+    if ([yeni, eski].includes(veri.oyuncu)) delete veri.oyuncu;
+    const s = veri.skorlar;
+    if (s && Object.hasOwn(s, eski)) { const b = { ...s[yeni] }; for (const [no, p] of Object.entries(s[eski])) b[no] = Math.max(b[no] || 0, p); s[yeni] = b; delete s[eski]; }
+    if (veri.dunya && Object.hasOwn(veri.dunya, eski)) { veri.dunya[yeni] = veri.dunya[yeni] || veri.dunya[eski]; delete veri.dunya[eski]; }
+  }
   // Oyuncu isim koymadıysa kullanılan genel adlar
   const VARSAYILAN = { karamel: T('Kahraman', 'Hero'), paytak: T('Yardımcı', 'Helper'), yeti: T('Yaramaz', 'Troublemaker') };
   const temizle = ad => String(ad || '').replace(/[^\p{L}\p{N} '-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14);
@@ -15,7 +23,9 @@ const Kayit = (() => {
     ad: k => temizle((veri.adlar || {})[k]) || VARSAYILAN[k],
     adVar: k => !!temizle((veri.adlar || {})[k]),
     adKoy(k, ad) { veri.adlar = { ...veri.adlar, [k]: temizle(ad) }; this.sakla(); },
-    oyuncu: () => temizle(veri.oyuncu),
+    // Bütün oyunlardaki ad: profil varsa onun adı, yoksa misafir
+    misafir: () => temizle(veri.oyuncu) || T('Misafir', 'Guest'),
+    oyuncu() { return veri.profil ? veri.profil.ad : this.misafir(); },
     oyuncuKoy(ad) { veri.oyuncu = temizle(ad) || T('Misafir', 'Guest'); this.sakla(); },
     sakla() {
       try { localStorage.setItem(ANAHTAR, JSON.stringify(veri)); } catch { /* gizli sekme */ }
@@ -177,7 +187,7 @@ const Skor = (() => {
       hepsi[oyuncu] = b;
       Kayit.sakla();
       istek({ oyuncu, bolumler: b });
-      if (typeof Dunya !== 'undefined') Dunya.gonder(oyuncu);
+      if (typeof Dunya !== 'undefined') Dunya.gonder();
       return rekor;
     },
     async liste() {

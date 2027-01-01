@@ -17,7 +17,6 @@ const Tek = {
     const skorTablosu = () => { ekran(false); Pano.skorTablosu(menu); }, isimSor = () => { ekran(false); Pano.isimSor(menu); };
 
     function menu() {
-      if (!Kayit.oyuncu()) { isimSor(); return; }
       ekran(false); tur++; sonra = [];
       const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
       const satirlar = O.adlar.map((ad, i) => {
@@ -27,7 +26,7 @@ const Tek = {
       }).join('');
       if (O.ek) dugmeler.ek = () => basla(0);                           // bölümsüz, serbest oyun (bölüm no 0)
       pano(`<h1>${O.simge} ${O.baslik}</h1><p>${O.anlat}</p>
-        <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button><button class="dugme sade" id="skor">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button></div>
+        <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button><button class="dugme sade" id="skor">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button></div>
         ${O.ek ? `<p><button class="dugme" id="ek">${O.ek}</button></p>` : ''}<div class="bolumler">${satirlar}</div><a class="dugme sade" href="index.html">${T('Ana menü', 'Main menu')}</a>`, dugmeler);
     }
     function tanit(n) {

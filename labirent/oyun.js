@@ -44,7 +44,6 @@
   const isimSor = () => { oyunEkrani(false); Pano.isimSor(menu); };
 
   function menu() {
-    if (!Kayit.oyuncu()) { isimSor(); return; }
     oyunEkrani(false);
     const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
     const kutular = BOLUMLER.map((q, i) => {
@@ -55,7 +54,7 @@
     pano(`<h1>${T(`Buz Kaçışı`, `Ice Escape`)}</h1>
       <p>${T(`Uykucu ${ad('yeti')} öyle bir horladı ki her yer buz tuttu! Yavrular buzun içinde kaldı. ${ad('karamel')} kayarak onları kurtarsın.`, `Sleepy ${ad('yeti')} snored very loudly and now everything is ice! The babies are in the ice. Slide with ${ad('karamel')} and save them!`)}</p>
       <p>${T(`Yön düğmelerine bas ya da <b>parmağını kaydır.</b>`, `Press the arrow buttons or <b>swipe.</b>`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>
+      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
       <button class="dugme sade" id="skor">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button></div>
       <div class="kutular">${kutular}</div>
       <a class="dugme sade" href="index.html">${T(`Ana menü`, `Main menu`)}</a>`, dugmeler);

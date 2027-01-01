@@ -45,7 +45,6 @@
   const acikBolum = n => n <= kayit.acik;
 
   function menu() {
-    if (!Kayit.oyuncu()) { isimSor(); return; }
     oyunEkrani(false);
     o = acilis = null;
     const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
@@ -56,7 +55,7 @@
     }).join('');
     pano(`<h1>${T('Şifre Kırıcı', 'Code Breaker')}</h1>
       <p>${T(`Uykucu ${ad('yeti')} uyurgezer oldu ve bütün hediyeleri kilitledi! Uyanınca şifreleri unuttu. Kilitleri açabilir misin?`, `Sleepy ${ad('yeti')} walked in a dream and locked all the gifts! Now the codes are lost. Can you open the locks?`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>
+      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
       <button class="dugme sade" id="skor">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button></div>
       <div class="kutular">${kutular}</div>
       ${kayit.raf.length ? `<p><b>${T('Bulduğun hediyeler', 'Your gifts')}: ${kayit.raf.length}/${HEDIYELER.length}</b></p><div id="raf">${kayit.raf.map(i => `<span>${HEDIYELER[i] || ''}</span>`).join('')}</div>` : ''}

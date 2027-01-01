@@ -42,7 +42,6 @@
   const skorTablosu = () => { gostergeGoster(false); Pano.skorTablosu(menu); };
 
   function menu() {
-    if (!Kayit.oyuncu()) { isimSor(); return; }
     gostergeGoster(false);
     const satirlar = M.BOLUMLER.map((b, i) => {
       const no = i + 1, acik = no <= kayit.acik;
@@ -56,7 +55,7 @@
     pano(`<h1>${T(`Çatı Koşusu`, `Roof Runner`)}</h1>
       <p>${T(`Uykucu ${ad('yeti')} gürültüye kızdı, her şeyi karıştırdı! ${ad('karamel')} çatılarda koşsun, görevleri yapın, yılbaşını kurtarın.`, `Sleepy ${ad('yeti')} could not sleep and made a big mess! Run on the roofs with ${ad('karamel')}. Finish the missions and save New Year!`)}</p>
       <p>${T(`<b>Dokun:</b> zıpla. <b>Havada bir daha dokun:</b> bir kez daha zıpla.`, `<b>Tap:</b> jump. <b>Tap again in the air:</b> jump again.`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>
+      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
       <button class="dugme sade" id="skor">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button></div>
       <div class="bolumler">${satirlar}</div>
       <a class="dugme sade" href="index.html">${T(`Ana menü`, `Main menu`)}</a>`, dugmeler);

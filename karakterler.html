@@ -33,11 +33,13 @@
   .muzik button { padding: 14px 8px; }
   .muzik b { display: block; font-size: 2rem; }
   .alt { margin-top: 32px; text-align: center; }
+  .evSabit { position: fixed; z-index: 2; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); background: #28325f; border: 2px solid var(--vurgu); text-decoration: none; }
 </style>
 </head>
 <body>
+<a class="rozet evSabit" href="index.html" aria-label="Ana sayfa" data-en-label="Home">🏠</a>
 <main>
-  <h1 data-en="Characters and music">Karakter ve müzik</h1>
+  <h1 style="padding-right:64px" data-en="Characters and music">Karakter ve müzik</h1>
   <p data-en="Tap the one you like, then give it a name.">Beğendiğine dokun, ismini de sen koy.</p>
   <div id="liste"></div>
   <div id="bahar" hidden><h2 data-en="Spring hats">İlkbahar şapkası</h2><div class="isimler"></div></div>

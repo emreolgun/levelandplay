@@ -47,7 +47,6 @@
   const isimSor = () => { oyunEkrani(false); Pano.isimSor(menu); };
 
   function menu() {
-    if (!Kayit.oyuncu()) { isimSor(); return; }
     oyunEkrani(false);
     const dugmeler = { oyuncu: isimSor, skor: skorTablosu, serbest: serbestMenu };
     const kutular = BOLUMLER.map((q, i) => {
@@ -57,7 +56,7 @@
     }).join('');
     pano(`<h1>${T(`Ağaç Stüdyosu`, `Tree Studio`)}</h1>
       <p>${T(`Uykucu ${ad('yeti')} öyle bir hapşırdı ki köydeki ağaçların bütün süsleri uçtu! Her komşunun bir dileği var. Ağaçları yeniden süsle.`, `Sleepy ${ad('yeti')} sneezed and all the toys flew off the trees! Everyone in the village has a wish. Can you help?`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>
+      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
       <button class="dugme sade" id="skor">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button></div>
       <div class="kutular">${kutular}</div>
       <div class="dugmeler"><button class="dugme" id="serbest">${T(`🎨 Kendi ağacın`, `🎨 Your own tree`)}</button>

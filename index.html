@@ -28,7 +28,7 @@
   .ust { position: absolute; inset: 0 0 auto; padding: 16px max(16px, env(safe-area-inset-left)); display: flex; justify-content: flex-end; }
   .ust { gap: 8px; }
   .ust .bosluk { flex: 1; }
-  @media (max-width: 480px) { .ust .rozet { padding: 6px 10px; font-size: .95rem; } }
+  @media (max-width: 480px) { .ust .uzun { display: none; } .ust .rozet { white-space: nowrap; padding: 6px 10px; font-size: .95rem; } }
   .ust a { color: inherit; text-decoration: none; }
   .marka { position: absolute; left: 0; right: 0; top: clamp(58px, 7vh, 76px); text-align: center; color: var(--baslik); }
   /* Logo ortak/logo.js içinde çizilir */
@@ -44,11 +44,15 @@
   main { position: relative; margin-top: -26px; border-radius: 26px 26px 0 0; background: #0e1430; color: #eef2ff; padding: 28px max(16px, env(safe-area-inset-left)) 48px; }
   section { max-width: 980px; margin: 0 auto 30px; }
   #uygulama { display: flex; align-items: center; gap: 14px; max-width: 980px; margin: 0 auto 26px; padding: 12px 14px; border: 2px solid var(--cizgi); border-radius: 18px; background: var(--kutu); }
+  #profilKart { display: flex; align-items: center; gap: 14px; max-width: 980px; margin: 0 auto 14px; padding: 12px 14px 14px; border: 2px solid var(--vurgu); border-radius: 18px; background: #14403f; }
+  #profilKart p { flex: 1; line-height: 1.25; } #profilKart b { display: block; font-size: 1.15rem; }
+  #profilDugme { color: inherit; min-width: 0; max-width: 56vw; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .baslikSira { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; } .baslikSira h2 { margin: 0; } #skorAc { color: #fff; background: var(--kutu); }
   #uygulama[hidden] { display: none; }
   #uygulama img { width: 52px; height: 52px; border-radius: 13px; }
   #uygulama p { flex: 1; margin: 0; line-height: 1.25; }
   #uygulama b { display: block; font-size: 1.1rem; }
-  #uygulama small { font-size: .95rem; }
+  #uygulama small, #profilKart small { font-size: .95rem; }
   #uygKapat { min-width: 44px; min-height: 48px; background: none; color: #fff; font-size: 1.1rem; }
   .uygAnlat { width: min(92vw, 440px); padding: 24px; border: 2px solid var(--cizgi); border-radius: 22px; background: var(--pano); color: #eef2ff; text-align: center; }
   .uygAnlat::backdrop { background: rgba(5, 8, 25, .75); }
@@ -70,16 +74,17 @@
 <body>
 <header>
   <canvas id="sahne" role="img" aria-label="Mevsim manzarası" data-en-label="A picture of the season"></canvas>
-  <div class="ust"><a class="rozet" href="karakterler.html" data-en="🎨 Characters">🎨 Karakter ve müzik</a><span class="bosluk"></span><button class="rozet" id="dil"></button><span class="rozet">⭐ <span id="yildiz">0</span></span></div>
+  <div class="ust"><a class="rozet" href="karakterler.html" aria-label="Karakter ve müzik" data-en-label="Characters and music" data-en="🎨 <span class='uzun'>Characters</span>">🎨 <span class="uzun">Karakter ve müzik</span></a><span class="bosluk"></span><button class="rozet" id="dil"></button><button class="rozet" id="profilDugme"></button></div>
   <div class="marka">
     <h1 class="logo" id="logo" role="img" aria-label="Level and Play"></h1>
     <p data-en="Play alone, together or with your family!">Tek başına, birlikte ya da ailece oyna!</p>
   </div>
 </header>
 <main>
+  <aside id="profilKart" hidden><p><b data-en="One name for all the games">Bütün oyunlarda tek ad</b><small data-en="Make your profile and join the scoreboard.">Profilini oluştur, skor tablosuna gir.</small></p><button class="dugme" id="profilAc" data-en="Start">Oluştur</button></aside>
   <aside id="uygulama" hidden></aside>
   <section>
-    <h2 data-en="Solo">Tek kişilik</h2>
+    <div class="baslikSira"><h2 data-en="Solo">Tek kişilik</h2><button class="rozet" id="skorAc" data-en="🏆 Scoreboard">🏆 Skor tablosu</button></div>
     <ul>
       <li><a class="oyun" href="cip.html" style="--r1:#0b6f8a;--r2:#8a1fb0"><span class="simge" aria-hidden="true">🤖</span><b data-en="Chip Crew">Çip Ekibi</b><small data-en="Build a robot band">Robot grubunu kur</small></a></li>
       <li><a class="oyun" href="ajan.html" style="--r1:#14507a;--r2:#0b7a6d"><span class="simge" aria-hidden="true">🕵️</span><b data-en="Agent: Escape Room">Ajan: Kaçış Odası</b><small data-en="Find clues, get out">İpuçlarını bul, kaç</small></a></li>
@@ -112,9 +117,20 @@
 <script src="ortak/mevsim.js"></script>
 <script src="ortak/logo.js"></script>
 <script src="ortak/ortak.js"></script>
+<script src="ortak/dunya.js"></script>
+<script src="ortak/profil.js"></script>
 <script src="ortak/uygulama.js"></script>
 <script>
-  document.getElementById('yildiz').textContent = Kayit.veri.yildiz;
+  // Profil: bütün oyunlarda aynı ad
+  const profilYaz = () => {
+    const p = Dunya.acik ? Dunya.profil() : { ad: Kayit.oyuncu() }, b = document.getElementById('profilDugme');
+    b.textContent = p ? `👤 ${p.ad} · ⭐ ${+Kayit.veri.yildiz || 0}` : T('👤 Giriş yap', '👤 Log in');
+    document.getElementById('profilKart').hidden = !!p;
+  };
+  for (const id of ['profilDugme', 'profilAc']) document.getElementById(id).onclick = () => Profil.ac();
+  document.getElementById('skorAc').onclick = () => Profil.tablo();
+  addEventListener('profil', profilYaz); addEventListener('pageshow', profilYaz);
+  Dunya.gonder()?.then(profilYaz);
   const dil = document.getElementById('dil');
   dil.textContent = T('🌐 EN', '🌐 TR');
   dil.setAttribute('aria-label', T('Switch to English', 'Türkçeye geç'));

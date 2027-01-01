@@ -23,6 +23,10 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; user-sel
 .pano { width: min(100%, 520px); padding: 24px 22px; border-radius: 22px; border: 2px solid var(--cizgi); background: linear-gradient(170deg, #1a2146, var(--pano) 45%); color: #eef2ff; text-align: center; box-shadow: 0 0 44px rgba(46, 230, 208, .16); }
 .pano h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.15; }
 .pano h1 { letter-spacing: -.01em; }
+.pano { position: relative; }
+.panoEv { position: absolute; z-index: 1; left: 10px; top: 10px; min-width: 48px; justify-content: center; padding-inline: 8px; background: var(--kutu); text-decoration: none; }
+.pano h1 { padding-inline: 46px; }
+@media (min-width: 700px) { .panoEv { position: fixed; left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); } .pano h1 { padding-inline: 0; } }
 .pano p { margin-top: 10px; font-size: 1.12rem; line-height: 1.45; }
 .bolumler { display: grid; gap: 8px; margin: 18px 0; }
 .bolumler button { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; border-radius: 16px; background: var(--kutu); font-size: 1.1rem; font-weight: 800; text-align: left; }
