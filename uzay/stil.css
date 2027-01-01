@@ -1,0 +1,12 @@
+#kuleler { width: 176px; }
+#kuleler .tus { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 54px; padding: 4px 10px; text-align: left; line-height: 1.15; background: rgba(27, 36, 80, .85); }
+#kuleler .tus i { font-style: normal; font-size: 1.6rem; } #kuleler .tus small { display: block; font-size: .85rem; color: #ffe14d; } #kuleler .secili small { color: #fff; }
+#kuleler #dalga { justify-content: center; border: 0; background: linear-gradient(100deg, #f0285f, #c81fa0); } #kuleler #dalga:disabled { background: #2b3566; }
+#kuleler #hiz { justify-content: center; min-height: 48px; }
+#bilgi { display: grid; gap: 8px; }
+#bilgi p { padding: 8px 10px; border-radius: 12px; background: rgba(8, 11, 30, .85); font-weight: 700; font-size: .95rem; line-height: 1.3; }
+@media (max-height: 560px) { #kuleler { width: 164px; gap: 4px; } #kuleler .tus { min-height: 42px; } #kuleler .tus i { font-size: 1.25rem; } #kuleler #hiz { min-height: 40px; } #kuleler .tus small { font-size: .78rem; } }
+@media (orientation: portrait) {
+  #kuleler { right: 10px; width: auto; grid-template-columns: repeat(4, 1fr); } #kuleler #secim, #kuleler #bilgi { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } #secim .tus { flex-direction: column; justify-content: center; gap: 0; padding: 4px 2px; text-align: center; font-size: .82rem; } #bilgi { grid-template-columns: 1fr 1fr 1fr !important; } #bilgi p { grid-column: 1 / -1; } #bilgi .tus { font-size: .88rem; padding: 4px 6px; } #kuleler #dalga { grid-column: span 3; }
+}
+@media (orientation: landscape) { #secim { display: grid; gap: 8px; } } @media (max-height: 560px) { #secim { gap: 4px; } }

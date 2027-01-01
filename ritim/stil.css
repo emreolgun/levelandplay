@@ -1,0 +1,6 @@
+.yan.tuslar { grid-template-columns: 84px 84px; }
+.yan .tus { height: 84px; font-size: 2rem; touch-action: none; background: rgba(27, 36, 80, .72); }
+.yan .genis { grid-column: 1 / -1; height: 74px; border-color: #ff4fd8; }
+.yan .tus.basili { background: #17504f; border-color: var(--vurgu); }
+@media (max-height: 480px) { .yan.tuslar { grid-template-columns: 70px 70px; } .yan .tus { height: 66px; } .yan .genis { height: 60px; } }
+@media (orientation: portrait) { .yan.tuslar { right: 10px; grid-template-columns: 1fr 1fr; } }

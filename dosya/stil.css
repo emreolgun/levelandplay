@@ -1,0 +1,13 @@
+#masa { position: fixed; z-index: 1; inset: 70px 10px 10px 200px; overflow: auto; display: grid; align-content: start; gap: 10px; }
+#kanitlar { display: flex; flex-wrap: wrap; gap: 8px; } #kanitlar div { padding: 8px 12px; border-radius: 12px; background: #f3e9c9; color: #1d1a33; font-weight: 800; line-height: 1.25; } #kanitlar .parla { outline: 4px solid var(--sari); }
+#kisiler { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 8px; }
+.kisi { position: relative; display: grid; grid-template-columns: 62px 1fr; gap: 4px 8px; align-content: start; padding: 8px; border-radius: 16px; border: 2px solid var(--cizgi); background: #141c42; text-align: left; cursor: pointer; }
+.kisi svg { width: 62px; height: 62px; border-radius: 12px; background: #24305f; } .kisi h3 { font-size: 1.1rem; } .kisi ul { list-style: none; padding: 0; margin: 0; font-size: .88rem; line-height: 1.35; font-weight: 700; }
+.kisi .soz { grid-column: 1 / -1; padding: 7px 10px; border-radius: 10px; background: #24305f; font-size: .98rem; font-weight: 700; line-height: 1.25; } .kisi .sor { grid-column: 1 / -1; min-height: 44px; }
+.kisi.elendi > :not(.carpi) { opacity: .32; } .carpi { position: absolute; top: 4px; right: 10px; color: #ff4058; font-size: 2.2rem; font-weight: 900; line-height: 1; }
+.kisi.parla { border-color: var(--sari); box-shadow: 0 0 16px var(--sari); } .hedef .kisi:not(.elendi) { border-color: #ff4058; }
+#menuSol { width: 178px; } #menuSol .tus { min-height: 52px; } #sucla { border-color: #ff4058; } #sucla.secili { background: #a3132c; }
+#onay { position: fixed; z-index: 2; inset: 0; display: grid; place-items: center; background: rgba(5, 8, 25, .75); padding: 16px; } #onay > div { width: min(100%, 380px); padding: 20px; border: 2px solid #ff4058; border-radius: 20px; background: #111735; text-align: center; } #onay p { margin: 8px 0 14px; font-size: 1.1rem; } #onay .tus { display: inline-grid; margin: 0 5px; padding: 6px 18px; }
+@media (orientation: portrait) { #masa { inset: 70px 8px 132px 8px; } #kisiler { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); } #menuSol { right: 10px; width: auto; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 400px) { .kisi { grid-template-columns: 46px 1fr; padding: 7px; } .kisi svg { width: 46px; height: 46px; } .kisi ul { font-size: .82rem; } }
+#mesaj { top: auto; bottom: 16px; } @media (orientation: portrait) { #mesaj { bottom: 142px; } }

@@ -1,0 +1,9 @@
+/* Tek kişilik yeni oyunlar (ortak/tek.js) */
+.gosterge { flex-wrap: nowrap; }
+#ust { min-width: 0; }
+#mesaj { position: fixed; z-index: 3; top: calc(max(10px, env(safe-area-inset-top)) + 58px); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(90vw, 460px); padding: 10px 18px; border-radius: 14px; border: 2px solid var(--vurgu); background: #0b1026; color: #fff; font-weight: 800; text-align: center; pointer-events: none; }
+.yan { position: fixed; z-index: 1; left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+.tus { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 4px 8px; border-radius: 14px; border: 2px solid var(--cizgi); background: #1b2450; color: #fff; font-weight: 800; }
+.tus.secili { border-color: var(--vurgu); background: #17504f; }
+.tus:disabled { opacity: .45; cursor: default; }
+@media (max-width: 480px) { .rozet { padding: 6px 10px; font-size: 1rem; } }

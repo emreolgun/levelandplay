@@ -112,6 +112,8 @@ const Ses = (() => {
 
   return {
     baslat,
+    nota,                                 // nota(frekans, ne zaman, süre, {tur, guc, bitis})
+    ses: () => (ctx ? { ctx, ana } : null), // kendi müziğini çalan oyunlar için
     cal(ad) { if (ctx && ctx.state === 'running') efektler[ad]?.(ctx.currentTime); },
     MUZIKLER,
     seciliMuzik,
@@ -166,7 +168,8 @@ const Skor = (() => {
   }
 
   return {
-    // bolum numaraları: Çatı Koşusu 1-6, Buz Kaçışı 21-32, Ağaç Stüdyosu 41-50, Şifre Kırıcı 51-60 (sunucu 1-99 kabul eder)
+    // bolum numaraları: Çatı Koşusu 1-6, Buz Kaçışı 21-32, Ağaç Stüdyosu 41-50, Şifre Kırıcı 51-60,
+    // Kaçış Odası 61-68, Neon Ritim 71-78, Uzay Üssü 81-88, Kayıp Dosya 91-98 (sunucu 1-99 kabul eder)
     async ekle(oyuncu, bolum, puan) {
       const hepsi = yerel(), b = Object.hasOwn(hepsi, oyuncu) ? hepsi[oyuncu] : {};
       const rekor = puan > (b[bolum] || 0);

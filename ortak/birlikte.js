@@ -11,7 +11,7 @@ const Birlikte = {
     const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.body.insertAdjacentHTML('afterbegin', `<canvas id="tuval" aria-hidden="true"></canvas>
       <div class="gosterge" id="gosterge" hidden><span class="rozet" id="gorev"></span><span class="bosluk"></span>
-        <button class="rozet" id="sesDugme" aria-label="${T('Sesi aç veya kapat', 'Sound on or off')}"></button>
+        <a class="rozet ev" href="index.html" aria-label="${T('Ana sayfa', 'Home')}">🏠</a><button class="rozet" id="sesDugme" aria-label="${T('Sesi aç veya kapat', 'Sound on or off')}"></button>
         <button class="rozet" id="duraklat" aria-label="${T('Duraklat', 'Pause')}">⏸</button></div>
       <div class="takim" id="p0" hidden></div><div class="takim" id="p1" hidden></div><div id="sayim" hidden></div>
       <div class="perde" id="perde"><div class="pano" id="pano"></div></div>`);

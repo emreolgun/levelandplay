@@ -1,0 +1,35 @@
+#oda { position: fixed; z-index: 1; inset: 72px 12px 12px 232px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 10px; max-width: 1100px; max-height: 640px; margin: auto; }
+#oda button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; min-height: 0; padding: 6px; border-radius: 16px; background: none; }
+#oda svg { flex: 1; min-height: 0; width: 100%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
+#oda span { max-width: 100%; padding: 3px 10px; border-radius: 10px; background: rgba(8, 11, 30, .8); font-size: .95rem; font-weight: 700; line-height: 1.2; }
+#oda .acik { opacity: .55; }
+#oda i { position: absolute; top: 4px; right: 8px; font-style: normal; font-size: 1.3rem; }
+#oda .kapi { grid-row: span 2; }
+#oda .parla svg { filter: drop-shadow(0 0 12px var(--sari)) drop-shadow(0 0 4px var(--sari)); }
+#sol { width: 208px; padding: 12px; border-radius: 18px; background: rgba(8, 11, 30, .82); }
+#sol h2 { font-size: 1rem; }
+#canta { display: flex; flex-wrap: wrap; gap: 6px; min-height: 48px; align-items: center; }
+#canta b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--kutu); font-size: 1.6rem; }
+#canta small { opacity: .8; }
+#alarm { display: flex; gap: 5px; } #alarm i { flex: 1; height: 10px; border-radius: 5px; background: #2b3566; } #alarm .dolu { background: #ff3d55; box-shadow: 0 0 10px #ff3d55; }
+#pencere { position: fixed; z-index: 2; inset: 0; display: grid; place-items: center; padding: 12px; overflow: auto; background: rgba(5, 8, 25, .72); }
+#kart { width: min(100%, 560px); padding: 18px; border-radius: 22px; border: 2px solid var(--vurgu); background: #111735; text-align: center; }
+#kart h2 { margin-bottom: 8px; font-size: 1.4rem; } #kart > p { margin: 8px 0; font-size: 1.08rem; line-height: 1.4; }
+#kart.sars { animation: sars .4s; } @keyframes sars { 25% { transform: translateX(-9px); } 75% { transform: translateX(9px); } }
+.yuvalar { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
+.yuvalar div { width: 58px; border-radius: 12px; overflow: hidden; background: #0a0e26; border: 2px solid var(--cizgi); } .yuvalar u { display: grid; place-items: center; height: 30px; text-decoration: none; font-size: 1.2rem; font-weight: 800; } .yuvalar b { display: grid; place-items: center; height: 46px; font-size: 1.8rem; }
+.tuslar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 400px; margin: 0 auto; } .tuslar .tus { font-size: 1.35rem; }
+.notlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.not { padding: 8px 12px; border-radius: 10px; background: #f3e9c9; color: #1d1a33; font-size: 1.15rem; font-weight: 800; line-height: 1.5; }
+.not svg { display: block; } .not .renk { display: inline-grid; place-items: center; min-width: 46px; height: 46px; border-radius: 10px; color: #fff; font-size: 1.6rem; text-shadow: 0 2px 3px rgba(0, 0, 0, .6); }
+.not.kitaplar { display: flex; flex-wrap: wrap; gap: 3px; max-width: 330px; background: #5a3620; } .not.kitaplar i { width: 15px; height: 54px; border-radius: 3px 3px 0 0; border: 1px solid rgba(0, 0, 0, .4); }
+.izgara { display: grid; justify-content: center; gap: 6px; margin: 12px auto; } .izgara .lamba { width: 62px; height: 62px; border-radius: 16px; border: 3px solid var(--cizgi); background: #0a0e26; } .izgara .yanik { background: #ffe066; border-color: #fff3b0; box-shadow: 0 0 18px #ffe066; }
+#lazer { display: block; width: min(100%, 460px); margin: 10px auto; touch-action: manipulation; } #lazer g[role=button] { cursor: pointer; }
+.satir { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; } .satir .tus { min-height: 52px; padding: 6px 16px; font-size: 1.05rem; }
+.verilen { font-size: 2.6rem; line-height: 1.2; }
+@media (orientation: portrait) {
+  #oda { inset: 70px 8px 206px 8px; grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; gap: 6px; } #oda .kapi { grid-row: auto; }
+  #sol { right: 10px; width: auto; grid-template-columns: 1fr 1fr; } #sol .genis { grid-column: 1 / -1; }
+}
+@media (max-height: 480px) { #oda { inset: 64px 8px 6px 206px; gap: 4px; } #oda span { font-size: .8rem; padding: 1px 8px; } #sol { width: 190px; padding: 8px; gap: 5px; } .notlar { margin-top: 6px; } #kart { width: min(100%, 680px); padding: 10px; } .tuslar { max-width: none; grid-template-columns: repeat(12, 1fr); } .tuslar .tus { min-width: 0; } .izgara .lamba { width: 48px; height: 48px; } #lazer { max-height: 52vh; } }
+#mesaj { top: 8px; z-index: 4; }
