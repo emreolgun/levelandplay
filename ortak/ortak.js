@@ -168,7 +168,7 @@ const Skor = (() => {
   }
 
   return {
-    // bolum numaraları: Çatı Koşusu 1-6, Buz Kaçışı 21-32, Ağaç Stüdyosu 41-50, Şifre Kırıcı 51-60,
+    // bolum numaraları: Çatı Koşusu 1-6, Çip Ekibi 11-18, Buz Kaçışı 21-32, Ağaç Stüdyosu 41-50, Şifre Kırıcı 51-60,
     // Kaçış Odası 61-68, Neon Ritim 71-78, Uzay Üssü 81-88, Kayıp Dosya 91-98 (sunucu 1-99 kabul eder)
     async ekle(oyuncu, bolum, puan) {
       const hepsi = yerel(), b = Object.hasOwn(hepsi, oyuncu) ? hepsi[oyuncu] : {};

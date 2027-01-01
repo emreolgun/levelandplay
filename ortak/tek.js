@@ -25,9 +25,10 @@ const Tek = {
         if (a) dugmeler['b' + n] = () => tanit(n);
         return `<button id="b${n}" ${a ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}"><span>${n}.</span><span>${ad}</span><span>${a ? '⭐'.repeat(kayit.yildiz[n] || 0) || T('Oyna', 'Play') : '🔒'}</span></button>`;
       }).join('');
+      if (O.ek) dugmeler.ek = () => basla(0);                           // bölümsüz, serbest oyun (bölüm no 0)
       pano(`<h1>${O.simge} ${O.baslik}</h1><p>${O.anlat}</p>
         <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button><button class="dugme sade" id="skor">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button></div>
-        <div class="bolumler">${satirlar}</div><a class="dugme sade" href="index.html">${T('Ana menü', 'Main menu')}</a>`, dugmeler);
+        ${O.ek ? `<p><button class="dugme" id="ek">${O.ek}</button></p>` : ''}<div class="bolumler">${satirlar}</div><a class="dugme sade" href="index.html">${T('Ana menü', 'Main menu')}</a>`, dugmeler);
     }
     function tanit(n) {
       Ses.baslat(); ekran(false); no = n;
