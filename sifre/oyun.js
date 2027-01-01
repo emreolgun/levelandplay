@@ -1,4 +1,4 @@
-// Hediye Şifresi'nin ekranı. Kurallar ve bölümler motor.js içinde.
+// Şifre Kırıcı'nin ekranı. Kurallar ve bölümler motor.js içinde.
 (() => {
   const M = SifreMotor, ad = Kayit.ad;
   const $ = id => document.getElementById(id);
@@ -54,7 +54,7 @@
       if (acik) dugmeler['b' + n] = () => tanit(n);
       return `<button id="b${n}" ${acik ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}" aria-label="${n}. ${bolumAd(n)}${acik ? '' : T(', kilitli', ', locked')}">${n}<small>${acik ? '⭐'.repeat(kayit.yildiz[n] || 0) : '🔒'}</small></button>`;
     }).join('');
-    pano(`<h1>${T('Hediye Şifresi', 'Secret Gift')}</h1>
+    pano(`<h1>${T('Şifre Kırıcı', 'Code Breaker')}</h1>
       <p>${T(`Uykucu ${ad('yeti')} uyurgezer oldu ve bütün hediyeleri kilitledi! Uyanınca şifreleri unuttu. Kilitleri açabilir misin?`, `Sleepy ${ad('yeti')} walked in a dream and locked all the gifts! Now the codes are lost. Can you open the locks?`)}</p>
       <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>
       <button class="dugme sade" id="skor">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button></div>

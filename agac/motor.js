@@ -1,4 +1,4 @@
-// Ağaç Süsleme'nin kuralları (çizim yok).
+// Ağaç Stüdyosu'nin kuralları (çizim yok).
 // Süs iki harfle yazılır: tür + renk. 'tk' = kırmızı top. Dileklerde * "ne olursa" demek: '*k' = kırmızı herhangi bir süs.
 // Bölüm: siralar [2,3,4] = yukarıdan aşağı dal sayıları, kutu {tk: 3} = eldeki süsler,
 //        donuk {4: 'zm'} = yerinden çıkmayan süs (dal numarası: süs), dilekler = aşağıdaki kurallar.

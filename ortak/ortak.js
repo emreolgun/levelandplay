@@ -166,7 +166,7 @@ const Skor = (() => {
   }
 
   return {
-    // bolum numaraları: Çatıdan Çatıya 1-6, Buz Labirenti 21-32, Ağaç Süsleme 41-50, Hediye Şifresi 51-60 (sunucu 1-99 kabul eder)
+    // bolum numaraları: Çatı Koşusu 1-6, Buz Kaçışı 21-32, Ağaç Stüdyosu 41-50, Şifre Kırıcı 51-60 (sunucu 1-99 kabul eder)
     async ekle(oyuncu, bolum, puan) {
       const hepsi = yerel(), b = Object.hasOwn(hepsi, oyuncu) ? hepsi[oyuncu] : {};
       const rekor = puan > (b[bolum] || 0);

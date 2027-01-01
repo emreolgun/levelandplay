@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-en="Characters and Music">Karakter ve Müzik</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="ortak/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ortak/simge-180.png">
+<meta name="theme-color" content="#0e1430">
 <link rel="stylesheet" href="ortak/stil.css">
 <style>
   body { padding: 20px 16px 48px; }
@@ -15,12 +17,12 @@
   .secenekler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   @media (max-width: 700px) { .secenekler { grid-template-columns: repeat(2, 1fr); } }
   .secenekler button { padding: 0 0 12px; border-radius: 22px; background: var(--gece-acik); font-size: 1.15rem; font-weight: 800; border: 5px solid transparent; }
-  .secenekler button[aria-pressed="true"] { border-color: var(--sari); background: #3d5b8f; }
+  .secenekler button[aria-pressed="true"] { border-color: var(--vurgu); background: #3d4a8a; }
   .secenekler button[aria-pressed="true"] span::before { content: "✅ "; }
   canvas { display: block; width: 100%; height: 170px; }
   .isimler { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
   .isimler button { min-height: 48px; padding: 6px 18px; border-radius: 16px; background: var(--gece-acik); font-weight: 800; font-size: 1.05rem; }
-  .isimler button[aria-pressed="true"] { background: var(--sari); color: var(--murekkep); }
+  .isimler button[aria-pressed="true"] { background: var(--vurgu); color: var(--murekkep); }
   .isimler input { width: 210px; min-height: 48px; padding: 6px 14px; border: 0; border-radius: 16px; font: inherit; font-size: 1.05rem; font-weight: 800; color: var(--murekkep); background: #fff; }
   .muzik { grid-template-columns: repeat(5, 1fr) !important; }
   @media (max-width: 700px) { .muzik { grid-template-columns: repeat(2, 1fr) !important; } }

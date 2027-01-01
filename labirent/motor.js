@@ -1,4 +1,4 @@
-// Buz Labirenti'nin kuralları (çizim yok). Karakter buzda bir engele çarpana kadar kayar.
+// Buz Kaçışı'nin kuralları (çizim yok). Karakter buzda bir engele çarpana kadar kayar.
 //
 // Haritadaki işaretler:
 //   . buz      # kaya     S başlangıç   E çıkış (yavrular kurtulunca açılır)

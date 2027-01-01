@@ -1,4 +1,4 @@
-// Çiz ve Tahmin Et'in kuralları. Ekranla ilgisi yok, testleri motor.test.js içinde.
+// Çizim Kapışması'in kuralları. Ekranla ilgisi yok, testleri motor.test.js içinde.
 // oyuncu: { ad, zor }   zor: büyüklere göre kelimeler
 const CizMotor = (() => {
   const EN_AZ = 2, EN_COK = 8;

@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title data-en="Secret Gift">Hediye Şifresi</title>
-<link rel="icon" href="data:,">
+<title data-en="Code Breaker">Şifre Kırıcı</title>
+<link rel="icon" href="ortak/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ortak/simge-180.png">
+<meta name="theme-color" content="#0e1430">
 <link rel="stylesheet" href="ortak/stil.css">
 <link rel="stylesheet" href="ortak/oyun.css">
 <style>
@@ -36,7 +38,7 @@
   #satirlar .sayi b { padding: 3px 9px; border-radius: 10px; background: #7ddba6; color: var(--murekkep); white-space: nowrap; }
   #satirlar .sayi b + b { background: #ffd166; }
   #mesaj { position: fixed; z-index: 1; top: 72px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 16px; background: #fff; color: var(--murekkep); font-weight: 800; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .35); pointer-events: none; }
-  #raf { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-top: 12px; padding: 10px; border-radius: 16px; background: #dbe6f6; font-size: 1.7rem; }
+  #raf { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-top: 12px; padding: 10px; border-radius: 16px; background: var(--kutu); font-size: 1.7rem; }
   .kutular { grid-template-columns: repeat(5, 1fr); }
   .buyukHediye { font-size: 4rem; line-height: 1.1; }
   .cozum { font-size: 2rem; letter-spacing: 6px; }
@@ -58,7 +60,7 @@
 </style>
 </head>
 <body>
-<canvas id="tuval" aria-label="Hediye Şifresi oyun alanı" data-en-label="Secret Gift play area"></canvas>
+<canvas id="tuval" aria-label="Şifre Kırıcı oyun alanı" data-en-label="Code Breaker play area"></canvas>
 
 <div class="gosterge" id="gosterge" hidden>
   <span class="rozet" id="baslik"></span>

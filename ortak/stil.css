@@ -1,11 +1,18 @@
 :root {
-  --gece: #14233f;
-  --gece-acik: #27406b;
+  --gece: #0e1430;
+  --gece-acik: #28325f;
   --kar: #f4f8ff;
   --murekkep: #1a2744;
-  --kirmizi: #d92f3a;
-  --kirmizi-koyu: #a31d27;
-  --sari: #ffd166;
+  --kirmizi: #f0285f;
+  --kirmizi-koyu: #a3123c;
+  --sari: #ffd02e;
+  /* panolar: koyu zemin, üstünde bir ton açık kutular */
+  --pano: #131934;
+  --kutu: #28325f;
+  --kutu-koyu: #171e3f;
+  --cizgi: #4b59a0;
+  --vurgu: #2ee6d0;
+  --altin: #4d3c10;
   --cam: #2f9e6e;
 }
 * { box-sizing: border-box; }
@@ -31,17 +38,17 @@ h1, h2, p { margin: 0; text-wrap: balance; }
   justify-content: center;
   min-height: 56px;
   padding: 10px 28px;
-  border-radius: 18px;
-  background: var(--kirmizi);
+  border-radius: 14px;
+  background: linear-gradient(100deg, #f0285f, #c81fa0);
   color: #fff;
   font-size: 1.25rem;
   font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 5px 0 var(--kirmizi-koyu);
+  box-shadow: 0 5px 0 #86125f;
 }
-.dugme:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--kirmizi-koyu); }
-.dugme.sade { background: #dbe6f6; color: var(--murekkep); box-shadow: 0 5px 0 #a9bcd8; }
-.dugme.sade:active { box-shadow: 0 1px 0 #a9bcd8; }
+.dugme:active { transform: translateY(4px); box-shadow: 0 1px 0 #86125f; }
+.dugme.sade { background: var(--kutu); color: #fff; box-shadow: 0 5px 0 var(--kutu-koyu), inset 0 0 0 2px var(--cizgi); }
+.dugme.sade:active { box-shadow: 0 1px 0 var(--kutu-koyu), inset 0 0 0 2px var(--cizgi); }
 .rozet {
   display: inline-flex;
   align-items: center;

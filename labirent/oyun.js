@@ -1,4 +1,4 @@
-// Buz Labirenti'nin çizimi ve düğmeleri. Kurallar motor.js, haritalar bolumler.js içinde.
+// Buz Kaçışı'nin çizimi ve düğmeleri. Kurallar motor.js, haritalar bolumler.js içinde.
 (() => {
   const M = LabirentMotor, BOLUMLER = LABIRENT_BOLUMLER, ad = Kayit.ad;
   const $ = id => document.getElementById(id);
@@ -52,7 +52,7 @@
       if (acik) dugmeler['b' + n] = () => tanit(n);
       return `<button id="b${n}" ${acik ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}" aria-label="${n}. ${bolumAd(n)}${acik ? '' : T(', kilitli', ', locked')}">${n}<small>${acik ? '⭐'.repeat(kayit.yildiz[n] || 0) : '🔒'}</small></button>`;
     }).join('');
-    pano(`<h1>${T(`Buz Labirenti`, `Ice Maze`)}</h1>
+    pano(`<h1>${T(`Buz Kaçışı`, `Ice Escape`)}</h1>
       <p>${T(`Uykucu ${ad('yeti')} öyle bir horladı ki her yer buz tuttu! Yavrular buzun içinde kaldı. ${ad('karamel')} kayarak onları kurtarsın.`, `Sleepy ${ad('yeti')} snored very loudly and now everything is ice! The babies are in the ice. Slide with ${ad('karamel')} and save them!`)}</p>
       <p>${T(`Yön düğmelerine bas ya da <b>parmağını kaydır.</b>`, `Press the arrow buttons or <b>swipe.</b>`)}</p>
       <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>

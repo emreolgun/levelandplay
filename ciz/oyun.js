@@ -1,4 +1,4 @@
-// Çiz ve Tahmin Et'in ekranı. Kurallar motor.js, kelimeler kelimeler.js içinde.
+// Çizim Kapışması'in ekranı. Kurallar motor.js, kelimeler kelimeler.js içinde.
 (() => {
   const M = CizMotor, $ = id => document.getElementById(id);
   const HAVUZ = Object.fromEntries(Object.entries(CizKelimeler).map(([ad, s]) => [ad, s.split(',')]));
@@ -168,7 +168,7 @@
   function kurulum() {
     o = el = null; durum = 'bekle'; goster(false); yerlestir();
     const turAd = { 2: T('Kısa', 'Short'), 3: T('Orta', 'Medium'), 4: T('Uzun', 'Long') };
-    Pano.ac(`<h1>${T('🎨 Çiz ve Tahmin Et', '🎨 Draw and Guess')}</h1>
+    Pano.ac(`<h1>${T('🎨 Çizim Kapışması', '🎨 Sketch Battle')}</h1>
       <p>${T('Biri çizer, ötekiler bilir! Kimler oynuyor?', 'One draws, the others guess! Who is playing?')}</p>
       <div id="kisiler">${liste.map((q, i) => `<div><input maxlength="14" autocomplete="off" data-i="${i}" aria-label="${T(`${i + 1}. oyuncunun adı`, `Name of player ${i + 1}`)}" placeholder="${T('Oyuncu', 'Player')} ${i + 1}">
         <button data-zor="${i}" class="${q.zor ? 'zor' : ''}">${q.zor ? T('🧠 Zor', '🧠 Hard') : T('🙂 Kolay', '🙂 Easy')}</button>

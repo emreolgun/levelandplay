@@ -1,4 +1,4 @@
-// Çatıdan Çatıya'nın kuralları (çizim yok). Zorluk ayarları burada.
+// Çatı Koşusu'nın kuralları (çizim yok). Zorluk ayarları burada.
 const CatiMotor = (() => {
   const YERCEKIMI = 2200, ZIPLA = 820, ZIPLA2 = 720, TRAMBOLIN = 1130, CAN = 3;
   const BACA = { gen: 34, yuk: 44 };

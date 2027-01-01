@@ -1,4 +1,4 @@
-// Hediye Şifresi'nin kuralları. Ekranla ilgisi yok, testleri motor.test.js içinde.
+// Şifre Kırıcı'nin kuralları. Ekranla ilgisi yok, testleri motor.test.js içinde.
 // Şifre ve tahmin: resim numaralarından oluşan dizi, ör. [0, 3, 1].
 const SifreMotor = (() => {
   // yer: şifredeki resim sayısı, cesit: kaç resimden seçilir, tekrar: aynı resim iki kez olabilir mi

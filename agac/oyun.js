@@ -1,4 +1,4 @@
-// Ağaç Süsleme'nin ekranı: görevler ve serbest tasarım.
+// Ağaç Stüdyosu'nin ekranı: görevler ve serbest tasarım.
 // Kurallar motor.js, ağaçlar bolumler.js, çizim cizim.js içinde.
 (() => {
   const M = AgacMotor, C = AgacCizim, BOLUMLER = AGAC_BOLUMLER, ad = Kayit.ad;
@@ -55,7 +55,7 @@
       if (acik) dugmeler['b' + n] = () => tanit(n);
       return `<button id="b${n}" ${acik ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}" aria-label="${n}. ${bolumAd(n)}${acik ? '' : T(', kilitli', ', locked')}">${n}<small>${acik ? '⭐'.repeat(kayit.yildiz[n] || 0) : '🔒'}</small></button>`;
     }).join('');
-    pano(`<h1>${T(`Ağaç Süsleme`, `Decorate the Tree`)}</h1>
+    pano(`<h1>${T(`Ağaç Stüdyosu`, `Tree Studio`)}</h1>
       <p>${T(`Uykucu ${ad('yeti')} öyle bir hapşırdı ki köydeki ağaçların bütün süsleri uçtu! Her komşunun bir dileği var. Ağaçları yeniden süsle.`, `Sleepy ${ad('yeti')} sneezed and all the toys flew off the trees! Everyone in the village has a wish. Can you help?`)}</p>
       <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>
       <button class="dugme sade" id="skor">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button></div>

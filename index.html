@@ -8,7 +8,10 @@
 <meta property="og:title" content="Level and Play">
 <meta property="og:description" content="Play alone, together or with your family!">
 <meta property="og:url" content="https://levelandplay.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20y%3D%225%22%20width%3D%2264%22%20height%3D%2259%22%20rx%3D%2215%22%20fill%3D%22%23a31d27%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2257%22%20rx%3D%2215%22%20fill%3D%22%23d92f3a%22%2F%3E%3Cpath%20d%3D%22M23%2013v31h20%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="ortak/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ortak/simge-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0e1430">
 <link rel="stylesheet" href="ortak/stil.css">
 <style>
   /* Mevsim renkleri: zemin sayfanın altı, kart kapalı kartlar, baslik yazı */
@@ -34,18 +37,19 @@
   @media (prefers-reduced-motion: reduce) { .logo .h { animation: none; } }
   @media (max-width: 620px) and (orientation: portrait) { .logo { --boy: min(23vw, 104px); flex-direction: column; align-items: center; } .logo span { margin-top: calc(var(--boy) * -.2); } .marka { top: 72px !important; } }
   .marka p { display: inline-block; margin-top: 4px; padding: 5px 16px; border-radius: 14px; background: rgba(10, 20, 42, .72); color: #fff; font-size: clamp(1rem, 2.4vw, 1.3rem); font-weight: 800; }
-  main { background: var(--zemin); color: var(--murekkep); padding: 20px 16px 48px; }
-  section { max-width: 980px; margin: 0 auto 28px; }
-  h2 { font-size: 1.4rem; margin-bottom: 12px; }
+  /* Oyun listesi: koyu zemin, her oyunun kendi rengi (--r1, --r2) */
+  main { position: relative; margin-top: -26px; border-radius: 26px 26px 0 0; background: #0e1430; color: #eef2ff; padding: 28px max(16px, env(safe-area-inset-left)) 48px; }
+  section { max-width: 980px; margin: 0 auto 30px; }
+  h2 { font-size: 1.45rem; margin-bottom: 12px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap: 14px; }
-  .oyun { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 92px; padding: 14px 16px; border-radius: 20px; background: var(--kart); color: inherit; text-decoration: none; }
-  .oyun .simge { font-size: 2.3rem; line-height: 1; }
-  .oyun b { display: block; font-size: 1.12rem; }
-  .oyun small { font-size: .95rem; color: #3f4c69; }
-  a.oyun { background: var(--kirmizi); color: #fff; box-shadow: 0 6px 0 var(--kirmizi-koyu); }
-  a.oyun small { color: #fff; }
-  a.oyun:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--kirmizi-koyu); }
-  div.oyun .simge { opacity: .55; }
+  .oyun { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-height: 138px; padding: 14px 16px; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, var(--r1), var(--r2)); color: #fff; text-decoration: none; transition: transform .15s; }
+  .oyun .simge { position: absolute; top: 4px; right: 10px; font-size: 4.2rem; line-height: 1.2; transform: rotate(8deg); transition: transform .2s; }
+  .oyun b { display: block; font-size: 1.3rem; line-height: 1.1; text-shadow: 0 2px 6px rgba(0, 0, 0, .45); }
+  .oyun small { display: block; margin-top: 3px; font-size: .98rem; font-weight: 700; text-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+  @media (hover: hover) { a.oyun:hover { transform: translateY(-3px); } a.oyun:hover .simge { transform: rotate(-4deg) scale(1.12); } }
+  a.oyun:active { transform: scale(.97); }
+  @media (max-width: 480px) { ul { grid-template-columns: 1fr 1fr; gap: 10px; } .oyun { min-height: 142px; padding: 12px; } .oyun .simge { font-size: 3rem; } .oyun b { font-size: 1.12rem; } .oyun small { font-size: .88rem; } }
+  @media (prefers-reduced-motion: reduce) { .oyun, .oyun .simge { transition: none; } }
 </style>
 </head>
 <body>
@@ -59,28 +63,27 @@
 </header>
 <main>
   <section>
-    <h2 data-en="One player">Tek başına</h2>
+    <h2 data-en="Solo">Tek kişilik</h2>
     <ul>
-      <li><a class="oyun" href="cati.html"><span class="simge">🏠</span><span><b data-en="Roof to Roof">Çatıdan Çatıya</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
-      <li><a class="oyun" href="labirent.html"><span class="simge">🧊</span><span><b data-en="Ice Maze">Buz Labirenti</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
-      <li><a class="oyun" href="agac.html"><span class="simge">🎄</span><span><b data-en="Decorate the Tree">Ağaç Süsleme</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
-      <li><a class="oyun" href="sifre.html"><span class="simge">🎁</span><span><b data-en="Secret Gift">Hediye Şifresi</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
+      <li><a class="oyun" href="cati.html" style="--r1:#5b2bd6;--r2:#c81f8a"><span class="simge" aria-hidden="true">🏙️</span><b data-en="Roof Runner">Çatı Koşusu</b><small data-en="Run, jump, escape">Koş, zıpla, kaç</small></a></li>
+      <li><a class="oyun" href="labirent.html" style="--r1:#0b5fb8;--r2:#0a8a94"><span class="simge" aria-hidden="true">🧊</span><b data-en="Ice Escape">Buz Kaçışı</b><small data-en="Slide and find the way">Kay ve yolu bul</small></a></li>
+      <li><a class="oyun" href="agac.html" style="--r1:#0d6b4c;--r2:#4a7d12"><span class="simge" aria-hidden="true">🎄</span><b data-en="Tree Studio">Ağaç Stüdyosu</b><small data-en="Design and solve">Tasarla, bulmacayı çöz</small></a></li>
+      <li><a class="oyun" href="sifre.html" style="--r1:#a3321a;--r2:#c2185b"><span class="simge" aria-hidden="true">🔐</span><b data-en="Code Breaker">Şifre Kırıcı</b><small data-en="Use the clues">İpuçlarını birleştir</small></a></li>
     </ul>
   </section>
   <section>
-    <h2 data-en="Together">Birlikte</h2>
+    <h2 data-en="Two players">İki kişilik</h2>
     <ul>
-      <li><div class="oyun"><span class="simge">🔦</span><span><b data-en="Night Sled">Karanlıkta Kızak</b><small data-en="Coming soon">Yakında</small></span></div></li>
-      <li><div class="oyun"><span class="simge">☃️</span><span><b data-en="Snowball Fight">Kartopu Savaşı</b><small data-en="Coming soon">Yakında</small></span></div></li>
-      <li><div class="oyun"><span class="simge">🛷</span><span><b data-en="Sled Race">Kızak Yarışı</b><small data-en="Coming soon">Yakında</small></span></div></li>
-      <li><div class="oyun"><span class="simge">🏭</span><span><b data-en="Gift Factory">Hediye Fabrikası</b><small data-en="Coming soon">Yakında</small></span></div></li>
+      <li><a class="oyun" href="yaris.html" style="--r1:#b3261e;--r2:#b3590a"><span class="simge" aria-hidden="true">🛷</span><b data-en="Turbo Sled">Turbo Kızak</b><small data-en="Race side by side">Yan yana yarış</small></a></li>
+      <li><a class="oyun" href="kartopu.html" style="--r1:#1f4fc4;--r2:#6a35d0"><span class="simge" aria-hidden="true">⚪</span><b data-en="Snowball Arena">Kartopu Arena</b><small data-en="Duel: throw and dodge">Düello: at ve kaç</small></a></li>
+      <li><a class="oyun" href="gece.html" style="--r1:#2b2f77;--r2:#7a2a8f"><span class="simge" aria-hidden="true">🔦</span><b data-en="Night Drive">Gece Sürüşü</b><small data-en="Team: drive and light">Takım: sür ve aydınlat</small></a></li>
+      <li><a class="oyun" href="fabrika.html" style="--r1:#8a4a08;--r2:#a8233f"><span class="simge" aria-hidden="true">📦</span><b data-en="Pack Attack">Hızlı Paket</b><small data-en="Team: speed and memory">Takım: hız ve hafıza</small></a></li>
     </ul>
   </section>
   <section>
-    <h2 data-en="Family">Ailece</h2>
+    <h2 data-en="Groups and family">Kalabalık ve aile</h2>
     <ul>
-      <li><a class="oyun" href="ciz.html"><span class="simge">🎨</span><span><b data-en="Draw and Guess">Çiz ve Tahmin Et</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
-      <li><div class="oyun"><span class="simge">👨‍👩‍👧</span><span><b data-en="More family games">Yeni aile oyunları</b><small data-en="Coming soon">Yakında</small></span></div></li>
+      <li><a class="oyun" href="ciz.html" style="--r1:#086f83;--r2:#2c50c9"><span class="simge" aria-hidden="true">🎨</span><b data-en="Sketch Battle">Çizim Kapışması</b><small data-en="2–8 players: draw and guess">2–8 kişi: çiz ve tahmin et</small></a></li>
     </ul>
   </section>
 </main>

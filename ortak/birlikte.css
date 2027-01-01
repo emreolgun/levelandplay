@@ -1,0 +1,28 @@
+/* İki kişilik oyunların düğmeleri: yatayda iki yanda, dikeyde altta yan yana. Birinci oyuncu solda kırmızı, ikinci sağda mavi. */
+.takim { position: fixed; z-index: 1; bottom: max(10px, env(safe-area-inset-bottom)); width: 140px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; touch-action: none; }
+#p0 { left: max(8px, env(safe-area-inset-left)); --renk: #d92f3a; --koyu: #a31d27; }
+#p1 { right: max(8px, env(safe-area-inset-right)); --renk: #2468c9; --koyu: #174a93; }
+.takim b { grid-column: 1 / -1; padding: 5px 8px; border-radius: 12px; background: rgba(10, 20, 42, .78); font-size: 1rem; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.takim b small { display: block; font-size: .8rem; line-height: 1.15; white-space: normal; }
+.takim button { display: grid; place-items: center; min-width: 0; height: 66px; padding: 0; border-radius: 18px; background: var(--renk); color: #fff; font-size: 1.7rem; font-weight: 800; line-height: 1; box-shadow: 0 5px 0 var(--koyu); touch-action: none; pointer-events: none; }
+.takim button.genis { grid-column: 1 / -1; }
+.takim button.basili { transform: translateY(4px); box-shadow: 0 1px 0 var(--koyu); filter: brightness(1.2); }
+.takim button.bos { opacity: .45; }
+.takim button.acele { background: var(--sari); color: var(--murekkep); box-shadow: 0 5px 0 #c99a2c; }
+#sayim { position: fixed; z-index: 1; inset: 0; display: grid; place-items: center; font-size: min(34vw, 34vh); font-weight: 800; color: #fff; -webkit-text-stroke: 8px #1a2744; paint-order: stroke fill; pointer-events: none; }
+.kimle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.kimle button { min-height: 52px; padding: 4px 8px; border-radius: 14px; background: var(--kutu); font-weight: 800; }
+.kimle .secili { background: var(--vurgu); color: var(--murekkep); }
+.roller { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.roller div { padding: 10px; border-radius: 14px; color: #fff; font-weight: 700; }
+.roller b { display: block; font-size: 1.15rem; }
+.roller div:first-child { background: #d92f3a; }
+.roller div:last-child { background: #2468c9; }
+@media (orientation: portrait) {
+  .takim { width: calc(50% - 14px); max-width: 300px; }
+  .takim button { height: 60px; }
+}
+@media (orientation: landscape) and (max-height: 400px) { .takim button { height: 56px; } }
+.gosterge { flex-wrap: nowrap; }
+#gorev { min-width: 0; }
+@media (max-width: 480px) { #gorev { padding-inline: 10px; font-size: .95rem; } }

@@ -1,4 +1,4 @@
-// Çatıdan Çatıya'nın çizimi, düğmeleri ve hikâyesi. Kurallar motor.js içinde.
+// Çatı Koşusu'nın çizimi, düğmeleri ve hikâyesi. Kurallar motor.js içinde.
 (() => {
   const M = CatiMotor;
   const $ = id => document.getElementById(id);
@@ -53,7 +53,7 @@
     }).join('');
     const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
     M.BOLUMLER.forEach((_, i) => { dugmeler['b' + (i + 1)] = () => tanit(i + 1); });
-    pano(`<h1>${T(`Çatıdan Çatıya`, `Roof to Roof`)}</h1>
+    pano(`<h1>${T(`Çatı Koşusu`, `Roof Runner`)}</h1>
       <p>${T(`Uykucu ${ad('yeti')} gürültüye kızdı, her şeyi karıştırdı! ${ad('karamel')} çatılarda koşsun, görevleri yapın, yılbaşını kurtarın.`, `Sleepy ${ad('yeti')} could not sleep and made a big mess! Run on the roofs with ${ad('karamel')}. Finish the missions and save New Year!`)}</p>
       <p>${T(`<b>Dokun:</b> zıpla. <b>Havada bir daha dokun:</b> bir kez daha zıpla.`, `<b>Tap:</b> jump. <b>Tap again in the air:</b> jump again.`)}</p>
       <div class="oyuncu"><button class="dugme sade" id="oyuncu">✏️ ${Kayit.oyuncu()}</button>

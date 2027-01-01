@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title data-en="Draw and Guess">Çiz ve Tahmin Et</title>
-<link rel="icon" href="data:,">
+<title data-en="Sketch Battle">Çizim Kapışması</title>
+<link rel="icon" href="ortak/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ortak/simge-180.png">
+<meta name="theme-color" content="#0e1430">
 <link rel="stylesheet" href="ortak/stil.css">
 <link rel="stylesheet" href="ortak/oyun.css">
 <style>
@@ -15,12 +17,13 @@
   #renkler button { height: 46px; border-radius: 14px; border: 3px solid rgba(255, 255, 255, .55); }
   #renkler .secili { border-color: #fff; box-shadow: 0 0 0 4px var(--sari); }
   #aletler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  #aletler button { display: grid; place-items: center; height: 50px; border-radius: 14px; background: #dbe6f6; color: var(--murekkep); font-size: 1.5rem; line-height: 1; }
+  #aletler button { display: grid; place-items: center; height: 50px; border-radius: 14px; background: var(--kutu); color: #fff; font-size: 1.5rem; line-height: 1; }
   #aletler .secili { background: var(--sari); }
-  #aletler i { display: block; border-radius: 50%; background: var(--murekkep); }
+  #aletler .secili i { background: var(--murekkep); }
+  #aletler i { display: block; border-radius: 50%; background: #fff; }
   #sol button:disabled { opacity: .25; cursor: default; }
   #isler { display: grid; gap: 8px; }
-  #isler button { min-height: 52px; border-radius: 16px; font-weight: 800; font-size: 1.1rem; background: #dbe6f6; color: var(--murekkep); touch-action: none; }
+  #isler button { min-height: 52px; border-radius: 16px; font-weight: 800; font-size: 1.1rem; background: var(--kutu); color: #fff; touch-action: none; }
   #isler #bildi { background: var(--kirmizi); color: #fff; font-size: 1.25rem; }
   #kagit { position: fixed; z-index: 1; border-radius: 20px; background: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, .35); touch-action: none; cursor: crosshair; }
   #harfler { position: fixed; z-index: 1; height: 44px; display: flex; justify-content: center; align-items: center; gap: 4px; padding: 0 12px; border-radius: 14px; background: rgba(10, 20, 42, .78); pointer-events: none; }
@@ -32,20 +35,20 @@
   #kisiler { display: grid; gap: 8px; margin-top: 16px; }
   #kisiler div { display: flex; gap: 8px; }
   #kisiler input { flex: 1; min-width: 0; min-height: 50px; margin: 0; padding: 4px 10px; font-size: 1.1rem; }
-  #kisiler button { min-height: 50px; padding: 4px 12px; border-radius: 14px; background: #dbe6f6; font-weight: 800; white-space: nowrap; }
-  #kisiler .zor { background: #ffd98a; }
+  #kisiler button { min-height: 50px; padding: 4px 12px; border-radius: 14px; background: var(--kutu); font-weight: 800; white-space: nowrap; }
+  #kisiler .zor { background: #7a4d0c; }
   #turlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  #turlar button { min-height: 52px; padding: 4px; border-radius: 14px; background: #dbe6f6; font-weight: 800; }
-  #turlar .secili { background: var(--sari); }
+  #turlar button { min-height: 52px; padding: 4px; border-radius: 14px; background: var(--kutu); font-weight: 800; }
+  #turlar .secili { background: var(--vurgu); color: var(--murekkep); }
   .kelimeler { display: grid; gap: 10px; margin-top: 16px; }
-  .kelimeler button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px 18px; border-radius: 16px; background: #dbe6f6; font-size: 1.3rem; font-weight: 800; text-align: left; }
+  .kelimeler button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px 18px; border-radius: 16px; background: var(--kutu); font-size: 1.3rem; font-weight: 800; text-align: left; }
   .kelimeler small { font-size: .95rem; white-space: nowrap; }
-  .kelimeler .cesur { background: #ffd98a; }
-  .resim { display: block; width: min(220px, 38vh); aspect-ratio: 1; margin: 12px auto 0; border-radius: 16px; background: #fff; border: 3px solid #dbe6f6; }
+  .kelimeler .cesur { background: #7a4d0c; }
+  .resim { display: block; width: min(220px, 38vh); aspect-ratio: 1; margin: 12px auto 0; border-radius: 16px; background: #fff; border: 3px solid var(--cizgi); }
   .galeri { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 16px; }
   .galeri figure { margin: 0; font-weight: 700; font-size: .95rem; }
   .galeri .resim { width: 100%; margin: 0 0 4px; }
-  .surpriz { padding: 12px; border-radius: 16px; background: #ffe9b0; font-weight: 700; }
+  .surpriz { padding: 12px; border-radius: 16px; background: var(--altin); font-weight: 700; }
   @media (orientation: landscape) and (max-height: 560px) {
     #sol { gap: 6px; padding: 8px; width: 262px; }
     #renkler { grid-template-columns: repeat(6, 1fr); gap: 6px; } #renkler button { height: 36px; border-radius: 10px; }
