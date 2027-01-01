@@ -10,6 +10,11 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; user-sel
 .skor { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 1.15rem; font-weight: 700; }
 .skor td { padding: 9px 10px; border-bottom: 2px solid #dbe6f6; text-align: left; overflow-wrap: anywhere; }
 .skor td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.sekmeler button { min-height: 48px; border-radius: 14px; background: #dbe6f6; font-weight: 800; }
+.sekmeler .secili { background: var(--sari); }
+.dunyaAdi { margin-top: 14px; padding: 12px; border-radius: 16px; background: #ffe9b0; font-size: 1.4rem; font-weight: 800; }
+.gizliKod { margin-top: 14px; padding: 12px; border: 3px dashed #a9bcd8; border-radius: 16px; font: 800 1.9rem/1.2 ui-monospace, Consolas, monospace; letter-spacing: 3px; user-select: text; -webkit-user-select: text; }
 .skor .ben { background: #ffe9b0; }
 .yeni { text-align: left; margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 1.05rem; }
 .yeni li { padding: 8px 14px; border-radius: 14px; background: #dbe6f6; }

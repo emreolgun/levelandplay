@@ -174,6 +174,7 @@ const Skor = (() => {
       hepsi[oyuncu] = b;
       Kayit.sakla();
       istek({ oyuncu, bolumler: b });
+      if (typeof Dunya !== 'undefined') Dunya.gonder(oyuncu);
       return rekor;
     },
     async liste() {
