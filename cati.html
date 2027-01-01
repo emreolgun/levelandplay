@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title data-en="Roof to Roof">Çatıdan Çatıya</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ortak/stil.css">
+<link rel="stylesheet" href="ortak/oyun.css">
+<style>
+  #sifre { position: fixed; z-index: 1; left: 50%; transform: translateX(-50%); top: 68px; pointer-events: none; white-space: nowrap; }
+  /* Bütün düğmeler solda, Karamel'in yanında. Her birinin yeri sabit: biri çıkınca öbürü kaymaz. */
+  #tuslar { --boy: 84px; position: fixed; z-index: 1; left: max(14px, env(safe-area-inset-left)); bottom: max(44px, env(safe-area-inset-bottom)); display: grid; grid-template: "kos ." var(--boy) "egil vur" var(--boy) "gor yana" var(--boy) / var(--boy) var(--boy); gap: 10px; pointer-events: none; }
+  #tuslar button { pointer-events: auto; width: var(--boy); height: var(--boy); padding: 0; border-radius: 50%; color: #fff; background: var(--renk); box-shadow: 0 5px 0 var(--koyu); font-weight: 800; font-size: .88rem; line-height: 1.1; touch-action: none; }
+  #tuslar b { display: block; font-size: 1.7rem; line-height: 1.1; }
+  #kosDugme { grid-area: kos; --renk: #2f9e6e; --koyu: #1d6b49; }
+  #egilDugme { grid-area: egil; --renk: #2f6fc4; --koyu: #1d4a87; }
+  #yanaDugme { grid-area: yana; --renk: #e07a1f; --koyu: #9c5212; }
+  #vurDugme { grid-area: vur; --renk: #d92f3a; --koyu: #a31d27; }
+  #gorunmezDugme { grid-area: gor; --renk: #7a4fc0; --koyu: #55328f; }
+  #tuslar .basili { background: var(--koyu); transform: translateY(4px); box-shadow: none; }
+  #tuslar .bekliyor { opacity: .55; }
+  #tuslar .acele, #tuslar #vurDugme { box-shadow: 0 5px 0 #a31d27, 0 0 0 6px rgba(255, 209, 102, .75); }
+  #tuslar .acele { background: #d92f3a; }
+  #gorunmezDugme.acik { background: #ffd166; color: #1a2744; }
+  #tuslar #gorunmezDugme:disabled { background: #56617c; box-shadow: none; opacity: .7; }
+  @media (max-width: 600px) { #sifre { top: 126px; } #tuslar { grid-template: "kos . vur" var(--boy) "gor egil yana" var(--boy) / var(--boy) var(--boy) var(--boy); } }
+  @media (max-height: 480px) {
+    #tuslar { --boy: 72px; gap: 8px; bottom: 30px; }
+    #tuslar button { font-size: .78rem; }
+    #tuslar b { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<canvas id="tuval" aria-label="Çatıdan Çatıya oyun alanı" data-en-label="Roof to Roof play area"></canvas>
+
+<div class="gosterge" id="gosterge" hidden>
+  <span class="rozet" id="canlar"></span>
+  <span class="rozet" id="gorev"></span>
+  <span class="rozet" id="canta"></span>
+  <span class="rozet">⭐ <span id="yildiz"></span></span>
+  <span class="bosluk"></span>
+  <button class="rozet" id="sesDugme" aria-label="Sesi aç veya kapat" data-en-label="Sound on or off"></button>
+  <button class="rozet" id="duraklat" aria-label="Duraklat" data-en-label="Pause">⏸</button>
+</div>
+
+<div class="rozet" id="sifre" hidden></div>
+<div id="tuslar">
+<button id="egilDugme" aria-label="Basılı tut: eğil" data-en-label="Hold to duck" hidden><b>⬇️</b><span data-en="Duck">Eğil</span></button>
+<button id="kosDugme" aria-label="Basılı tut: hızlı koş" data-en-label="Hold to run fast" hidden><b>💨</b><span data-en="Sprint">Hızlı koş</span></button>
+<button id="yanaDugme" aria-label="Yana kaç" data-en-label="Dodge" hidden><b>↘️</b><span data-en="Dodge">Yana kaç</span></button>
+<button id="vurDugme" aria-label="Kartopu at" data-en-label="Throw a snowball" hidden><b>☃️</b><span data-en="Throw!">Vur!</span></button>
+<button id="gorunmezDugme" aria-label="5 saniye görünmez ol" data-en-label="Be a ghost for 5 seconds" hidden></button>
+</div>
+
+<div class="perde" id="perde"><div class="pano" id="pano"></div></div>
+
+<script src="ortak/dil.js"></script>
+<script src="ortak/ortak.js"></script>
+<script src="ortak/mevsim.js"></script>
+<script src="ortak/karakterler.js"></script>
+<script src="ortak/pano.js"></script>
+<script src="cati/motor.js"></script>
+<script src="cati/oyun.js"></script>
+</body>
+</html>

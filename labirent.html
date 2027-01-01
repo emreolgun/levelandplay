@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title data-en="Ice Maze">Buz Labirenti</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ortak/stil.css">
+<link rel="stylesheet" href="ortak/oyun.css">
+<style>
+  /* Yön düğmeleri solda. Dik ekranda tahtanın altında, yatay ekranda yanında. */
+  #tuslar { --boy: min(84px, (100vh - 120px) / 4); position: fixed; z-index: 1; left: max(14px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); display: grid; gap: 8px; grid-template: "geri ipucu bastan" var(--boy) ". yukari ." var(--boy) "sol . sag" var(--boy) ". asagi ." var(--boy) / var(--boy) var(--boy) var(--boy); }
+  #tuslar button { width: 100%; height: 100%; padding: 0; border-radius: 22px; color: #fff; background: #2f6fc4; box-shadow: 0 5px 0 #1d4a87; font-weight: 800; font-size: .82rem; line-height: 1.1; touch-action: none; }
+  #tuslar button:active { transform: translateY(4px); box-shadow: none; }
+  #tuslar b { display: block; font-size: 1.5rem; line-height: 1.15; }
+  #tuslar svg { width: 46%; display: block; margin: auto; fill: #fff; }
+  #tuslar #geri { grid-area: geri; background: #e07a1f; box-shadow: 0 5px 0 #9c5212; }
+  #tuslar #geri.goster { box-shadow: 0 5px 0 #9c5212, 0 0 0 6px #ffd166; color: #fff; }
+  #tuslar #ipucu { grid-area: ipucu; background: #2f9e6e; box-shadow: 0 5px 0 #1d6b49; }
+  #tuslar #bastan { grid-area: bastan; background: #7a4fc0; box-shadow: 0 5px 0 #55328f; }
+  #yukari { grid-area: yukari; } #asagi { grid-area: asagi; } #sol { grid-area: sol; } #sag { grid-area: sag; }
+  #yukari svg { transform: rotate(-90deg); } #asagi svg { transform: rotate(90deg); } #sol svg { transform: rotate(180deg); }
+  #tuslar button.goster { background: #ffd166; box-shadow: 0 5px 0 #b98a20, 0 0 0 6px rgba(255, 209, 102, .5); color: #1a2744; }
+  #tuslar button.goster svg { fill: #1a2744; }
+  #tuslar button:disabled { opacity: .45; }
+  @media (orientation: portrait) {
+    #tuslar { --boy: min(92px, (100vw - 64px) / 4, (100vh - 190px) / 6); grid-template: ". yukari . geri" var(--boy) "sol . sag ipucu" var(--boy) ". asagi . bastan" var(--boy) / var(--boy) var(--boy) var(--boy) var(--boy); }
+  }
+  @media (max-height: 480px) {
+    #tuslar button { font-size: .66rem; border-radius: 16px; }
+    #tuslar b { font-size: 1.15rem; }
+  }
+</style>
+</head>
+<body>
+<canvas id="tuval" aria-label="Buz Labirenti oyun alanı" data-en-label="Ice Maze play area"></canvas>
+
+<div class="gosterge" id="gosterge" hidden>
+  <span class="rozet" id="gorev"></span>
+  <span class="rozet" id="anahtar" hidden>🔑</span>
+  <span class="rozet">👣 <span id="hamle"></span></span>
+  <span class="bosluk"></span>
+  <button class="rozet" id="sesDugme" aria-label="Sesi aç veya kapat" data-en-label="Sound on or off"></button>
+  <button class="rozet" id="duraklat" aria-label="Duraklat" data-en-label="Pause">⏸</button>
+</div>
+
+<div id="tuslar" hidden>
+  <button id="geri"><b>↩️</b><span data-en="Undo">Geri al</span></button>
+  <button id="ipucu"><b>💡</b><span data-en="Hint">İpucu</span> <span id="ipucuHak"></span></button>
+  <button id="bastan"><b>🔄</b><span data-en="Restart">Baştan</span></button>
+  <button id="yukari" aria-label="Yukarı kay" data-en-label="Slide up"><svg viewBox="0 0 24 24"><path d="M5 9h7V3l10 9-10 9v-6H5z"/></svg></button>
+  <button id="sol" aria-label="Sola kay" data-en-label="Slide left"><svg viewBox="0 0 24 24"><path d="M5 9h7V3l10 9-10 9v-6H5z"/></svg></button>
+  <button id="sag" aria-label="Sağa kay" data-en-label="Slide right"><svg viewBox="0 0 24 24"><path d="M5 9h7V3l10 9-10 9v-6H5z"/></svg></button>
+  <button id="asagi" aria-label="Aşağı kay" data-en-label="Slide down"><svg viewBox="0 0 24 24"><path d="M5 9h7V3l10 9-10 9v-6H5z"/></svg></button>
+</div>
+
+<div class="perde" id="perde"><div class="pano" id="pano"></div></div>
+
+<script src="ortak/dil.js"></script>
+<script src="ortak/ortak.js"></script>
+<script src="ortak/mevsim.js"></script>
+<script src="ortak/karakterler.js"></script>
+<script src="ortak/pano.js"></script>
+<script src="labirent/motor.js"></script>
+<script src="labirent/bolumler.js"></script>
+<script src="labirent/oyun.js"></script>
+</body>
+</html>

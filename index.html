@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEVELANDPLAY</title>
+<meta name="description" content="Free games for kids and families in English and Turkish. No ads.">
+<meta property="og:title" content="Level and Play">
+<meta property="og:description" content="Play alone, together or with your family!">
+<meta property="og:url" content="https://levelandplay.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20y%3D%225%22%20width%3D%2264%22%20height%3D%2259%22%20rx%3D%2215%22%20fill%3D%22%23a31d27%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2257%22%20rx%3D%2215%22%20fill%3D%22%23d92f3a%22%2F%3E%3Cpath%20d%3D%22M23%2013v31h20%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="ortak/stil.css">
+<style>
+  /* Mevsim renkleri: zemin sayfanın altı, kart kapalı kartlar, baslik yazı */
+  html { --zemin: #f4f8ff; --kart: #e1eaf7; --baslik: #f4f8ff; }
+  html[data-mevsim=ilkbahar] { --zemin: #e9f7dc; --kart: #d3ebc0; --baslik: #1a2744; }
+  html[data-mevsim=yaz] { --zemin: #fdf1d3; --kart: #f5e0ae; --baslik: #1a2744; }
+  html[data-mevsim=sonbahar] { --zemin: #fbeeda; --kart: #f2d9b6; --baslik: #1a2744; }
+  body { background: var(--zemin); }
+  header { position: relative; color: var(--kar); }
+  #sahne { display: block; width: 100%; height: clamp(290px, 46vh, 430px); }
+  .ust { position: absolute; inset: 0 0 auto; padding: 16px max(16px, env(safe-area-inset-left)); display: flex; justify-content: flex-end; }
+  .ust { gap: 8px; }
+  .ust .bosluk { flex: 1; }
+  @media (max-width: 480px) { .ust .rozet { padding: 6px 10px; font-size: .95rem; } }
+  .ust a { color: inherit; text-decoration: none; }
+  .marka { position: absolute; left: 0; right: 0; top: clamp(66px, 9vh, 92px); text-align: center; color: var(--baslik); }
+  /* Logo ortak/logo.js içinde çizilir */
+  .logo { --boy: min(13.2vw, 128px, 27vh); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 calc(var(--boy) * .02); margin: 0; line-height: 0; }
+  .logo span { display: flex; }
+  .logo svg { height: var(--boy); width: auto; overflow: visible; }
+  .logo .h { animation: kon .5s calc(var(--n) * 45ms) backwards cubic-bezier(.3, 1.5, .6, 1); }
+  @keyframes kon { from { translate: 0 -60px; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .logo .h { animation: none; } }
+  @media (max-width: 620px) and (orientation: portrait) { .logo { --boy: min(23vw, 104px); flex-direction: column; align-items: center; } .logo span { margin-top: calc(var(--boy) * -.2); } .marka { top: 72px !important; } }
+  .marka p { display: inline-block; margin-top: 4px; padding: 5px 16px; border-radius: 14px; background: rgba(10, 20, 42, .72); color: #fff; font-size: clamp(1rem, 2.4vw, 1.3rem); font-weight: 800; }
+  main { background: var(--zemin); color: var(--murekkep); padding: 20px 16px 48px; }
+  section { max-width: 980px; margin: 0 auto 28px; }
+  h2 { font-size: 1.4rem; margin-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap: 14px; }
+  .oyun { display: flex; align-items: center; gap: 14px; height: 100%; min-height: 92px; padding: 14px 16px; border-radius: 20px; background: var(--kart); color: inherit; text-decoration: none; }
+  .oyun .simge { font-size: 2.3rem; line-height: 1; }
+  .oyun b { display: block; font-size: 1.12rem; }
+  .oyun small { font-size: .95rem; color: #3f4c69; }
+  a.oyun { background: var(--kirmizi); color: #fff; box-shadow: 0 6px 0 var(--kirmizi-koyu); }
+  a.oyun small { color: #fff; }
+  a.oyun:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--kirmizi-koyu); }
+  div.oyun .simge { opacity: .55; }
+</style>
+</head>
+<body>
+<header>
+  <canvas id="sahne" role="img" aria-label="Mevsim manzarası" data-en-label="A picture of the season"></canvas>
+  <div class="ust"><a class="rozet" href="karakterler.html" data-en="🎨 Characters">🎨 Karakter ve müzik</a><span class="bosluk"></span><button class="rozet" id="dil"></button><span class="rozet">⭐ <span id="yildiz">0</span></span></div>
+  <div class="marka">
+    <h1 class="logo" id="logo" role="img" aria-label="Level and Play"></h1>
+    <p data-en="Play alone, together or with your family!">Tek başına, birlikte ya da ailece oyna!</p>
+  </div>
+</header>
+<main>
+  <section>
+    <h2 data-en="One player">Tek başına</h2>
+    <ul>
+      <li><a class="oyun" href="cati.html"><span class="simge">🏠</span><span><b data-en="Roof to Roof">Çatıdan Çatıya</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
+      <li><a class="oyun" href="labirent.html"><span class="simge">🧊</span><span><b data-en="Ice Maze">Buz Labirenti</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
+      <li><a class="oyun" href="agac.html"><span class="simge">🎄</span><span><b data-en="Decorate the Tree">Ağaç Süsleme</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
+      <li><a class="oyun" href="sifre.html"><span class="simge">🎁</span><span><b data-en="Secret Gift">Hediye Şifresi</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
+    </ul>
+  </section>
+  <section>
+    <h2 data-en="Together">Birlikte</h2>
+    <ul>
+      <li><div class="oyun"><span class="simge">🔦</span><span><b data-en="Night Sled">Karanlıkta Kızak</b><small data-en="Coming soon">Yakında</small></span></div></li>
+      <li><div class="oyun"><span class="simge">☃️</span><span><b data-en="Snowball Fight">Kartopu Savaşı</b><small data-en="Coming soon">Yakında</small></span></div></li>
+      <li><div class="oyun"><span class="simge">🛷</span><span><b data-en="Sled Race">Kızak Yarışı</b><small data-en="Coming soon">Yakında</small></span></div></li>
+      <li><div class="oyun"><span class="simge">🏭</span><span><b data-en="Gift Factory">Hediye Fabrikası</b><small data-en="Coming soon">Yakında</small></span></div></li>
+    </ul>
+  </section>
+  <section>
+    <h2 data-en="Family">Ailece</h2>
+    <ul>
+      <li><a class="oyun" href="ciz.html"><span class="simge">🎨</span><span><b data-en="Draw and Guess">Çiz ve Tahmin Et</b><small data-en="Play!">Hadi oyna!</small></span></a></li>
+      <li><div class="oyun"><span class="simge">👨‍👩‍👧</span><span><b data-en="More family games">Yeni aile oyunları</b><small data-en="Coming soon">Yakında</small></span></div></li>
+    </ul>
+  </section>
+</main>
+<script src="ortak/dil.js"></script>
+<script src="ortak/mevsim.js"></script>
+<script src="ortak/logo.js"></script>
+<script src="ortak/ortak.js"></script>
+<script>
+  document.getElementById('yildiz').textContent = Kayit.veri.yildiz;
+  const dil = document.getElementById('dil');
+  dil.textContent = T('🌐 EN', '🌐 TR');
+  dil.setAttribute('aria-label', T('Switch to English', 'Türkçeye geç'));
+  dil.onclick = () => Dil.sec(T('en', 'tr'));
+  Logo.koy(document.getElementById('logo'));
+  const tuval = document.getElementById('sahne'), c = tuval.getContext('2d');
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function ciz(ms) {
+    const z = sakin ? 0 : ms / 1000;
+    const w = tuval.clientWidth, h = tuval.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    if (tuval.width !== Math.round(w * d) || tuval.height !== Math.round(h * d)) {
+      tuval.width = Math.round(w * d); tuval.height = Math.round(h * d);
+    }
+    c.setTransform(d, 0, 0, d, 0, 0);
+    Mevsim.arka(c, w, h, z);
+    Mevsim.on(c, w, h, z);
+    requestAnimationFrame(ciz);
+  }
+  requestAnimationFrame(ciz);
+</script>
+</body>
+</html>

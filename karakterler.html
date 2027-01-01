@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Characters and Music">Karakter ve Müzik</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ortak/stil.css">
+<style>
+  body { padding: 20px 16px 48px; }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 900; }
+  main > p { margin-top: 6px; font-size: 1.1rem; }
+  h2 { margin: 28px 0 12px; font-size: 1.4rem; }
+  .secenekler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 700px) { .secenekler { grid-template-columns: repeat(2, 1fr); } }
+  .secenekler button { padding: 0 0 12px; border-radius: 22px; background: var(--gece-acik); font-size: 1.15rem; font-weight: 800; border: 5px solid transparent; }
+  .secenekler button[aria-pressed="true"] { border-color: var(--sari); background: #3d5b8f; }
+  .secenekler button[aria-pressed="true"] span::before { content: "✅ "; }
+  canvas { display: block; width: 100%; height: 170px; }
+  .isimler { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  .isimler button { min-height: 48px; padding: 6px 18px; border-radius: 16px; background: var(--gece-acik); font-weight: 800; font-size: 1.05rem; }
+  .isimler button[aria-pressed="true"] { background: var(--sari); color: var(--murekkep); }
+  .isimler input { width: 210px; min-height: 48px; padding: 6px 14px; border: 0; border-radius: 16px; font: inherit; font-size: 1.05rem; font-weight: 800; color: var(--murekkep); background: #fff; }
+  .muzik { grid-template-columns: repeat(5, 1fr) !important; }
+  @media (max-width: 700px) { .muzik { grid-template-columns: repeat(2, 1fr) !important; } }
+  .muzik button { padding: 14px 8px; }
+  .muzik b { display: block; font-size: 2rem; }
+  .alt { margin-top: 32px; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-en="Characters and music">Karakter ve müzik</h1>
+  <p data-en="Tap the one you like, then give it a name.">Beğendiğine dokun, ismini de sen koy.</p>
+  <div id="liste"></div>
+  <div id="bahar" hidden><h2 data-en="Spring hats">İlkbahar şapkası</h2><div class="isimler"></div></div>
+  <h2 data-en="Music">Müzik</h2>
+  <div class="secenekler muzik" id="muzik"></div>
+  <p class="alt"><a class="dugme" href="index.html" data-en="Done">Tamam</a></p>
+</main>
+<script src="ortak/dil.js"></script>
+<script src="ortak/ortak.js"></script>
+<script src="ortak/mevsim.js"></script>
+<script src="ortak/karakterler.js"></script>
+<script>
+  const BASLIK = { karamel: T('Ana karakter', 'Hero'), paytak: T('Yardımcı', 'Helper'), yeti: T('Yaramaz', 'Troublemaker') };
+  const ISIMLER = {
+    karamel: T(['Pırıl', 'Zıpzıp', 'Fındık', 'Şimşek'], ['Sparkle', 'Bouncy', 'Nutty', 'Bolt']),
+    paytak: T(['Buzcuk', 'Ponpon', 'Limon', 'Kaptan'], ['Icy', 'Pompom', 'Lemon', 'Captain']),
+    yeti: T(['Homurtu', 'Pamuk', 'Gümgüm', 'Fırtına'], ['Rumbly', 'Cotton', 'Boomer', 'Storm']),
+  };
+
+  // Hazır isimler + kendi ismini yazma kutusu
+  function isimAlani(ad) {
+    const kutu = document.createElement('div'), etiket = document.createElement('label'), giris = document.createElement('input');
+    kutu.className = 'isimler';
+    const isaretle = () => {
+      for (const d of kutu.querySelectorAll('button')) d.setAttribute('aria-pressed', d.dataset.isim ? d.dataset.isim === Kayit.ad(ad) : !Kayit.adVar(ad));
+    };
+    // İlk düğme ismi kaldırır: oyunda Kahraman, Yardımcı, Yaramaz yazar
+    for (const isim of ['', ...ISIMLER[ad]]) {
+      const d = document.createElement('button');
+      d.textContent = isim || T('İsimsiz', 'No name');
+      d.dataset.isim = isim;
+      d.onclick = () => { Kayit.adKoy(ad, isim); giris.value = ''; isaretle(); };
+      kutu.append(d);
+    }
+    giris.maxLength = 14;
+    giris.placeholder = T('Kendi ismini yaz', 'Type your own name');
+    giris.autocomplete = 'off';
+    giris.value = !Kayit.adVar(ad) || ISIMLER[ad].includes(Kayit.ad(ad)) ? '' : Kayit.ad(ad);
+    giris.oninput = () => { Kayit.adKoy(ad, giris.value); isaretle(); };
+    etiket.append('✏️ ', giris);
+    giris.setAttribute('aria-label', BASLIK[ad] + T(' için kendi ismini yaz', ': type your own name'));
+    kutu.append(etiket);
+    isaretle();
+    return kutu;
+  }
+  const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tuvaller = [];
+  for (const ad in Karakterler.SECENEKLER) {
+    const isimler = isimAlani(ad);
+    const h = document.createElement('h2'), kutu = document.createElement('div');
+    h.textContent = BASLIK[ad];
+    kutu.className = 'secenekler';
+    for (const [gorunum, isim] of Object.entries(Karakterler.SECENEKLER[ad])) {
+      const d = document.createElement('button'), t = document.createElement('canvas'), s = document.createElement('span');
+      s.textContent = isim;
+      d.append(t, s);
+      d.setAttribute('aria-pressed', Karakterler.secili(ad) === gorunum);
+      d.onclick = () => {
+        Kayit.veri.gorunum = { ...Kayit.veri.gorunum, [ad]: gorunum };
+        Kayit.sakla();
+        for (const e of kutu.children) e.setAttribute('aria-pressed', e === d);
+      };
+      kutu.append(d);
+      tuvaller.push({ ad, gorunum, t });
+    }
+    document.getElementById('liste').append(h, kutu, isimler);
+  }
+
+  // Şapka seçimi yalnızca ilkbaharda görünür
+  const bahar = document.getElementById('bahar');
+  bahar.hidden = Mevsim.ad !== 'ilkbahar';
+  for (const [kod, yazi] of [['', T('🎲 Karışık', '🎲 Mixed')], ['kep', T('🧢 Kep', '🧢 Caps')], ['tac', T('🌼 Çiçekli taç', '🌼 Flowers')]]) {
+    const d = document.createElement('button');
+    d.textContent = yazi;
+    d.setAttribute('aria-pressed', (Kayit.veri.bahar || '') === kod);
+    d.onclick = () => {
+      Kayit.veri.bahar = kod; Kayit.sakla();
+      for (const e of d.parentNode.children) e.setAttribute('aria-pressed', e === d);
+    };
+    bahar.lastChild.append(d);
+  }
+
+  for (const [ad, m] of Object.entries(Ses.MUZIKLER)) {
+    const d = document.createElement('button'), b = document.createElement('b'), s = document.createElement('span');
+    b.textContent = m.simge; s.textContent = m.ad;
+    d.append(b, s);
+    d.setAttribute('aria-pressed', Ses.seciliMuzik() === ad);
+    d.onclick = () => {
+      Ses.baslat();
+      if (!Kayit.veri.ses && ad !== 'yok') Ses.degistir(); // ses kapalıysa duyulsun
+      Ses.muzikSec(ad);
+      Ses.muzik(true);
+      for (const e of d.parentNode.children) e.setAttribute('aria-pressed', e === d);
+    };
+    document.getElementById('muzik').append(d);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) Ses.muzik(false); });
+
+  function ciz(ms) {
+    const z = sakin ? 0 : ms / 1000, d = Math.min(devicePixelRatio || 1, 2);
+    for (const { ad, gorunum, t } of tuvaller) {
+      const w = t.clientWidth, h = t.clientHeight, c = t.getContext('2d');
+      if (t.width !== Math.round(w * d) || t.height !== Math.round(h * d)) { t.width = Math.round(w * d); t.height = Math.round(h * d); }
+      c.setTransform(d, 0, 0, d, 0, 0);
+      c.clearRect(0, 0, w, h);
+      c.fillStyle = '#f4f8ff'; c.beginPath(); c.ellipse(w / 2, h + 12, w * 0.6, 34, 0, 0, 7); c.fill();
+      if (ad === 'karamel') Karakterler.karamel(c, w / 2 - 14, h - 16, 1.15, { faz: z * 6, gorunum });
+      if (ad === 'paytak') Karakterler.paytak(c, w / 2, h - 16, 1.55, { faz: z * 4, kanat: 0.2 + Math.sin(z * 4) * 0.25, gorunum });
+      // Yeti bir uyur bir uyanır
+      if (ad === 'yeti') Karakterler.yeti(c, w / 2, h - 14, 0.92, { uyuyor: z % 5 < 2, zaman: z, gorunum });
+    }
+    requestAnimationFrame(ciz);
+  }
+  requestAnimationFrame(ciz);
+</script>
+</body>
+</html>

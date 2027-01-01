@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title data-en="Secret Gift">Hediye Şifresi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ortak/stil.css">
+<link rel="stylesheet" href="ortak/oyun.css">
+<style>
+  /* Yatayda: solda düğmeler, ortada denemeler, sağda hediye. Dikeyde: üstte hediye, ortada denemeler, altta düğmeler. */
+  #sol { --boy: 76px; position: fixed; z-index: 1; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); width: 316px; padding: 12px; border-radius: 24px; background: rgba(10, 20, 42, .78); }
+  #tahmin { display: flex; justify-content: center; gap: 6px; }
+  #tahmin button { width: 54px; height: 54px; padding: 0; border-radius: 14px; border: 3px dashed #8fa6cc; background: rgba(244, 248, 255, .12); font-size: 1.9rem; line-height: 1; }
+  #tahmin .dolu { border: 3px solid var(--sari); background: var(--kar); }
+  #tahmin .sirada { border-color: var(--sari); background: rgba(255, 209, 102, .25); }
+  #resimler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  #resimler button { height: 62px; padding: 0; border-radius: 16px; background: var(--kar); font-size: 2.1rem; line-height: 1; }
+  #resimler button:disabled { opacity: .3; cursor: default; }
+  #isler { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; margin-top: 12px; }
+  #isler button { min-height: 52px; padding: 4px; border-radius: 16px; background: #2f9e6e; color: #fff; font-weight: 800; }
+  #isler #dene { background: var(--kirmizi); font-size: 1.15rem; }
+  #isler button:disabled { opacity: .45; cursor: default; }
+  #tahta { --h: 44px; position: fixed; z-index: 1; display: flex; flex-direction: column; gap: 6px; left: 346px; top: 72px; bottom: 12px; width: 350px; }
+  #bilgiler { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  #bilgiler:empty { display: none; }
+  #bilgiler li { padding: 5px 12px; border-radius: 12px; background: #ffe9b0; color: var(--murekkep); font-weight: 700; font-size: .98rem; }
+  #satirlar { display: grid; align-content: start; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  #satirlar li { display: flex; align-items: center; gap: 5px; height: var(--h); }
+  #satirlar .no { width: 24px; font-weight: 800; text-align: center; opacity: .85; }
+  #satirlar .kare { position: relative; display: grid; place-items: center; width: calc(var(--h) * 1.15); height: var(--h); border-radius: 11px; background: rgba(244, 248, 255, .1); font-size: calc(var(--h) * .58); line-height: 1; }
+  #satirlar .kare.d { background: #dbe6f6; }
+  #satirlar .kare.y { background: #7ddba6; } #satirlar .kare.v { background: #ffd166; } #satirlar .kare.n { background: #9aa8c2; } #satirlar .kare.k { background: #fff; }
+  #satirlar .kare i { position: absolute; right: -3px; bottom: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: #1a2744; color: #fff; font: 800 12px/18px system-ui, sans-serif; text-align: center; }
+  #satirlar .sayi { display: flex; gap: 5px; margin-left: 4px; }
+  #satirlar .sayi b { padding: 3px 9px; border-radius: 10px; background: #7ddba6; color: var(--murekkep); white-space: nowrap; }
+  #satirlar .sayi b + b { background: #ffd166; }
+  #mesaj { position: fixed; z-index: 1; top: 72px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 16px; background: #fff; color: var(--murekkep); font-weight: 800; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .35); pointer-events: none; }
+  #raf { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin-top: 12px; padding: 10px; border-radius: 16px; background: #dbe6f6; font-size: 1.7rem; }
+  .kutular { grid-template-columns: repeat(5, 1fr); }
+  .buyukHediye { font-size: 4rem; line-height: 1.1; }
+  .cozum { font-size: 2rem; letter-spacing: 6px; }
+  @media (orientation: landscape) and (max-width: 1000px) { #tahta { width: min(350px, 100vw - 500px); min-width: 290px; } }
+  @media (orientation: landscape) and (max-height: 560px) {
+    #sol { width: 290px; padding: 8px; }
+    #tahmin button { width: 46px; height: 46px; font-size: 1.6rem; }
+    #resimler { gap: 6px; margin-top: 8px; } #resimler button { height: 46px; font-size: 1.6rem; }
+    #isler { margin-top: 8px; } #isler button { min-height: 44px; }
+    #tahta { left: 314px; top: 66px; bottom: 6px; } #tahta, #satirlar { gap: 3px; }
+    #bilgiler li { padding: 2px 8px; font-size: .82rem; }
+  }
+  @media (orientation: landscape) { #mesaj { left: auto; right: 12px; transform: none; max-width: min(300px, 27vw); } }
+  @media (orientation: portrait) {
+    #sol { right: max(12px, env(safe-area-inset-right)); width: auto; max-width: 560px; margin-inline: auto; }
+    #resimler { grid-template-columns: repeat(7, 1fr); gap: 6px; } #resimler button { height: 52px; font-size: 1.75rem; border-radius: 12px; }
+    #tahta { left: 50%; transform: translateX(-50%); top: 212px; bottom: 236px; width: min(350px, 100vw - 24px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="tuval" aria-label="Hediye Şifresi oyun alanı" data-en-label="Secret Gift play area"></canvas>
+
+<div class="gosterge" id="gosterge" hidden>
+  <span class="rozet" id="baslik"></span>
+  <span class="bosluk"></span>
+  <button class="rozet" id="sesDugme" aria-label="Sesi aç veya kapat" data-en-label="Sound on or off"></button>
+  <button class="rozet" id="duraklat" aria-label="Duraklat" data-en-label="Pause">⏸</button>
+</div>
+
+<div id="tahta" hidden><ul id="bilgiler"></ul><ol id="satirlar"></ol></div>
+<div id="sol" hidden>
+  <div id="tahmin"></div>
+  <div id="resimler"></div>
+  <div id="isler"><button id="ipucu"></button><button id="dene" data-en="Try it!">Dene!</button></div>
+</div>
+<div id="mesaj" role="status" hidden></div>
+
+<div class="perde" id="perde"><div class="pano" id="pano"></div></div>
+
+<script src="ortak/dil.js"></script>
+<script src="ortak/ortak.js"></script>
+<script src="ortak/mevsim.js"></script>
+<script src="ortak/karakterler.js"></script>
+<script src="ortak/pano.js"></script>
+<script src="sifre/motor.js"></script>
+<script src="sifre/oyun.js"></script>
+</body>
+</html>
