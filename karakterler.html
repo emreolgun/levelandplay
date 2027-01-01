@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-en="Characters and Music">Karakter ve Müzik</title>
+<title data-en="Pick your character">Karakterini seç</title>
 <link rel="icon" href="ortak/simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ortak/simge-180.png">
 <link rel="manifest" href="site.webmanifest">
@@ -24,34 +24,35 @@
   .secenekler button[aria-pressed="true"] { border-color: var(--vurgu); background: #3d4a8a; }
   .secenekler button[aria-pressed="true"] span::before { content: "✅ "; }
   canvas { display: block; width: 100%; height: 170px; }
-  .isimler { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  .isimler { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; align-items: center; }
   .isimler button { min-height: 48px; padding: 6px 18px; border-radius: 16px; background: var(--gece-acik); font-weight: 800; font-size: 1.05rem; }
   .isimler button[aria-pressed="true"] { background: var(--vurgu); color: var(--murekkep); }
   .isimler input { width: 210px; min-height: 48px; padding: 6px 14px; border: 0; border-radius: 16px; font: inherit; font-size: 1.05rem; font-weight: 800; color: var(--murekkep); background: #fff; }
-  .muzik { grid-template-columns: repeat(5, 1fr) !important; }
-  @media (max-width: 700px) { .muzik { grid-template-columns: repeat(2, 1fr) !important; } }
-  .muzik button { padding: 14px 8px; }
-  .muzik b { display: block; font-size: 2rem; }
-  .alt { margin-top: 32px; text-align: center; }
+  .sekmeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+  .sekmeler button { min-height: 52px; padding: 4px; border-radius: 16px; background: var(--gece-acik); font-weight: 800; font-size: clamp(.9rem, 3.8vw, 1.1rem); }
+  .sekmeler button[aria-pressed="true"] { background: var(--vurgu); color: var(--murekkep); }
+  .alt { position: sticky; bottom: 12px; margin-top: 24px; text-align: center; }
   .evSabit { position: fixed; z-index: 2; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); background: #28325f; border: 2px solid var(--vurgu); text-decoration: none; }
 </style>
 </head>
 <body>
 <a class="rozet evSabit" href="index.html" aria-label="Ana sayfa" data-en-label="Home">🏠</a>
 <main>
-  <h1 style="padding-right:64px" data-en="Characters and music">Karakter ve müzik</h1>
+  <h1 style="padding-right:64px" data-en="Pick your character">Karakterini seç</h1>
   <p data-en="Tap the one you like, then give it a name.">Beğendiğine dokun, ismini de sen koy.</p>
+  <div class="sekmeler" id="sekmeler"></div>
   <div id="liste"></div>
   <div id="bahar" hidden><h2 data-en="Spring hats">İlkbahar şapkası</h2><div class="isimler"></div></div>
-  <h2 data-en="Music">Müzik</h2>
-  <div class="secenekler muzik" id="muzik"></div>
-  <p class="alt"><a class="dugme" href="index.html" data-en="Done">Tamam</a></p>
+  <p class="alt"><a class="dugme" id="tamam" href="index.html" data-en="Done">Tamam</a></p>
 </main>
 <script src="ortak/dil.js"></script>
 <script src="ortak/ortak.js"></script>
 <script src="ortak/mevsim.js"></script>
 <script src="ortak/karakterler.js"></script>
 <script>
+  // Hangi oyundan gelindiyse "Tamam" oraya döner
+  const oyun = new URLSearchParams(location.search).get('oyun');
+  if (['cati', 'labirent', 'agac', 'sifre', 'yaris', 'kartopu', 'gece', 'fabrika'].includes(oyun)) document.getElementById('tamam').href = oyun + '.html';
   const BASLIK = { karamel: T('Ana karakter', 'Hero'), paytak: T('Yardımcı', 'Helper'), yeti: T('Yaramaz', 'Troublemaker') };
   const ISIMLER = {
     karamel: T(['Pırıl', 'Zıpzıp', 'Fındık', 'Şimşek'], ['Sparkle', 'Bouncy', 'Nutty', 'Bolt']),
@@ -89,8 +90,12 @@
   const tuvaller = [];
   for (const ad in Karakterler.SECENEKLER) {
     const isimler = isimAlani(ad);
-    const h = document.createElement('h2'), kutu = document.createElement('div');
-    h.textContent = BASLIK[ad];
+    const sekme = document.createElement('button'), bolum = document.createElement('div'), kutu = document.createElement('div');
+    sekme.textContent = BASLIK[ad];
+    sekme.onclick = () => {
+      for (const b of document.getElementById('liste').children) b.hidden = b !== bolum;
+      for (const e of sekme.parentNode.children) e.setAttribute('aria-pressed', e === sekme);
+    };
     kutu.className = 'secenekler';
     for (const [gorunum, isim] of Object.entries(Karakterler.SECENEKLER[ad])) {
       const d = document.createElement('button'), t = document.createElement('canvas'), s = document.createElement('span');
@@ -105,8 +110,10 @@
       kutu.append(d);
       tuvaller.push({ ad, gorunum, t });
     }
-    document.getElementById('liste').append(h, kutu, isimler);
+    bolum.append(isimler, kutu);
+    document.getElementById('sekmeler').append(sekme); document.getElementById('liste').append(bolum);
   }
+  document.getElementById('sekmeler').firstChild.click();   // her seferinde tek karakter görünür
 
   // Şapka seçimi yalnızca ilkbaharda görünür
   const bahar = document.getElementById('bahar');
@@ -122,25 +129,10 @@
     bahar.lastChild.append(d);
   }
 
-  for (const [ad, m] of Object.entries(Ses.MUZIKLER)) {
-    const d = document.createElement('button'), b = document.createElement('b'), s = document.createElement('span');
-    b.textContent = m.simge; s.textContent = m.ad;
-    d.append(b, s);
-    d.setAttribute('aria-pressed', Ses.seciliMuzik() === ad);
-    d.onclick = () => {
-      Ses.baslat();
-      if (!Kayit.veri.ses && ad !== 'yok') Ses.degistir(); // ses kapalıysa duyulsun
-      Ses.muzikSec(ad);
-      Ses.muzik(true);
-      for (const e of d.parentNode.children) e.setAttribute('aria-pressed', e === d);
-    };
-    document.getElementById('muzik').append(d);
-  }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) Ses.muzik(false); });
-
   function ciz(ms) {
     const z = sakin ? 0 : ms / 1000, d = Math.min(devicePixelRatio || 1, 2);
     for (const { ad, gorunum, t } of tuvaller) {
+      if (!t.clientWidth) continue;                                    // kapalı sekme
       const w = t.clientWidth, h = t.clientHeight, c = t.getContext('2d');
       if (t.width !== Math.round(w * d) || t.height !== Math.round(h * d)) { t.width = Math.round(w * d); t.height = Math.round(h * d); }
       c.setTransform(d, 0, 0, d, 0, 0);

@@ -38,27 +38,11 @@
     oynaniyor = false;
     tut('kos', false); tut('egil', false);
   }
-  const isimSor = () => { gostergeGoster(false); Pano.isimSor(menu); };
-  const skorTablosu = () => { gostergeGoster(false); Pano.skorTablosu(menu); };
 
   function menu() {
     gostergeGoster(false);
-    const satirlar = M.BOLUMLER.map((b, i) => {
-      const no = i + 1, acik = no <= kayit.acik;
-      const simgeler = b.gorevler.map(g => GOREV[g].simge).join('');
-      const sag = !acik ? '🔒' : kayit.gorev[no] ? '✅' : T('Oyna', 'Play');
-      return `<button id="b${no}" ${acik ? '' : 'disabled'} class="${no === kayit.acik ? 'siradaki' : ''}">
-        <span>${no}.</span><span>${bolumAd(no)} ${simgeler}</span><span>${sag}</span></button>`;
-    }).join('');
-    const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
-    M.BOLUMLER.forEach((_, i) => { dugmeler['b' + (i + 1)] = () => tanit(i + 1); });
-    pano(`<h1>${T(`Çatı Koşusu`, `Roof Runner`)}</h1>
-      <p>${T(`Uykucu ${ad('yeti')} gürültüye kızdı, her şeyi karıştırdı! ${ad('karamel')} çatılarda koşsun, görevleri yapın, yılbaşını kurtarın.`, `Sleepy ${ad('yeti')} could not sleep and made a big mess! Run on the roofs with ${ad('karamel')}. Finish the missions and save New Year!`)}</p>
-      <p>${T(`<b>Dokun:</b> zıpla. <b>Havada bir daha dokun:</b> bir kez daha zıpla.`, `<b>Tap:</b> jump. <b>Tap again in the air:</b> jump again.`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
-      <button class="dugme sade" id="skor">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button></div>
-      <div class="bolumler">${satirlar}</div>
-      <a class="dugme sade" href="index.html">${T(`Ana menü`, `Main menu`)}</a>`, dugmeler);
+    const m = Pano.bolumler({ adlar: M.BOLUMLER.map((_, i) => bolumAd(i + 1)), acik: kayit.acik, isaret: n => (kayit.gorev[n] ? '✅' : ''), git: tanit });
+    pano(`<h1>${T('Çatı Koşusu', 'Roof Runner')}</h1><p>${T('Çatılarda koş! Zıplamak için <b>dokun</b>, havada <b>bir daha dokun.</b>', 'Run on the roofs! <b>Tap</b> to jump. <b>Tap again</b> in the air.')}</p>${m.html}<div class="dugmeler">${Pano.karakterDugmesi()}</div>`, m.d);
   }
 
   function gostergeGoster(acik) {
@@ -138,9 +122,8 @@
       <div class="dugmeler">
       ${son ? '' : `<button class="dugme" id="d1">${T(`Sonraki bölüm`, `Next level`)}</button>`}
       <button class="dugme sade" id="d2">${T(`Tekrar oyna`, `Play again`)}</button>
-      <button class="dugme sade" id="d4">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button>
       <button class="dugme sade" id="d3">${T(`Bölümler`, `Levels`)}</button></div>`,
-    { d4: skorTablosu, ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu });
+    { ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu });
   }
 
   function kaybetti() {

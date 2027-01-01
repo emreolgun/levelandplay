@@ -30,17 +30,12 @@ const Birlikte = {
     const yeniOyun = () => M.yeni(no, Math.random, kayit.usta);
     function menu() {
       ekran(false); s = null;
-      const d = {};
-      const kutular = M.BOLUMLER.map((_, i) => {
-        const n = i + 1, acik = acikMi(n);
-        if (acik) d['b' + n] = () => tanit(n);
-        return `<button id="b${n}" ${acik ? '' : 'disabled'} class="${O.takim && n === kayit.acik && !yildizlar()[n] ? 'siradaki' : ''}"><span>${n}.</span><span>${O.bolumAd(n)}</span><span>${O.takim ? (acik ? '⭐'.repeat(yildizlar()[n] || 0) || T('Oyna', 'Play') : '🔒') : T('Oyna', 'Play')}</span></button>`;
-      }).join('');
+      const m = Pano.bolumler({ adlar: M.BOLUMLER.map((_, i) => O.bolumAd(i + 1)), acik: O.takim ? kayit.acik : M.BOLUMLER.length, isaret: n => (O.takim ? '⭐'.repeat(yildizlar()[n] || 0) : ''), git: n => tanit(n), goster: O.takim });
+      if (!O.takim) m.d.oyna = () => tanit(no);
       pano(`<h1>${O.simge} ${O.baslik}</h1><p>${O.anlat}</p>
         ${O.takim || !M.bot ? '' : `<div class="kimle"><button id="iki" class="${kayit.bot ? '' : 'secili'}">${T('👫 İki kişi', '👫 Two players')}</button><button id="bot" class="${kayit.bot ? 'secili' : ''}">${T('🤖 Bilgisayara karşı', '🤖 Play the computer')}</button></div>`}
         <div class="kimle"><button id="u0" class="${kayit.usta ? '' : 'secili'}">${T('🙂 Normal', '🙂 Normal')}</button><button id="u1" class="${kayit.usta ? 'secili' : ''}">${T('🔥 Usta', '🔥 Expert')}</button></div>
-        <div class="bolumler">${kutular}</div><div class="dugmeler"><button class="dugme sade" id="d3"></button><a class="dugme sade" href="index.html">${T('Ana sayfa', 'Home')}</a></div>`, d);
-      Pano.muzikDugmesi('d3');
+        ${m.html}<div class="dugmeler">${Pano.karakterDugmesi()}</div>`, m.d);
       for (const u of [0, 1]) $('u' + u).onclick = () => { kayit.usta = !!u; Kayit.sakla(); menu(); };
       if ($('iki')) for (const [id, b] of [['iki', false], ['bot', true]]) $(id).onclick = () => { kayit.bot = b; Kayit.sakla(); menu(); };
     }

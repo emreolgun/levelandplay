@@ -34,7 +34,10 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; user-sel
 .bolumler button.siradaki { background: var(--kirmizi); color: #fff; }
 .bolumler button:disabled { cursor: default; color: #98a4d2; background: #1b2347; }
 .dugmeler { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
-.kutular { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+.kutular { display: grid; grid-template-columns: repeat(var(--k, 4), 1fr); gap: 10px; margin: 18px 0 4px; }
+.dugme.oyna { width: 100%; min-height: 72px; margin-top: 16px; flex-direction: column; font-size: 1.6rem; line-height: 1.15; }
+.dugme.oyna small { font-size: 1rem; }
+.dugmeler > .dugme:first-child:not(.sade) { width: 100%; }
 .kutular button { min-height: 72px; padding: 6px 2px; border-radius: 16px; background: var(--kutu); font-size: 1.35rem; font-weight: 800; }
 .kutular small { display: block; min-height: 1.3em; font-size: .8rem; }
 .kutular .siradaki { background: var(--kirmizi); color: #fff; }
@@ -42,8 +45,9 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; user-sel
 .buyukYildiz { font-size: 2.4rem; letter-spacing: 4px; }
 .buyukYildiz i { font-style: normal; filter: grayscale(1); opacity: .35; }
 @media (max-height: 480px) {
-  .kutular { grid-template-columns: repeat(6, 1fr); margin: 10px 0; }
-  .kutular button { min-height: 58px; }
+  .kutular { grid-template-columns: repeat(var(--g, 6), 1fr); margin: 10px 0 0; }
+  .kutular button { min-height: 54px; }
+  .dugme.oyna { min-height: 54px; margin-top: 8px; }
   .pano { padding: 14px 20px; width: min(100%, 640px); }
   .pano p { margin-top: 6px; font-size: 1rem; }
   .bolumler { grid-template-columns: 1fr 1fr; margin: 10px 0; }

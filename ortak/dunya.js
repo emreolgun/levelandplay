@@ -49,5 +49,5 @@ const Dunya = (() => {
     if (!c.hata) { delete Kayit.veri.profil; delete Kayit.veri.skorlar?.[p.ad]; Kayit.sakla(); }
     return c;
   }
-  return { acik: !!ADRES, profil, misafir, kayit: (a, s, m) => gir('/kayit', a, s, m), giris: (a, s, m) => gir('/giris', a, s, m), gonder, sifre, cikis, sil, tablo: () => istek('/liste') };
+  return { acik: !!ADRES, profil, misafir, adBak: ad => istek('/adBak', { ad }), kayit: (a, s, m) => gir('/kayit', a, s, m), giris: (a, s, m) => gir('/giris', a, s, m), gonder, sifre, cikis, sil, tablo: () => istek('/liste') };
 })();

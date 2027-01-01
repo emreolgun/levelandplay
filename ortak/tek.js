@@ -14,20 +14,12 @@ const Tek = {
 
     const pano = (html, dugmeler) => { if (oynuyor) O.dur?.(); oynuyor = false; Pano.ac(html, dugmeler); };
     function ekran(a) { acik = a; $('gosterge').hidden = !a; if (!a) $('mesaj').hidden = true; O.ekran?.(a); }
-    const skorTablosu = () => { ekran(false); Pano.skorTablosu(menu); }, isimSor = () => { ekran(false); Pano.isimSor(menu); };
 
     function menu() {
       ekran(false); tur++; sonra = [];
-      const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
-      const satirlar = O.adlar.map((ad, i) => {
-        const n = i + 1, a = n <= kayit.acik;
-        if (a) dugmeler['b' + n] = () => tanit(n);
-        return `<button id="b${n}" ${a ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}"><span>${n}.</span><span>${ad}</span><span>${a ? '⭐'.repeat(kayit.yildiz[n] || 0) || T('Oyna', 'Play') : '🔒'}</span></button>`;
-      }).join('');
-      if (O.ek) dugmeler.ek = () => basla(0);                           // bölümsüz, serbest oyun (bölüm no 0)
-      pano(`<h1>${O.simge} ${O.baslik}</h1><p>${O.anlat}</p>
-        <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button><button class="dugme sade" id="skor">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button></div>
-        ${O.ek ? `<p><button class="dugme" id="ek">${O.ek}</button></p>` : ''}<div class="bolumler">${satirlar}</div><a class="dugme sade" href="index.html">${T('Ana menü', 'Main menu')}</a>`, dugmeler);
+      const m = Pano.bolumler({ adlar: O.adlar, acik: kayit.acik, isaret: n => '⭐'.repeat(kayit.yildiz[n] || 0), git: tanit });
+      if (O.ek) m.d.ek = () => basla(0);                                // bölümsüz, serbest oyun (bölüm no 0)
+      pano(`<h1>${O.simge} ${O.baslik}</h1><p>${O.anlat}</p>${m.html}${O.ek ? `<div class="dugmeler"><button class="dugme sade" id="ek">${O.ek}</button></div>` : ''}`, m.d);
     }
     function tanit(n) {
       Ses.baslat(); ekran(false); no = n;

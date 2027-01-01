@@ -40,26 +40,14 @@
   // ---------- Panolar ----------
   function pano(html, dugmeler) { Pano.ac(html, dugmeler); oynaniyor = false; }
   function oyunEkrani(acik) { $('gosterge').hidden = $('sol').hidden = $('tahta').hidden = !acik; if (!acik) $('mesaj').hidden = true; }
-  const skorTablosu = () => { oyunEkrani(false); Pano.skorTablosu(menu); };
-  const isimSor = () => { oyunEkrani(false); Pano.isimSor(menu); };
   const acikBolum = n => n <= kayit.acik;
 
   function menu() {
     oyunEkrani(false);
     o = acilis = null;
-    const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
-    const kutular = M.BOLUMLER.map((_, i) => {
-      const n = i + 1, acik = acikBolum(n);
-      if (acik) dugmeler['b' + n] = () => tanit(n);
-      return `<button id="b${n}" ${acik ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}" aria-label="${n}. ${bolumAd(n)}${acik ? '' : T(', kilitli', ', locked')}">${n}<small>${acik ? '⭐'.repeat(kayit.yildiz[n] || 0) : '🔒'}</small></button>`;
-    }).join('');
-    pano(`<h1>${T('Şifre Kırıcı', 'Code Breaker')}</h1>
-      <p>${T(`Uykucu ${ad('yeti')} uyurgezer oldu ve bütün hediyeleri kilitledi! Uyanınca şifreleri unuttu. Kilitleri açabilir misin?`, `Sleepy ${ad('yeti')} walked in a dream and locked all the gifts! Now the codes are lost. Can you open the locks?`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
-      <button class="dugme sade" id="skor">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button></div>
-      <div class="kutular">${kutular}</div>
-      ${kayit.raf.length ? `<p><b>${T('Bulduğun hediyeler', 'Your gifts')}: ${kayit.raf.length}/${HEDIYELER.length}</b></p><div id="raf">${kayit.raf.map(i => `<span>${HEDIYELER[i] || ''}</span>`).join('')}</div>` : ''}
-      <div class="dugmeler"><a class="dugme sade" href="index.html">${T('Ana menü', 'Main menu')}</a></div>`, dugmeler);
+    const m = Pano.bolumler({ adlar: M.BOLUMLER.map((_, i) => bolumAd(i + 1)), acik: kayit.acik, isaret: n => '⭐'.repeat(kayit.yildiz[n] || 0), git: tanit });
+    pano(`<h1>${T('Şifre Kırıcı', 'Code Breaker')}</h1><p>${T('Hediyeler kilitli! İpuçlarına bak, şifreyi bul.', 'The gifts are locked! Use the clues and find the code.')}</p>${m.html}<div class="dugmeler">${Pano.karakterDugmesi()}</div>
+      ${kayit.raf.length ? `<p><b>${T('Bulduğun hediyeler', 'Your gifts')}: ${kayit.raf.length}/${HEDIYELER.length}</b></p><div id="raf">${kayit.raf.map(i => `<span>${HEDIYELER[i] || ''}</span>`).join('')}</div>` : ''}`, m.d);
   }
 
   function tanit(n) {
@@ -117,9 +105,8 @@
       <div class="dugmeler">
       ${son ? '' : `<button class="dugme" id="d1">${T('Sonraki bölüm', 'Next level')}</button>`}
       <button class="dugme sade" id="d2">${T('Tekrar oyna', 'Play again')}</button>
-      <button class="dugme sade" id="d4">${T('🏆 Skor tablosu', '🏆 Scoreboard')}</button>
       <button class="dugme sade" id="d3">${T('Bölümler', 'Levels')}</button></div>`,
-    { ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu, d4: skorTablosu });
+    { ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu });
   }
 
   function hakBitti() {

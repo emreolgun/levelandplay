@@ -11,10 +11,8 @@
   let istek = null;
 
   yer.innerHTML = `<img src="ortak/simge.svg" alt=""><p><b>${T('Uygulama gibi ekle', 'Add it like an app')}</b><small>${T('Tam ekran açılır, internetsiz de oynanır.', 'Full screen. You can play offline too.')}</small></p>
-    <button class="dugme" id="uygEkle">${apple ? T('Nasıl?', 'How?') : T('Ekle', 'Add')}</button><button id="uygKapat" aria-label="${T('Kapat', 'Close')}">✕</button>`;
-  // Kapatılınca sayfanın altına iner, kaybolmaz
-  const asagi = () => { document.querySelector('main').append(yer); document.getElementById('uygKapat').hidden = true; };
-  const goster = () => { if (Kayit.veri.uygAsagi) asagi(); yer.hidden = false; };
+    <button class="dugme" id="uygEkle">${apple ? T('Nasıl?', 'How?') : T('Ekle', 'Add')}</button>`;
+  const goster = () => { yer.hidden = false; };
 
   const adimlar = apple
     ? T([...(uygIci ? ['Önce bu sayfayı <b>Safari</b>’de aç.'] : []), 'Safari’nin <b>Paylaş</b> düğmesine dokun (oklu kare <span aria-hidden="true">⬆️</span>). Adres çubuğunun yanında ya da ekranın altında. Yoksa <b>•••</b> düğmesinin içinde.', 'Listeyi aşağı kaydır, <b>Ana Ekrana Ekle</b> yazısına dokun.', '“Web Uygulaması Olarak Aç” yazısı varsa açık kalsın. Sağ üstteki <b>Ekle</b> düğmesine dokun.', 'Oyun kolu simgesi ana ekranına gelir. Son sayfaya da bak!'],
@@ -37,6 +35,5 @@
     i.prompt();
     if ((await i.userChoice).outcome === 'accepted') yer.hidden = true;
   };
-  document.getElementById('uygKapat').onclick = () => { Kayit.veri.uygAsagi = true; Kayit.sakla(); asagi(); };
   if (apple || android) goster();
 })();

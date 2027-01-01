@@ -40,24 +40,11 @@
     oynaniyor = false;
   }
   function oyunEkrani(acik) { $('gosterge').hidden = $('tuslar').hidden = !acik; }
-  const skorTablosu = () => { oyunEkrani(false); Pano.skorTablosu(menu); };
-  const isimSor = () => { oyunEkrani(false); Pano.isimSor(menu); };
 
   function menu() {
     oyunEkrani(false);
-    const dugmeler = { oyuncu: isimSor, skor: skorTablosu };
-    const kutular = BOLUMLER.map((q, i) => {
-      const n = i + 1, acik = n <= kayit.acik;
-      if (acik) dugmeler['b' + n] = () => tanit(n);
-      return `<button id="b${n}" ${acik ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}" aria-label="${n}. ${bolumAd(n)}${acik ? '' : T(', kilitli', ', locked')}">${n}<small>${acik ? '⭐'.repeat(kayit.yildiz[n] || 0) : '🔒'}</small></button>`;
-    }).join('');
-    pano(`<h1>${T(`Buz Kaçışı`, `Ice Escape`)}</h1>
-      <p>${T(`Uykucu ${ad('yeti')} öyle bir horladı ki her yer buz tuttu! Yavrular buzun içinde kaldı. ${ad('karamel')} kayarak onları kurtarsın.`, `Sleepy ${ad('yeti')} snored very loudly and now everything is ice! The babies are in the ice. Slide with ${ad('karamel')} and save them!`)}</p>
-      <p>${T(`Yön düğmelerine bas ya da <b>parmağını kaydır.</b>`, `Press the arrow buttons or <b>swipe.</b>`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
-      <button class="dugme sade" id="skor">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button></div>
-      <div class="kutular">${kutular}</div>
-      <a class="dugme sade" href="index.html">${T(`Ana menü`, `Main menu`)}</a>`, dugmeler);
+    const m = Pano.bolumler({ adlar: BOLUMLER.map((_, i) => bolumAd(i + 1)), acik: kayit.acik, isaret: n => '⭐'.repeat(kayit.yildiz[n] || 0), git: tanit });
+    pano(`<h1>${T('Buz Kaçışı', 'Ice Escape')}</h1><p>${T('Buzda kay, yavruları kurtar! <b>Parmağını kaydır</b> ya da oklara bas.', 'Slide on the ice and save the babies! <b>Swipe</b> or press the arrows.')}</p>${m.html}<div class="dugmeler">${Pano.karakterDugmesi()}</div>`, m.d);
   }
 
   function tanit(n) {
@@ -122,9 +109,8 @@
       <div class="dugmeler">
       ${son ? '' : `<button class="dugme" id="d1">${T(`Sonraki bölüm`, `Next level`)}</button>`}
       <button class="dugme sade" id="d2">${T(`Tekrar oyna`, `Play again`)}</button>
-      <button class="dugme sade" id="d4">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button>
       <button class="dugme sade" id="d3">${T(`Bölümler`, `Levels`)}</button></div>`,
-    { ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu, d4: skorTablosu });
+    { ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu });
   }
 
   function gosterge() {

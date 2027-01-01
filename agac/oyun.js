@@ -43,24 +43,13 @@
     $('gosterge').hidden = $('sol').hidden = !acik;
     $('dilekler').hidden = !acik || mod !== 'gorev';
   }
-  const skorTablosu = () => { oyunEkrani(false); Pano.skorTablosu(menu); };
-  const isimSor = () => { oyunEkrani(false); Pano.isimSor(menu); };
 
   function menu() {
     oyunEkrani(false);
-    const dugmeler = { oyuncu: isimSor, skor: skorTablosu, serbest: serbestMenu };
-    const kutular = BOLUMLER.map((q, i) => {
-      const n = i + 1, acik = n <= kayit.acik;
-      if (acik) dugmeler['b' + n] = () => tanit(n);
-      return `<button id="b${n}" ${acik ? '' : 'disabled'} class="${n === kayit.acik && !kayit.yildiz[n] ? 'siradaki' : ''}" aria-label="${n}. ${bolumAd(n)}${acik ? '' : T(', kilitli', ', locked')}">${n}<small>${acik ? '⭐'.repeat(kayit.yildiz[n] || 0) : '🔒'}</small></button>`;
-    }).join('');
-    pano(`<h1>${T(`Ağaç Stüdyosu`, `Tree Studio`)}</h1>
-      <p>${T(`Uykucu ${ad('yeti')} öyle bir hapşırdı ki köydeki ağaçların bütün süsleri uçtu! Her komşunun bir dileği var. Ağaçları yeniden süsle.`, `Sleepy ${ad('yeti')} sneezed and all the toys flew off the trees! Everyone in the village has a wish. Can you help?`)}</p>
-      <div class="oyuncu"><button class="dugme sade" id="oyuncu">👤 ${Kayit.oyuncu()}</button>
-      <button class="dugme sade" id="skor">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button></div>
-      <div class="kutular">${kutular}</div>
-      <div class="dugmeler"><button class="dugme" id="serbest">${T(`🎨 Kendi ağacın`, `🎨 Your own tree`)}</button>
-      <a class="dugme sade" href="index.html">${T(`Ana menü`, `Main menu`)}</a></div>`, dugmeler);
+    const m = Pano.bolumler({ adlar: BOLUMLER.map((_, i) => bolumAd(i + 1)), acik: kayit.acik, isaret: n => '⭐'.repeat(kayit.yildiz[n] || 0), git: tanit });
+    m.d.serbest = serbestMenu;
+    pano(`<h1>${T('Ağaç Stüdyosu', 'Tree Studio')}</h1><p>${T('Ağaçların süsleri uçtu! Komşuların dileklerine göre yeniden süsle.', 'The toys flew off the trees! Read the wishes and decorate them again.')}</p>
+      ${m.html}<div class="dugmeler"><button class="dugme sade" id="serbest">${T('🎨 Kendi ağacın', '🎨 Your own tree')}</button>${Pano.karakterDugmesi()}</div>`, m.d);
   }
 
   function tanit(n) {
@@ -126,9 +115,8 @@
       <div class="dugmeler">
       ${son ? '' : `<button class="dugme" id="d1">${T(`Sonraki ağaç`, `Next tree`)}</button>`}
       <button class="dugme sade" id="d2">${T(`Tekrar oyna`, `Play again`)}</button>
-      <button class="dugme sade" id="d4">${T(`🏆 Skor tablosu`, `🏆 Scoreboard`)}</button>
       <button class="dugme sade" id="d3">${T(`Bölümler`, `Levels`)}</button></div>`,
-    { ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu, d4: skorTablosu });
+    { ...(son ? {} : { d1: () => tanit(no + 1) }), d2: () => basla(no), d3: menu });
   }
 
   // ---------- Serbest tasarım ----------

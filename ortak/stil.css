@@ -89,3 +89,9 @@ h1, h2, p { margin: 0; text-wrap: balance; }
 .profil .skor td { padding: 8px; border-bottom: 2px solid var(--kutu); text-align: left; overflow-wrap: anywhere; }
 .profil .skor td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .profil .skor .ben { background: #4d3c10; }
+.profil .alta { display: grid; gap: 14px; margin-top: 18px; }
+.profil .alta .dugme { width: 100%; min-height: 64px; }
+.profil .geri { position: absolute; left: 8px; top: 8px; width: 48px; height: 48px; border-radius: 12px; background: none; font-size: 1.1rem; }
+.profil .adim { margin: 0 0 2px; color: #8ff2e5; font-weight: 800; }
+.profil form .not { margin: 4px 0 0; font-weight: 700; }
+.profil form .baglanti { justify-self: center; }

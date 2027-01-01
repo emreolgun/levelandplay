@@ -1,4 +1,4 @@
-// Oyunların ortak panoları: profil ve skor tablosuna geçiş, müzik düğmesi.
+// Oyunların ortak panoları: bölüm menüsü, ana sayfa düğmesi, müzik düğmesi.
 // Sayfada #perde içinde #pano bulunmalı.
 const Pano = (() => {
   const $ = id => document.getElementById(id);
@@ -17,8 +17,21 @@ const Pano = (() => {
     Ses.muzik(true);
   }
 
-  // Oyun menüsündeki ad ve skor düğmeleri ortak profili açar (ortak/profil.js)
-  const isimSor = sonra => Profil.ac(sonra), skorTablosu = sonra => Profil.tablo(sonra);
+  // Bütün oyunların menüsü aynı: büyük "Oyna" düğmesi sıradaki bölümü açar, altında bölüm kutuları.
+  // Ad ve skor tablosu yalnızca ana ekranda. { html, d } döner; oyun kendi başlığını ekler.
+  function bolumler({ adlar, acik, isaret, git, goster = true }) {
+    const SON = adlar.length, n = Math.min(acik, SON), d = { oyna: () => git(n) };
+    const kutu = adlar.map((ad, i) => {
+      const k = i + 1, a = k <= acik;
+      if (a) d['b' + k] = () => git(k);
+      return `<button id="b${k}" ${a ? '' : 'disabled'} class="${goster && k === n && !isaret(k) ? 'siradaki' : ''}" aria-label="${k}. ${ad}${a ? '' : T(', kilitli', ', locked')}">${k}<small>${a ? isaret(k) || '' : '🔒'}</small></button>`;
+    }).join('');
+    const sira = SON <= 6 ? [3, 6] : SON === 8 ? [4, 8] : SON === 10 ? [5, 10] : [4, 6];
+    return { d, html: `<button class="dugme oyna" id="oyna">▶ ${T('Oyna', 'Play')}${goster ? `<small>${n}. ${adlar[n - 1]}</small>` : ''}</button><div class="kutular" style="--k:${sira[0]};--g:${sira[1]}">${kutu}</div>` };
+  }
+
+  // Karakterleri kullanan oyunların menüsünde: seçim sayfasını açar, "Tamam" aynı oyuna döner
+  const karakterDugmesi = () => `<a class="dugme sade" href="karakterler.html?oyun=${(/([a-z]+)\.html$/.exec(location.pathname) || [])[1] || ''}">${T('🦸 Karakterini seç', '🦸 Pick your character')}</a>`;
 
   // Basınca sıradaki müziğe geçen düğme
   function muzikDugmesi(id) {
@@ -32,5 +45,5 @@ const Pano = (() => {
     yaz();
   }
 
-  return { ac, kapat, isimSor, skorTablosu, muzikDugmesi };
+  return { ac, kapat, bolumler, karakterDugmesi, muzikDugmesi };
 })();
