@@ -9,7 +9,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Level&amp;Play">
+<meta name="apple-mobile-web-app-title" content="Level &amp; Play">
 <meta name="theme-color" content="#0e1430">
 <link rel="stylesheet" href="ortak/stil.css">
 <link rel="stylesheet" href="ortak/oyun.css">
@@ -66,6 +66,16 @@
   }
   @media (max-width: 480px) { .gosterge { flex-wrap: nowrap; gap: 6px; } .gosterge .rozet { padding: 6px 10px; font-size: 1rem; white-space: nowrap; } .gosterge button { min-width: 44px; } }
   @media (orientation: portrait) and (max-height: 700px) { #renkler button { height: 34px; } #aletler button { height: 38px; } #isler button { min-height: 46px; } }
+  /* Uzaktan oynarken tahmin: karışık harf kutuları */
+  #sol [hidden] { display: none; }
+  #tahmin { display: grid; gap: 8px; text-align: center; }
+  #tahminNot { font-weight: 800; }
+  #kutu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  #kutu button { height: 48px; border-radius: 12px; background: var(--vurgu); color: var(--murekkep); font-size: 1.35rem; font-weight: 900; }
+  #harfSil { min-height: 46px; border-radius: 14px; background: var(--kutu); color: #fff; font-weight: 800; }
+  #harfler.olmadi { background: var(--kirmizi); }
+  @media (orientation: portrait) { #kutu { grid-template-columns: repeat(7, 1fr); gap: 6px; } }
+  @media (orientation: landscape) and (max-height: 560px) { #kutu { grid-template-columns: repeat(5, 1fr); gap: 5px; } #kutu button { height: 38px; } #harfSil { min-height: 38px; } }
 </style>
 </head>
 <body>
@@ -86,6 +96,7 @@
   <div id="renkler"></div>
   <div id="aletler"></div>
   <div id="isler"><button id="bak" data-en="👀 My word">👀 Kelimem</button><button id="bildi" data-en="🎉 Got it!">🎉 Bildiler!</button></div>
+  <div id="tahmin" hidden></div>
 </div>
 
 <div class="perde" id="perde"><div class="pano" id="pano"></div></div>
@@ -94,6 +105,7 @@
 <script src="ortak/ortak.js"></script>
 <script src="ortak/mevsim.js"></script>
 <script src="ortak/pano.js"></script>
+<script src="ortak/uzak.js"></script>
 <script src="ciz/kelimeler.js"></script>
 <script src="ciz/motor.js"></script>
 <script src="ciz/oyun.js"></script>

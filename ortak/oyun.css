@@ -54,3 +54,22 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; user-sel
   .dugmeler { margin-top: 10px; }
 }
 @media (max-width: 480px) { .gosterge { gap: 5px; } .gosterge button, .gosterge .ev { min-width: 44px; padding-inline: 8px; } }
+/* Uzaktan oynama (ortak/uzak.js) */
+.pano .odaKod { margin: 12px auto; text-align: center; font-size: clamp(2.4rem, 12vw, 3.4rem); font-weight: 900; letter-spacing: .06em; color: #8ff2e5; }
+.pano input.odaKod { display: block; width: 100%; max-width: 320px; }
+#uzakPerde { z-index: 30; }
+.dugmeler.alta { display: grid; }
+.tepkiler { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.tepkiler button { width: 50px; height: 50px; padding: 0; border-radius: 14px; background: var(--kutu); font-size: 1.6rem; line-height: 1; }
+.tepki { position: fixed; z-index: 40; left: 50%; top: 22%; font-size: 6rem; line-height: 1; transform: translateX(-50%); pointer-events: none; animation: tepki 1.6s ease-out forwards; }
+.tepki.benden { top: 62%; font-size: 3.4rem; }
+@keyframes tepki { 0% { opacity: 0; transform: translateX(-50%) scale(.3); } 15% { opacity: 1; transform: translateX(-50%) scale(1.1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(-50px); } }
+@media (prefers-reduced-motion: reduce) { .tepki { animation: none; } }
+
+/* Yan tutulan telefonda anlatım uzunsa bile büyük düğme hep görünür, yazı arkasından kayar */
+@media (max-height: 440px) {
+  .pano .dugmeler:not(.alta):has(> .dugme:not(.sade)) { position: sticky; bottom: -2px; z-index: 2; padding: 6px 0; background: #141c44; box-shadow: 0 -10px 12px #141c44; flex-wrap: nowrap; gap: 8px; }
+  .pano .dugmeler:not(.alta):has(> .dugme:not(.sade)) > .dugme { padding-inline: 14px; }
+  .pano .dugmeler > .dugme:first-child:not(.sade) { flex: 1 1 40%; width: auto; }
+  .pano .dugmeler:has(> :nth-child(4)) { flex-wrap: wrap; }
+}

@@ -3,7 +3,7 @@
   const M = GeceMotor, B = Birlikte, [yavruSimge, yavruAd] = Karakterler.yavru(), yaramaz = Kayit.ad('yeti');
   const AD = [T('İlk Gece', 'First Night'), T('Şşt, Uyuyor!', 'Shh, Sleeping!'), T('Pil Bitiyor', 'Low Battery'), T('Kayalı Yol', 'Rocky Road'), T('Sönen Fener', 'Weak Light'), T('Rüzgârlı Gece', 'Windy Night'), T('Kara Orman', 'Dark Forest'), T('Gecenin Sonu', 'End of the Night')];
   const ANLAT = [
-    [T(`${yavruSimge} Karanlıkta kaybolan yavruları toplayın. Kaç tane gerektiği yukarıda yazar.`, `${yavruSimge} Find the lost babies in the dark. Look at the top to see how many.`), T('🔦 Fener nereyi gösterirse orası görünür. Birbirinizle konuşun!', '🔦 You only see what the light shows. Talk to each other!'), T('🪵 Kütüklere çarpmayın. 4 canınız var.', '🪵 Don’t hit the logs. You have 4 hearts.')],
+    [T(`${yavruSimge} Karanlıkta kaybolan yavruları toplayın. Kaç tane gerektiği yukarıda yazar.`, `${yavruSimge} Find the lost babies in the dark. Look at the top to see how many.`), T('🔦 Fener nereyi gösterirse orası görünür. Birbirinizle konuşun!', '🔦 You only see what the light shows. Talk to each other!'), T('🪵 Kütüklere çarpmayın. 4 canınız var.', '🪵 Don’t hit the logs. You have 4 hearts.'), T('🌠 Yola düşen yıldızı yakalarsanız bir sürpriz olur!', '🌠 Catch the fallen star for a surprise!')],
     [T(`💤 ${yaramaz} yolun ortasında uyuyor! Yaklaşınca çan çalın, kenara çekilsin.`, `💤 ${yaramaz} sleeps on the road! Go near and ring the bell to wake them up.`)],
     [T('🔋 Fenerin pili azalıyor! Pil toplayınca ışık yine uzağa gider.', '🔋 The light gets weak! Pick up a battery to make it strong again.')],
     [T('🪨 Kayalar geldi, yol da kıvrılıyor.', '🪨 Now there are rocks, and the road turns more.')],
@@ -30,6 +30,7 @@
       if (o.o === 'carpma') { api.sac(x, y, ['#fff', '#b98a5a'], 20); api.sars(0.3); }
       if (o.o === 'yavru') { api.sac(x, y, ['#ffd166', '#fff'], 16); api.yaz(x, y - 50, T(`${s.yavru}. ${yavruAd} kurtuldu!`, `Saved ${yavruAd} no. ${s.yavru}!`)); }
       if (o.o === 'pil') api.yaz(x, y - 50, T('Işık güçlendi!', 'Strong light!'));
+      if (o.o === 'yildiz') { api.sac(x, y, ['#ffe14d', '#fff', '#8fd6f7'], 40); api.yaz(x, y - 50, T('Gece gündüz oldu!', 'Night is day!')); }
       if (o.o === 'uyandi') api.yaz(x, y - 50, T('Ayy, pardon!', 'Oh, sorry!'));
       if (o.o === 'bitti' && s.kazandi) api.sac(x, y, ['#ffd166', '#e0323e', '#35b24a', '#33a7ff'], 50);
     },
@@ -65,7 +66,7 @@
       // karanlık: ayrı tuvale çizilir, kızağın çevresi ve fenerin önü silinir
       const w = Math.ceil(e.w / 2), h = Math.ceil(e.h / 2);
       if (perde.width !== w || perde.height !== h) { perde.width = w; perde.height = h; }
-      p.setTransform(1, 0, 0, 1, 0, 0); p.globalCompositeOperation = 'source-over'; p.clearRect(0, 0, w, h); p.fillStyle = 'rgba(6,10,30,.955)'; p.fillRect(0, 0, w, h);
+      p.setTransform(1, 0, 0, 1, 0, 0); p.globalCompositeOperation = 'source-over'; p.clearRect(0, 0, w, h); p.fillStyle = `rgba(6,10,30,${0.955 - 0.8 * Math.min(1, s.parlak)})`; p.fillRect(0, 0, w, h);
       p.scale(0.5, 0.5); p.globalCompositeOperation = 'destination-out';
       let g = p.createRadialGradient(kx, ky, 20 * o, kx, ky, 92 * o); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); p.fillStyle = g; p.beginPath(); p.arc(kx, ky, 92 * o, 0, 7); p.fill();
       const L = M.menzil(s) * o * (e.sakin || s.pil > 0.25 || !b.pil ? 1 : 0.92 + Math.sin(saat * 23) * 0.08), yon = -Math.PI / 2 + s.aci;
@@ -76,6 +77,7 @@
       for (const n of gor) if (!n.al && n.y > s.y) {
         const [x, y] = yer(n.x, n.y);
         if (n.tur === 'uyuyan' && !n.uyandi) { c.globalAlpha = 0.55 + Math.sin(saat * 2) * 0.2; c.fillStyle = '#cfe0ff'; c.font = `800 ${24 * o}px system-ui`; c.textAlign = 'center'; c.fillText('z z Z', x + 26 * o, y - 60 * o); c.globalAlpha = 1; }
+        if (n.tur === 'yildiz') { B.yuvar(c, x, y, (30 + Math.sin(saat * 4) * 4) * o, (30 + Math.sin(saat * 4) * 4) * o, 'rgba(255,225,77,.3)'); B.simge(c, '🌟', x, y, 36 * o); }
         if (n.tur === 'yavru' && (saat * 0.7 + n.y) % 2.2 < 1.1) for (const q of [-5, 5]) B.yuvar(c, x + q * o, y - 8 * o, 2.6 * o, 2.6 * o, '#ffe9a8');
       }
       if (b.ruzgar && Math.abs(s.ruzgar) > 9) { c.strokeStyle = 'rgba(207,224,255,.4)'; c.lineWidth = 3; c.lineCap = 'round'; for (let q = 0; q < 7; q++) { const x = a.x + ((q * 0.37 + saat * s.ruzgar * 0.012) % 1 + 1) % 1 * a.w, y = a.y + (q + 0.5) / 7 * a.h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + s.ruzgar * 1.4, y); c.stroke(); } }

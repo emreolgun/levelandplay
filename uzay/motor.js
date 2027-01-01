@@ -20,17 +20,17 @@ const UzayMotor = (() => {
     roket: { bedel: 100, menzil: 2.9, hasar: 22, ara: 1.6, alan: 1.0 },
     simsek: { bedel: 130, menzil: 2.1, hasar: 15, ara: 0.9, zincir: 3 },
   };
-  const ROBOT = { top: { can: 36, hiz: 1.0, odul: 8 }, hizli: { can: 24, hiz: 1.8, odul: 8 }, zirh: { can: 110, hiz: 0.7, odul: 16, zirh: 4 }, ucan: { can: 44, hiz: 1.25, odul: 12, ucar: true }, dev: { can: 620, hiz: 0.5, odul: 80, zirh: 3, gider: 4 } };
+  const ROBOT = { top: { can: 36, hiz: 1.0, odul: 8 }, hizli: { can: 24, hiz: 1.8, odul: 8 }, zirh: { can: 110, hiz: 0.7, odul: 16, zirh: 4 }, ucan: { can: 44, hiz: 1.25, odul: 12, ucar: true }, dev: { can: 620, hiz: 0.5, odul: 80, zirh: 3, gider: 4 }, altin: { can: 30, hiz: 0.9, odul: 60, gider: 0 } };   // altın: üsse girerse can götürmez, yalnızca kaçar
   // Her bölümde açık kuleler ve dalgalar. Dalga: 'top*6 hizli*3'
   const BOLUMLER = [
-    { para: 160, kule: ['lazer'], guc: 1.1, dalga: ['top*5', 'top*8', 'top*6 hizli*4', 'top*10 hizli*4'] },
-    { para: 190, kule: ['lazer', 'buz'], guc: 1.7, dalga: ['top*7', 'hizli*8', 'top*8 hizli*6', 'top*10 hizli*8', 'zirh*2 hizli*8'] },
-    { para: 220, kule: ['lazer', 'buz', 'roket'], guc: 1.9, dalga: ['top*8', 'zirh*3', 'hizli*12', 'top*14 zirh*2', 'zirh*5 hizli*8'] },
-    { para: 250, kule: ['lazer', 'buz', 'roket'], guc: 2.05, dalga: ['top*10', 'ucan*5', 'top*10 ucan*5', 'zirh*5 hizli*8', 'ucan*10 zirh*3', 'dev*1 top*8'] },
-    { para: 260, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 2.15, dalga: ['top*12', 'hizli*14', 'zirh*6', 'ucan*10 hizli*6', 'top*18 zirh*5', 'dev*1 ucan*8'] },
-    { para: 290, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 2, dalga: ['top*12 hizli*4', 'zirh*5 top*8', 'ucan*12', 'hizli*22', 'zirh*9 ucan*6', 'dev*1 zirh*5', 'dev*2'] },
-    { para: 300, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 2.25, dalga: ['hizli*12', 'top*16 ucan*5', 'zirh*9', 'ucan*16', 'top*20 hizli*12', 'dev*1 ucan*10', 'dev*2 hizli*12'] },
-    { para: 330, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 1.9, dalga: ['top*14 hizli*8', 'zirh*8 ucan*5', 'hizli*26', 'ucan*18', 'dev*1 zirh*6', 'top*24 zirh*8', 'dev*2 ucan*12', 'dev*3 hizli*14'] },
+    { para: 160, kule: ['lazer'], guc: 1.1, dalga: ['top*5', 'top*7 altin*1', 'top*6 hizli*4', 'top*9 hizli*4 altin*2'] },
+    { para: 190, kule: ['lazer', 'buz'], guc: 1.45, dalga: ['top*7', 'hizli*8 altin*1', 'top*8 hizli*6', 'top*10 hizli*8', 'zirh*2 hizli*8'] },
+    { para: 220, kule: ['lazer', 'buz', 'roket'], guc: 1.75, dalga: ['top*8', 'zirh*3 altin*1', 'hizli*12', 'top*14 zirh*2', 'zirh*5 hizli*8'] },
+    { para: 250, kule: ['lazer', 'buz', 'roket'], guc: 2.05, dalga: ['top*10', 'ucan*5 altin*1', 'top*10 ucan*5', 'zirh*5 hizli*8', 'ucan*10 zirh*3', 'dev*1 top*8'] },
+    { para: 260, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 2.25, dalga: ['top*12', 'hizli*14 altin*1', 'zirh*6', 'ucan*10 hizli*6', 'top*18 zirh*5', 'dev*1 ucan*8'] },
+    { para: 290, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 2.25, dalga: ['top*12 hizli*4', 'zirh*5 top*8 altin*1', 'ucan*12', 'hizli*22', 'zirh*9 ucan*6', 'dev*1 zirh*5', 'dev*2'] },
+    { para: 300, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 2.38, dalga: ['hizli*12', 'top*16 ucan*5 altin*1', 'zirh*9', 'ucan*16', 'top*20 hizli*12', 'dev*1 ucan*10', 'dev*2 hizli*12'] },
+    { para: 330, kule: ['lazer', 'buz', 'roket', 'simsek'], guc: 2.2, dalga: ['top*14 hizli*8', 'zirh*8 ucan*5 altin*1', 'hizli*26', 'ucan*18', 'dev*1 zirh*6', 'top*24 zirh*8', 'dev*2 ucan*12', 'dev*3 hizli*14'] },
   ];
   const ucusYolu = (bas, son) => [bas, son];
   const boyu = y => { let t = 0; for (let i = 1; i < y.length; i++) t += Math.hypot(y[i][0] - y[i - 1][0], y[i][1] - y[i - 1][1]); return t; };
@@ -68,7 +68,7 @@ const UzayMotor = (() => {
     }
     for (const r of s.robot) {
       r.yavas = Math.max(0, r.yavas - dt); r.parla = Math.max(0, r.parla - dt); r.d += ROBOT[r.tur].hiz * (r.yavas ? r.yavasK : 1) * dt; [r.x, r.y] = nokta(r.yol, r.d);
-      if (r.d >= r.boy && r.can > 0) { r.can = 0; s.can = Math.max(0, s.can - (ROBOT[r.tur].gider || 1)); s.olaylar.push({ o: 'us' }); if (s.can <= 0) { s.durum = 'bitti'; return; } }
+      if (r.d >= r.boy && r.can > 0) { r.can = 0; s.can = Math.max(0, s.can - (ROBOT[r.tur].gider ?? 1)); s.olaylar.push({ o: r.tur === 'altin' ? 'kacti' : 'us' }); if (s.can <= 0) { s.durum = 'bitti'; return; } }
     }
     for (const k of s.kule) {
       k.bekle -= dt; if (k.bekle > 0) continue;

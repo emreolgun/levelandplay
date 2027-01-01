@@ -100,7 +100,7 @@ const AjanMotor = (() => {
   const esya = (...ad) => ({ t: 'esya', esya: ad });
   const E = ad => ({ esya: ad }), N = not => ({ not });
   const ODALAR = [
-    r => { const k = renkli(r, 3); return { kapi: [k.kilit], nesne: { poster: ['poster', [], [N(k.notlar[0])]], masa: ['cekmece', [], [E('anahtar')]], dolap: ['dolap', [esya('anahtar')], [N(k.notlar[1])]], bitki: ['bitki', [], [N(k.notlar[2])]] } }; },
+    r => { const k = renkli(r, 3); return { kapi: [k.kilit], nesne: { poster: ['poster', [], [N(k.notlar[0])]], masa: ['cekmece', [], [E('anahtar')]], dolap: ['dolap', [esya('anahtar')], [N(k.notlar[1])]], bitki: ['bitki', [], [E('fener')]], duvar: ['duvar', [esya('fener')], [N(k.notlar[2])]] } }; },
     r => { const a = sayim(r, 3), b = saatli(r); return { kapi: [esya('kart')], nesne: { kitaplik: ['kitaplik', [], [N(a.notlar[0])]], masa: ['cekmece', [a.kilit], [E('anahtar')]], dolap: ['dolap', [esya('anahtar')], [N(b.notlar[0])]], kasa: ['kasa', [b.kilit], [E('kart')]], bitki: ['bitki', [], []] } }; },
     r => { const a = dizi(r, 0), b = sembol(r, 3); return { kapi: [b.kilit], nesne: { dolap: ['dolap', [], [E('fener')]], ekran: ['bilgisayar', [], [N(a.notlar[0])]], kutu: ['kutu', [a.kilit], [E('pil')]], duvar: ['duvar', [esya('fener', 'pil')], [N(b.notlar[1])]], tahta: ['tahta', [], [N(b.notlar[0])]] } }; },
     r => { const a = renkli(r, 3); return { kapi: [a.kilit, esya('kart')], nesne: { sigorta: ['sigorta', [isikli(r, 5, 1, 3)], [E('tornavida')]], izgara: ['izgara', [esya('tornavida')], [N(a.notlar[0])]], vitrin: ['vitrin', [lazerli(r, 4, 3, 5, 2)], [E('kart')]], tablo: ['tahta', [], [N(a.notlar[1])]], heykel: ['heykel', [], [N(a.notlar[2])]] } }; },

@@ -2,23 +2,24 @@
 // Görev 0 kızağı sürer (sol, sağ). Görev 1 feneri çevirir (sol, sağ) ve çan çalar (a).
 // y ileri doğru artar. Yolun ortası orta(s, y), yarı genişliği b.yari.
 const GeceMotor = (() => {
-  // yavru: toplanması gereken, kutuk: yolun yarısını kapatan kütük, uyuyan: çanla uyandırılan yaramaz, pil: fenerin pili biter
+  // yavru: toplanması gereken, kutuk: yolun yarısını kapatan kütük, uyuyan: çanla uyandırılan yaramaz, pil: fenerin pili biter,
+  // yildiz: yola düşen yıldız sayısı, alınca her yer kısa süre aydınlanır
   const BOLUMLER = [
-    { uzun: 4200, hiz: 125, yari: 125, kivrim: 60, yavru: 4, aralik: 330 },
-    { uzun: 4800, hiz: 130, yari: 120, kivrim: 90, yavru: 5, aralik: 310, uyuyan: 4 },
-    { uzun: 5200, hiz: 138, yari: 115, kivrim: 100, yavru: 5, aralik: 300, uyuyan: 5, pil: 42 },
-    { uzun: 5600, hiz: 145, yari: 112, kivrim: 120, yavru: 6, aralik: 295, uyuyan: 5, kaya: true },
-    { uzun: 6000, hiz: 150, yari: 110, kivrim: 130, yavru: 6, aralik: 290, uyuyan: 4, pil: 38, kaya: true },
-    { uzun: 6400, hiz: 158, yari: 108, kivrim: 140, yavru: 7, aralik: 290, uyuyan: 4, kaya: true, ruzgar: true },
-    { uzun: 6800, hiz: 165, yari: 106, kivrim: 150, yavru: 7, aralik: 285, uyuyan: 3, pil: 34, kaya: true, ruzgar: true },
-    { uzun: 7500, hiz: 172, yari: 105, kivrim: 160, yavru: 8, aralik: 285, uyuyan: 3, pil: 32, kaya: true, ruzgar: true },
+    { uzun: 4200, hiz: 125, yari: 125, kivrim: 60, yavru: 4, aralik: 330, yildiz: 2 },
+    { uzun: 4800, hiz: 130, yari: 120, kivrim: 90, yavru: 5, aralik: 310, uyuyan: 4, yildiz: 1 },
+    { uzun: 5200, hiz: 138, yari: 115, kivrim: 100, yavru: 5, aralik: 300, uyuyan: 5, pil: 42, yildiz: 1 },
+    { uzun: 5600, hiz: 145, yari: 112, kivrim: 120, yavru: 6, aralik: 295, uyuyan: 5, kaya: true, yildiz: 1 },
+    { uzun: 6000, hiz: 150, yari: 110, kivrim: 130, yavru: 6, aralik: 290, uyuyan: 4, pil: 38, kaya: true, yildiz: 1 },
+    { uzun: 6400, hiz: 158, yari: 108, kivrim: 140, yavru: 7, aralik: 290, uyuyan: 4, kaya: true, ruzgar: true, yildiz: 1 },
+    { uzun: 6800, hiz: 165, yari: 106, kivrim: 150, yavru: 7, aralik: 285, uyuyan: 3, pil: 34, kaya: true, ruzgar: true, yildiz: 1 },
+    { uzun: 7500, hiz: 172, yari: 105, kivrim: 160, yavru: 8, aralik: 285, uyuyan: 3, pil: 32, kaya: true, ruzgar: true, yildiz: 1 },
   ];
-  const CAN = 4, ACI = 0.95, MENZIL = 350, CANMENZIL = 300;
+  const CAN = 4, ACI = 0.95, MENZIL = 350, CANMENZIL = 300, PARLAK = 6;
 
   function yeni(no, r = Math.random, usta = false) {
     const b = { ...BOLUMLER[no - 1] }, f = r() * 6, n = [], can = usta ? CAN - 1 : CAN;
     if (usta) b.hiz *= 1.2;
-    const s = { no, b, r, f, x: 0, y: 0, vx: 0, can, ilkCan: can, korun: 0, aci: 0, pil: 1, yavru: 0, canAra: 0, z: 0, durum: 'oyun', kazandi: false, yildiz: 0, olaylar: [], once: false, kenar: 0, nesneler: n, ruzgar: 0 };
+    const s = { no, b, r, f, x: 0, y: 0, vx: 0, can, ilkCan: can, korun: 0, aci: 0, pil: 1, yavru: 0, canAra: 0, z: 0, durum: 'oyun', kazandi: false, yildiz: 0, olaylar: [], once: false, kenar: 0, parlak: 0, nesneler: n, ruzgar: 0 };
     s.x = orta(s, 0);
     let i = 0;
     for (let y = 620; y < b.uzun - 250; y += b.aralik, i++) {
@@ -31,6 +32,7 @@ const GeceMotor = (() => {
     const yerler = Array.from({ length: i }, (_, k) => 620 + (k - 0.5) * b.aralik), adet = Math.min(i, b.yavru + 2);
     for (let k = 0; k < adet; k++) { const y = yerler[Math.floor((k + 0.5) * i / adet)]; n.push({ tur: 'yavru', x: orta(s, y) + (r() < 0.5 ? -1 : 1) * b.yari * (0.3 + r() * 0.35), y, r: 24 }); }
     if (b.pil) for (let y = 620 + b.aralik * 2.25; y < b.uzun - 300; y += b.aralik * 4) n.push({ tur: 'pil', x: orta(s, y) + (r() - 0.5) * b.yari, y, r: 24 });
+    for (let k = 0; k < (b.yildiz || 0); k++) { const y = 620 + b.aralik * (1.25 + k * 5); n.push({ tur: 'yildiz', x: orta(s, y) + (r() - 0.5) * b.yari * 0.5, y, r: 30 }); }
     n.sort((a, c) => a.y - c.y);
     return s;
   }
@@ -46,6 +48,7 @@ const GeceMotor = (() => {
   function adim(s, dt, [surucu = {}, fener = {}]) {
     const b = s.b; s.z += dt;
     s.korun = Math.max(0, s.korun - dt); s.canAra = Math.max(0, s.canAra - dt);
+    s.parlak = Math.max(0, s.parlak - dt);
     if (b.pil) s.pil = Math.max(0, s.pil - dt / b.pil);
     s.ruzgar = b.ruzgar ? Math.sin(s.z * 0.8) * 38 : 0;
     const yon = (surucu.sag ? 1 : 0) - (surucu.sol ? 1 : 0);
@@ -71,6 +74,7 @@ const GeceMotor = (() => {
         n.al = true;
         if (n.tur === 'yavru') { s.yavru++; s.olaylar.push({ o: 'yavru' }); }
         else if (n.tur === 'pil') { s.pil = 1; s.olaylar.push({ o: 'pil' }); }
+        else if (n.tur === 'yildiz') { s.parlak = PARLAK; s.olaylar.push({ o: 'yildiz' }); }
         else carp(s);
       }
     }

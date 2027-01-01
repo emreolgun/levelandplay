@@ -26,3 +26,5 @@
 .gosterge { flex-wrap: nowrap; }
 #gorev { min-width: 0; }
 @media (max-width: 480px) { #gorev { padding-inline: 10px; font-size: .95rem; } }
+/* Uzaktan oynarken tek oyuncunun düğmeleri hep solda */
+.uzakta #p1 { left: max(8px, env(safe-area-inset-left)); right: auto; }

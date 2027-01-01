@@ -6,14 +6,14 @@ const SifreMotor = (() => {
   // kar: her satırda bir işaret karla kapanır, mirilti: yetinin uykusunda söylediği başlangıç ipucu sayısı
   // yildiz: 3 ve 2 yıldız için en çok kaç deneme
   const BOLUMLER = [
-    { ad: 'Küçük Paket', yer: 3, cesit: 5, bilgi: 'yer', hak: 5, yildiz: [3, 4] },
-    { ad: 'Fiyonklu Kutu', yer: 4, cesit: 5, bilgi: 'yer', hak: 6, yildiz: [3, 5] },
-    { ad: 'Büyük Paket', yer: 4, cesit: 7, bilgi: 'yer', hak: 6, yildiz: [4, 5] },
+    { ad: 'Küçük Paket', yer: 3, cesit: 5, bilgi: 'yer', mirilti: 1, hak: 5, yildiz: [3, 4] },
+    { ad: 'Fiyonklu Kutu', yer: 4, cesit: 5, bilgi: 'yer', mirilti: 1, hak: 6, yildiz: [3, 5] },
+    { ad: 'Büyük Paket', yer: 4, cesit: 7, bilgi: 'yer', mirilti: 1, hak: 6, yildiz: [4, 5] },
     { ad: 'İkizler', yer: 4, cesit: 6, tekrar: true, bilgi: 'yer', hak: 6, yildiz: [4, 5] },
-    { ad: 'Karlı Kilit', yer: 4, cesit: 7, bilgi: 'yer', kar: true, hak: 7, yildiz: [4, 6] },
+    { ad: 'Karlı Kilit', yer: 4, cesit: 7, bilgi: 'yer', kar: true, mirilti: 1, hak: 7, yildiz: [4, 6] },
     { ad: 'Sayan Kilit', yer: 3, cesit: 5, bilgi: 'sayi', hak: 7, yildiz: [4, 6] },
     { ad: 'Uykuda Konuşan', yer: 4, cesit: 6, bilgi: 'sayi', mirilti: 2, hak: 8, yildiz: [5, 7] },
-    { ad: 'Uzun Şifre', yer: 5, cesit: 7, tekrar: true, bilgi: 'yer', kar: true, hak: 8, yildiz: [5, 7] },
+    { ad: 'Uzun Şifre', yer: 5, cesit: 7, tekrar: true, bilgi: 'yer', kar: true, mirilti: 1, hak: 8, yildiz: [5, 7] },
     { ad: 'Sessiz Kilit', yer: 4, cesit: 6, bilgi: 'sayi', hak: 9, yildiz: [5, 7] },
     { ad: 'Dev Hediye', yer: 4, cesit: 7, tekrar: true, bilgi: 'sayi', mirilti: 1, hak: 9, yildiz: [5, 7] },
   ];

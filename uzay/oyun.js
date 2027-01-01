@@ -5,7 +5,7 @@
     lazer: { simge: '🔫', ad: T('Lazer', 'Laser'), renk: '#2ee6d0', ne: T('Hızlı ateş eder.', 'Shoots fast.') }, buz: { simge: '❄️', ad: T('Buz', 'Ice'), renk: '#7fc8ff', ne: T('Robotları yavaşlatır.', 'Makes robots slow.') },
     roket: { simge: '🚀', ad: T('Roket', 'Rocket'), renk: '#ff8a3d', ne: T('Bir alana birden vurur.', 'Hits a whole area.') }, simsek: { simge: '⚡', ad: T('Şimşek', 'Lightning'), renk: '#d08bff', ne: T('Robottan robota sıçrar.', 'Jumps from robot to robot.') },
   };
-  const ROBOT = { top: ['#ff5c93', T('Robot', 'Robot')], hizli: ['#ffe14d', T('Hızlı', 'Fast')], zirh: ['#9aa7d8', T('Zırhlı', 'Armoured')], ucan: ['#5dff9b', T('Uçan', 'Flying')], dev: ['#ff4058', T('Dev', 'Giant')] };
+  const ROBOT = { top: ['#ff5c93', T('Robot', 'Robot')], hizli: ['#ffe14d', T('Hızlı', 'Fast')], zirh: ['#9aa7d8', T('Zırhlı', 'Armoured')], ucan: ['#5dff9b', T('Uçan', 'Flying')], dev: ['#ff4058', T('Dev', 'Giant')], altin: ['#ffd23c', T('Altın ✨', 'Golden ✨')] };
   const TEMA = [['#0b1236', '#2f8bff'], ['#1b0c33', '#c76bff'], ['#06222b', '#2ee6d0'], ['#2a0d1c', '#ff5c93'], ['#0c1a3a', '#8f7bff'], ['#221405', '#ff8a3d'], ['#041d1a', '#5dff9b'], ['#1c0622', '#ff4fd8']];
   const t = { s: null, tur: 'lazer', kule: null, hiz: 1, efekt: [], uyari: 0, panel: '' };
   let e = { dik: false, ox: 0, oy: 0, k: 50 };                                      // ekran yerleşimi
@@ -15,7 +15,7 @@
     anlat: T('Robotlar üsse geliyor! Kuleleri doğru yerlere kur, güçlendir ve üssü koru.', 'Robots are coming to your base! Put towers in the right places, make them stronger and protect the base.'),
     adlar: T(['Ay Kapısı', 'Uzun Yol', 'Zikzak Krater', 'Çift Giriş', 'Sarmal', 'Buluşma Noktası', 'Kızıl Gezegen', 'Son Savunma'], ['Moon Gate', 'Long Road', 'Zigzag Crater', 'Two Gates', 'Spiral', 'Meeting Point', 'Red Planet', 'Last Defence']),
     yeni: n => [
-      [T('🔫 Soldan kule seç, sonra yolun yanındaki boş bir kareye dokun.', '🔫 Pick a tower, then tap an empty square next to the road.'), T('⭐ Kurduğun kuleye dokun: güçlendir ya da sat.', '⭐ Tap your tower to make it stronger or sell it.'), T('🤖 Her robot para kazandırır. Üsse 10 robot girerse kaybedersin.', '🤖 Every robot gives you money. If 10 robots get in, you lose.')],
+      [T('🔫 Soldan kule seç, sonra yolun yanındaki boş bir kareye dokun.', '🔫 Pick a tower, then tap an empty square next to the road.'), T('⭐ Kurduğun kuleye dokun: güçlendir ya da sat.', '⭐ Tap your tower to make it stronger or sell it.'), T('🤖 Her robot para kazandırır. Üsse 10 robot girerse kaybedersin.', '🤖 Every robot gives you money. If 10 robots get in, you lose.'), T('✨ Altın robotu kaçırma, içi para dolu!', '✨ Catch the golden robot. It is full of money!')],
       [T('❄️ Buz kulesi robotları yavaşlatır. Lazerlerin yanına kur!', '❄️ The ice tower makes robots slow. Put it near your lasers!'), T('💡 Köşeler iyi yerdir: kule yolun iki yanını da görür.', '💡 Corners are good: the tower can see two parts of the road.')],
       [T('🚀 Roket bir alana birden vurur ve zırhı deler.', '🚀 Rockets hit a whole area and go through armour.'), T('🛡️ Zırhlı robota lazer az işler.', '🛡️ Lasers are weak against armoured robots.')],
       [T('🛸 Uçan robotlar yolu izlemez, dümdüz gelir!', '🛸 Flying robots don’t follow the road. They come straight!'), T('👾 Son dalgada dev var. Üsse girerse 4 can götürür.', '👾 A giant comes in the last wave. It takes 4 lives.')],
@@ -60,7 +60,7 @@
   });
   function olaylar() {
     for (const q of t.s.olaylar) {
-      if (q.o === 'patla') { A.sac(...P(q.x, q.y), [ROBOT[q.tur][0], '#fff', '#ffb300'], q.tur === 'dev' ? 40 : 9); Ses.cal(q.tur === 'dev' ? 'kazanma' : 'catlama'); } else if (q.o === 'us') { t.sars = 0.3; Ses.cal('carpma'); A.mesaj(T('Üsse robot girdi!', 'A robot got in!'), 1.3); } else if (q.o === 'temiz' && t.s.durum === 'oyun') { Ses.cal('can'); A.mesaj(T('Dalga bitti! Kulelerini hazırla.', 'Wave over! Get your towers ready.'), 2); }
+      if (q.o === 'patla') { A.sac(...P(q.x, q.y), [ROBOT[q.tur][0], '#fff', '#ffb300'], q.tur === 'dev' || q.tur === 'altin' ? 40 : 9); Ses.cal(q.tur === 'dev' ? 'kazanma' : q.tur === 'altin' ? 'guc' : 'catlama'); if (q.tur === 'altin') A.mesaj(`✨ +${M.ROBOT.altin.odul} 💰`, 1.8); } else if (q.o === 'kacti') A.mesaj(T('Altın robot kaçtı!', 'The golden robot got away!'), 1.5); else if (q.o === 'us') { t.sars = 0.3; Ses.cal('carpma'); A.mesaj(T('Üsse robot girdi!', 'A robot got in!'), 1.3); } else if (q.o === 'temiz' && t.s.durum === 'oyun') { Ses.cal('can'); A.mesaj(T('Dalga bitti! Kulelerini hazırla.', 'Wave over! Get your towers ready.'), 2); }
       else if (['lazer', 'buz', 'simsek', 'roket'].includes(q.o)) t.efekt.push({ ...q, t: q.o === 'roket' ? 0.3 : 0.12, tam: q.o === 'roket' ? 0.3 : 0.12 });
     }
     t.s.olaylar.length = 0;
@@ -111,6 +111,7 @@
     if (r.tur === 'ucan') { c.beginPath(); c.ellipse(x, y + o * 0.2, o * 1.35, o * 0.5, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#d8fff0'; c.beginPath(); c.arc(x, y, o * 0.7, Math.PI, 0); c.fill(); c.stroke(); }
     else { c.beginPath(); c.roundRect(x - o, y - o * 0.85, o * 2, o * 1.7, o * (r.tur === 'hizli' ? 0.9 : 0.45)); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x, y - o * 0.85); c.lineTo(x, y - o * 1.3); c.stroke(); c.fillStyle = '#0a0d22'; c.beginPath(); c.roundRect(x - o * 0.72, y - o * 0.5, o * 1.44, o * 0.72, o * 0.3); c.fill(); if (r.tur === 'zirh' || dev) { c.fillStyle = '#dfe6ff'; for (const i of [-1, 1]) { c.beginPath(); c.arc(x + i * o * 0.78, y + o * 0.62, o * 0.13, 0, 7); c.fill(); } } }
     c.fillStyle = dev ? '#ff4058' : r.yavas ? '#7fc8ff' : '#fff'; for (const i of [-1, 1]) { c.beginPath(); c.arc(x + i * o * 0.34, y - o * 0.14, o * 0.16, 0, 7); c.fill(); }
+    if (r.tur === 'altin') { c.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { const a = saat * 2 + i * 2.1, p = k * 0.045 * (1 + Math.sin(saat * 7 + i * 2)); c.beginPath(); c.arc(x + Math.cos(a) * o * 1.5, y + Math.sin(a) * o * 1.3, p, 0, 7); c.fill(); } }
     if (r.yavas) { c.strokeStyle = '#7fc8ff'; c.lineWidth = k * 0.05; c.beginPath(); c.arc(x, y, o * 1.25, 0, 7); c.stroke(); }
     if (r.can < r.azami) { c.fillStyle = '#0a0d22'; c.fillRect(x - o, y - o * 1.65, o * 2, k * 0.08); c.fillStyle = r.can / r.azami > 0.5 ? '#5dff9b' : '#ffb300'; c.fillRect(x - o, y - o * 1.65, o * 2 * Math.max(0, r.can / r.azami), k * 0.08); }
   }

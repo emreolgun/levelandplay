@@ -3,8 +3,8 @@
 const CizMotor = (() => {
   const EN_AZ = 2, EN_COK = 8;
   const SURELER = [90, 80, 70, 60];          // her tur biraz kısalır
-  // Sürprizler: ilk tur yok, ikinci tur yumuşak, sonrası zor. Bir turda herkese aynısı gelir, böylece adil olur.
-  const SURPRIZ = { yumusak: ['renk', 'dev'], zor: ['cizgi', 'kaybol', 'ayna'] };
+  // Sürprizler: ilk tur sihirli kalem (kolaylaştırır), ikinci tur yumuşak, sonrası zor. Bir turda herkese aynısı gelir, böylece adil olur.
+  const SURPRIZ = { ilk: 'sihir', yumusak: ['renk', 'dev'], zor: ['cizgi', 'kaybol', 'ayna'] };
   const sec = (dizi, r) => dizi[Math.floor(r() * dizi.length)];
   function karistir(dizi, r) {
     const d = [...dizi];
@@ -26,7 +26,7 @@ const CizMotor = (() => {
 
   function yeni(oyuncular, tur, r = Math.random) {
     const zorlar = karistir(SURPRIZ.zor, r);
-    const surprizler = Array.from({ length: tur }, (_, i) => (i === 0 ? null : i === 1 ? sec(SURPRIZ.yumusak, r) : zorlar[(i - 2) % zorlar.length]));
+    const surprizler = Array.from({ length: tur }, (_, i) => (i === 0 ? SURPRIZ.ilk : i === 1 ? sec(SURPRIZ.yumusak, r) : zorlar[(i - 2) % zorlar.length]));
     return {
       oyuncular: oyuncular.map(o => ({ ...o, puan: 0 })), tur, surprizler, sira: 0, resimler: [],
       takim: oyuncular.length === 2,         // iki kişiyle yarış olmaz: birlikte puan toplarlar
@@ -58,6 +58,17 @@ const CizMotor = (() => {
     return karistir(yerler, r).slice(0, n).map((yer, i) => ({ yer, an: toplam * (0.4 + 0.45 * i / n) }));
   }
   const harfler = (yazi, plan, gecen) => [...yazi].map((h, i) => (h === ' ' ? ' ' : plan.some(p => p.yer === i && gecen >= p.an) ? h : '_'));
+  // Uzaktan oynarken tahmin harf kutularıyla yapılır: kelimenin harfleri ve birkaç yanlış harf, karışık
+  function kutular(kelime, alfabe, r = Math.random) {
+    const h = [...kelime].filter(x => x !== ' '), fazla = karistir([...alfabe].filter(x => !h.includes(x)), r).slice(0, Math.max(2, Math.min(4, 16 - h.length)));
+    return karistir([...h, ...fazla], r);
+  }
+  // Açılan harfler yerinde durur, seçilen kutular kalan boşluklara sırayla girer. Hepsi doluysa tam: true
+  function tahmin(kelime, acik, secilen) {
+    let i = 0;
+    const d = [...kelime].map((h, n) => (h === ' ' ? ' ' : acik[n] !== '_' ? h : secilen[i++] ?? '_')), tam = !d.includes('_');
+    return { d, tam, dogru: tam && d.join('') === kelime };
+  }
   const hizli = (plan, gecen) => gecen < plan[0].an;
 
   // bilen: oyuncu numarası ya da -1 (kimse bilemedi). Bilen de çizen de aynı puanı alır.
@@ -81,6 +92,6 @@ const CizMotor = (() => {
     return oran >= 0.65 ? 3 : oran >= 0.35 ? 2 : 1;
   }
 
-  return { EN_AZ, EN_COK, SURPRIZ, adlariDuzelt, yeni, bitti, turNo, cizen, sure, surpriz, kelimeSec, harfPlani, harfler, hizli, sonucla, siralama, takimPuan, takimYildiz };
+  return { EN_AZ, EN_COK, SURPRIZ, adlariDuzelt, yeni, bitti, turNo, cizen, sure, surpriz, kelimeSec, harfPlani, harfler, kutular, tahmin, hizli, sonucla, siralama, takimPuan, takimYildiz };
 })();
 if (typeof module !== 'undefined') module.exports = CizMotor;

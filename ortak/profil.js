@@ -49,6 +49,19 @@ const Profil = (() => {
       b.disabled = false; if (c.hata) $('pHata').textContent = yazi(c.hata); else tamam(c);
     };
   }
+  // Şifre kuralları ekranda durur, yazdıkça ✅ olur. Son sözü sunucu söyler (skor-sunucu/kurallar.js).
+  const KOLAY = ['123456', '1234567', '12345678', '123456789', '1234567890', 'password', 'sifrem', 'parola', 'qwerty', 'qwertyui', 'asdfgh', 'abcdef', 'abc123', '123abc', '123123', '121212', '112233', '654321', 'iloveyou', 'levelandplay', 'sifre123', 'password1', '1q2w3e', 'mavikedi', 'bluecat', 'kirmizielma', 'redapple'];
+  const duz = x => x.replace(/[İI]/g, 'i').toLowerCase().replace(/[çğıöşüâîû]/g, h => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' })[h]).replace(/[^a-z0-9]/g, '');
+  const KURAL = [
+    [T('En az 6 harf ya da sayı', '6 or more letters or numbers'), x => x.length >= 6],
+    [T('Kolay olmasın: 123456 olmaz', 'Not too easy: 123456 is no good'), x => new Set(x).size > 2 && !KOLAY.includes(duz(x))],
+    [T('Oyuncu adınla aynı olmasın', 'Not the same as your player name'), (x, ad) => !!x && (!duz(x) || duz(x).replace(/\d+$/, '') !== duz(ad).replace(/\d+$/, ''))],
+  ];
+  const kurallar = () => `<ul class="kurallar" id="pKural" aria-label="${T('Şifre kuralları', 'Password rules')}">${KURAL.map(k => `<li><i>⚪</i> ${k[0]}</li>`).join('')}</ul>`;
+  function kuralBagla(ad) {
+    const bak = () => KURAL.forEach((k, i) => { const li = $('pKural').children[i], tamam = k[1]($('password').value, ad()); li.classList.toggle('tamam', tamam); li.firstChild.textContent = tamam ? '✅' : '⚪'; });
+    d.querySelector('form').addEventListener('input', bak); bak();
+  }
   const misafirPuan = () => Object.values(Dunya.misafir()?.bolumler || {}).reduce((a, x) => a + x, 0);
   const altDugme = (id, yazi) => `<button class="dugme sade" id="${id}">${yazi}</button>`;
   const geriDugme = is => { d.insertAdjacentHTML('afterbegin', `<button type="button" class="geri" id="pGeri" aria-label="${T('Geri', 'Back')}">◀</button>`); $('pGeri').onclick = is; };
@@ -57,7 +70,7 @@ const Profil = (() => {
 
   function karsila() {
     pencere(`<h2>${T('👋 Merhaba!', '👋 Hi!')}</h2><div class="alta">
-      <button class="dugme" id="pYeni">${T('✨ Yeni oyuncuyum', '✨ I’m new')}</button>${altDugme('pGiris', T('🔑 Adım var', '🔑 I have a name'))}</div>`);
+      <button class="dugme" id="pYeni">${T('✨ Yeni oyuncuyum', '✨ I’m new')}</button>${altDugme('pGiris', T('🔑 Daha önce oynadım', '🔑 I played before'))}</div>`);
     bagla({ pYeni: () => yeniAd(), pGiris: giris });
   }
   // Ad önerisi: iki kelime yan yana
@@ -77,10 +90,10 @@ const Profil = (() => {
   }
   function yeniSifre(ad) {
     pencere(`<p class="adim">2 / 2</p><h2>${T('Gizli şifreni yaz', 'Write a secret password')}</h2><p class="buyukAd">${kacis(ad)}</p>
-      <form><input type="text" name="username" autocomplete="username" value="${kacis(ad)}" hidden>${alan('password', T('Şifre', 'Password'), 'password', 'new-password', 'maxlength="64"')}
+      <form><input type="text" name="username" autocomplete="username" value="${kacis(ad)}" hidden>${alan('password', T('Şifre', 'Password'), 'password', 'new-password', 'maxlength="64"')}${kurallar()}
       <p class="not">${T('🤫 Aklında kalacak iki komik kelime yaz. Kimseye söyleme!', '🤫 Write two funny words you can remember. Don’t tell anyone!')}</p>
       <p class="hata" id="pHata" role="alert"></p><button class="dugme" type="submit">${T('Bitti!', 'Done!')}</button></form>`);
-    geriDugme(() => yeniAd(ad));
+    geriDugme(() => yeniAd(ad)); kuralBagla(() => ad);
     form(() => Dunya.kayit(ad, $('password').value, true), c => kurtarma(c, true));
   }
   function kurtarma(c, ilk) {
@@ -99,9 +112,9 @@ const Profil = (() => {
   }
   function unuttum() {
     pencere(`<h2>${T('🔑 Yeni şifre', '🔑 New password')}</h2><p>${T('Büyüğündeki kodu iste, buraya yaz.', 'Ask your grown-up for the code.')}</p>
-      <form>${alan('username', T('Oyuncu adı', 'Player name'), 'text', 'username', 'maxlength="14"')}${alan('kod', T('Kod', 'Code'), 'text', 'off', 'maxlength="12" placeholder="ABCD-2345"')}${alan('password', T('Yeni şifre', 'New password'), 'password', 'new-password', 'maxlength="64"')}
+      <form>${alan('username', T('Oyuncu adı', 'Player name'), 'text', 'username', 'maxlength="14"')}${alan('kod', T('Kod', 'Code'), 'text', 'off', 'maxlength="12" placeholder="ABCD-2345"')}${alan('password', T('Yeni şifre', 'New password'), 'password', 'new-password', 'maxlength="64"')}${kurallar()}
       <p class="hata" id="pHata" role="alert"></p><button class="dugme" type="submit">${T('Değiştir', 'Change')}</button></form>`);
-    geriDugme(giris);
+    geriDugme(giris); kuralBagla(() => $('username').value);
     form(() => Dunya.sifre({ ad: $('username').value, kurtar: $('kod').value, yeni: $('password').value }), c => kurtarma(c));
   }
   function profilim() {
@@ -120,9 +133,9 @@ const Profil = (() => {
   }
   const gizliAd = () => `<input type="text" name="username" autocomplete="username" value="${kacis(Dunya.profil().ad)}" hidden>`;
   function degistir() {
-    pencere(`<h2>${T('🔑 Şifremi değiştir', '🔑 Change password')}</h2><form>${gizliAd()}${alan('eski', T('Eski şifre', 'Old password'), 'password', 'current-password', 'maxlength="64"')}${alan('password', T('Yeni şifre', 'New password'), 'password', 'new-password', 'maxlength="64"')}
+    pencere(`<h2>${T('🔑 Şifremi değiştir', '🔑 Change password')}</h2><form>${gizliAd()}${alan('eski', T('Eski şifre', 'Old password'), 'password', 'current-password', 'maxlength="64"')}${alan('password', T('Yeni şifre', 'New password'), 'password', 'new-password', 'maxlength="64"')}${kurallar()}
       <p class="hata" id="pHata" role="alert"></p><button class="dugme" type="submit">${T('Değiştir', 'Change')}</button></form>`);
-    geriDugme(ayarlar);
+    geriDugme(ayarlar); kuralBagla(() => Dunya.profil().ad);
     form(() => Dunya.sifre({ ad: Dunya.profil().ad, sifre: $('eski').value, yeni: $('password').value }), c => kurtarma(c));
   }
   function silSor() {

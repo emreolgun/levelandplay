@@ -3,16 +3,16 @@
 // Siparişin dediği doğru düğme: dogru(s, kutu, 'oyuncak' | 'kagit').
 const FabrikaMotor = (() => {
   // cesit: kaç seçenek, gizli: sipariş duraktan önce kapanır, kural: iki kâğıt ya da oyuncak yer değiştirir (kaç kutuda bir değişir),
-  // yaramaz: kutuyu kaçırmaya çalışır, hizlan: bölüm boyunca hızlanma
+  // yaramaz: kutuyu kaçırmaya çalışır, hizlan: bölüm boyunca hızlanma, serbest: kaç kutuda bir sihirli kutu gelir (ne konursa doğru)
   const BOLUMLER = [
-    { hedef: 8, hiz: 52, ara: 215, cesit: 3 },
-    { hedef: 10, hiz: 58, ara: 205, cesit: 4, hizlan: 0.15 },
-    { hedef: 10, hiz: 56, ara: 210, cesit: 3, gizli: true },
-    { hedef: 10, hiz: 58, ara: 205, cesit: 4, kural: 99 },
-    { hedef: 12, hiz: 60, ara: 205, cesit: 4, yaramaz: 4, hizlan: 0.15 },
-    { hedef: 12, hiz: 60, ara: 205, cesit: 4, gizli: true, kural: 99 },
-    { hedef: 14, hiz: 64, ara: 200, cesit: 4, kural: 5, yaramaz: 5 },
-    { hedef: 16, hiz: 66, ara: 200, cesit: 4, gizli: true, kural: 5, yaramaz: 5, hizlan: 0.2 },
+    { hedef: 8, hiz: 52, ara: 215, cesit: 3, serbest: 3 },
+    { hedef: 10, hiz: 58, ara: 205, cesit: 4, hizlan: 0.15, serbest: 3 },
+    { hedef: 10, hiz: 56, ara: 210, cesit: 3, gizli: true, serbest: 3 },
+    { hedef: 10, hiz: 58, ara: 205, cesit: 4, kural: 99, serbest: 3 },
+    { hedef: 12, hiz: 60, ara: 205, cesit: 4, yaramaz: 4, hizlan: 0.15, serbest: 3 },
+    { hedef: 12, hiz: 60, ara: 205, cesit: 4, gizli: true, kural: 99, serbest: 3 },
+    { hedef: 14, hiz: 64, ara: 200, cesit: 4, kural: 5, yaramaz: 5, serbest: 3 },
+    { hedef: 16, hiz: 66, ara: 200, cesit: 4, gizli: true, kural: 5, yaramaz: 5, hizlan: 0.2, serbest: 3 },
   ];
   const CAN = 4, D1 = [150, 295], D2 = [365, 510], SON = 590, KAPAN = 135, YARDIM = 5;
   const SIRA = { oyuncak: D1, kagit: D2 };
@@ -34,7 +34,7 @@ const FabrikaMotor = (() => {
     const n = s.b.cesit, istek = { oyuncak: Math.floor(s.r() * n), kagit: Math.floor(s.r() * n) };
     // Kural olan bölümlerde kutuların yarısı kurala takılsın
     if (s.b.kural && s.r() < 0.4) istek[s.kural.tur] = s.r() < 0.5 ? s.kural.a : s.kural.c;
-    s.kutular.push({ no: s.sayac, x: -40, ...{ istek }, oyuncak: null, kagit: null, kural: s.kural, altin: s.sayac % 6 === 0 });
+    s.kutular.push({ no: s.sayac, x: -40, ...{ istek }, oyuncak: null, kagit: null, kural: s.kural, altin: s.sayac % 6 === 0, serbest: !!s.b.serbest && s.sayac % 6 === s.b.serbest });
   }
   // Kutu banda girdiğindeki kural geçerlidir, yoldaki kutunun cevabı sonradan değişmez
   function dogru(s, k, tur) {
@@ -54,7 +54,7 @@ const FabrikaMotor = (() => {
       for (let n = 0; n < s.b.cesit; n++) if (g['b' + n] && !s.once[i]['b' + n] && s.kilit[i] <= 0 && !y) {
         const k = duraktaki(s, tur);
         if (!k) continue;
-        if (dogru(s, k, tur) === n) { k[tur] = n; s.olaylar.push({ o: tur, x: k.x }); }
+        if (k.serbest || dogru(s, k, tur) === n) { k[tur] = n; s.olaylar.push({ o: tur, x: k.x }); }
         else { s.kilit[i] = 0.7; s.seri = 0; s.olaylar.push({ o: 'yanlis', x: k.x, kim: i }); }
       }
       if (y && g.a && !s.once[i].a) { y.basti[i] = s.z; s.olaylar.push({ o: 'bas', kim: i }); }
@@ -80,7 +80,7 @@ const FabrikaMotor = (() => {
       k.cikti = true;
       if (k.oyuncak !== null && k.kagit !== null) {
         s.teslim++; s.seri++; s.enSeri = Math.max(s.enSeri, s.seri); s.puan += (k.altin ? 2 : 1) * 10 * Math.min(3, 1 + Math.floor(s.seri / 4));
-        s.olaylar.push({ o: 'teslim', x: k.x, altin: k.altin });
+        s.olaylar.push({ o: 'teslim', x: k.x, altin: k.altin, serbest: k.serbest });
       } else hata(s, 'eksik', k.x);
     }
     s.kutular = s.kutular.filter(k => !k.cikti);

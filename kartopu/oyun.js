@@ -6,7 +6,7 @@
   const AD = [T('Kar Bahçesi', 'Snow Garden'), T('Kar Duvarları', 'Snow Walls'), T('Gezen Kardan Adamlar', 'Walking Snowmen'), T('Rüzgârlı Tepe', 'Windy Hill'), T('Ortadaki Yaramaz', 'The Troublemaker'), T('Büyük Savaş', 'The Big Fight')];
   const yaramaz = Kayit.ad('yeti');
   const ANLAT = [
-    [T('⚪ Rakibini 5 kez vur, sen kaç! Cebinde 3 kartopu var, kendiliğinden dolar.', '⚪ Hit them 5 times and don’t get hit! You have 3 snowballs. You get new ones soon.'), T('🎁 Ortadan geçen hediyeyi vurursan güç kazanırsın.', '🎁 Hit the gift in the middle to get a power.'), T('🛡️ Kartopun rakibin kartopuna çarparsa ikisi de dağılır.', '🛡️ Your snowball can stop their snowball.')],
+    [T('⚪ Rakibini 5 kez vur, sen kaç! Cebinde 3 kartopu var, kendiliğinden dolar.', '⚪ Hit them 5 times and don’t get hit! You have 3 snowballs. You get new ones soon.'), T('🎁 Ortadan geçen hediyeyi vurursan güç kazanırsın.', '🎁 Hit the gift in the middle to get a power.'), T('🌨️ Kar fırtınası başlayınca kartopların hiç bitmez!', '🌨️ In a snow storm you never run out of snowballs!'), T('🛡️ Kartopun rakibin kartopuna çarparsa ikisi de dağılır.', '🛡️ Your snowball can stop their snowball.')],
     [T('🧱 Duvarın arkasına saklan. Ama duvar 3 vuruşta yıkılır!', '🧱 Hide behind a wall. But it breaks after 3 hits!')],
     [T('⛄ Kardan adamlar yolunu kesiyor. Aralarından at!', '⛄ Snowmen block the way. Throw between them!')],
     [T('🌬️ Rüzgâr kartopunu savurur. Okun gösterdiği yöne dikkat et!', '🌬️ The wind moves your snowball. Look at the arrow!')],
@@ -24,17 +24,18 @@
       { k: 'sol', simge: dikey ? '◀' : '▲', ad: dikey ? T('Sola', 'Left') : T('Yukarı', 'Up'), tus: dikey ? ['KeyA', 'ArrowLeft'] : ['KeyW', 'ArrowUp'] },
       { k: 'sag', simge: dikey ? '▶' : '▼', ad: dikey ? T('Sağa', 'Right') : T('Aşağı', 'Down'), tus: dikey ? ['KeyD', 'ArrowRight'] : ['KeyS', 'ArrowDown'] }],
     hal: (s, i, k) => (k === 'a' ? (s.k[i].cep < 1 || s.k[i].buz > 0 ? 'bos' : s.k[i].guc ? 'acele' : '') : ''),
-    ust: s => (s.altin ? T('✨ İlk vuran kazanır!', '✨ First hit wins!') : `⏱️ ${Math.max(0, Math.ceil(M.SURE - s.z))}`),
+    ust: s => (s.firtina > 0 ? `🌨️ ${Math.ceil(s.firtina)}` : s.altin ? T('✨ İlk vuran kazanır!', '✨ First hit wins!') : `⏱️ ${Math.max(0, Math.ceil(M.SURE - s.z))}`),
     sonuc: s => [`❤️ ${s.k[0].can} – ${s.k[1].can} ❤️`],
     olay(o, s, api) {
       const [x, y] = o.x !== undefined ? yer(o.x, o.y) : o.kim < 2 ? yer(M.X[o.kim], s.k[o.kim].y) : yer(320, 200);
-      Ses.cal({ isabet: 'carpma', duvar: 'dur', duvarYikildi: 'kirilma', carpisti: 'catlama', kalkanKirildi: 'kirilma', nisan: 'yetiGeldi', altin: 'isik', bitti: '' }[o.o] ?? o.o);
+      Ses.cal({ isabet: 'carpma', duvar: 'dur', duvarYikildi: 'kirilma', carpisti: 'catlama', kalkanKirildi: 'kirilma', nisan: 'yetiGeldi', altin: 'isik', firtina: 'guc', bitti: '' }[o.o] ?? o.o);
       if (o.o === 'isabet') { api.sac(x, y, ['#fff', '#cfe0f4'], 22); api.yaz(x, y - 40, T('Pat!', 'Splat!'), '#fff'); api.sars(0.2); }
       if (o.o === 'duvar' || o.o === 'carpisti') api.sac(x, y, ['#fff'], 8);
       if (o.o === 'duvarYikildi') api.sac(x, y, ['#fff', '#b9cbe4'], 24);
       if (o.o === 'kalkanKirildi') api.yaz(x, y - 40, T('Kalkan korudu!', 'The shield saved you!'));
       if (o.o === 'guc') { api.sac(x, y, ['#ffd166', '#e0323e', '#35b24a'], 16); api.yaz(x, y - 50, GUC[o.guc][1]); }
       if (o.o === 'nisan') api.yaz(...yer(320, s.yaramaz.y - 60), T(`${api.ad(o.kim)}, kaç!`, `${api.ad(o.kim)}, run!`), '#ffb4a8');
+      if (o.o === 'firtina') { api.sac(x, y, ['#fff', '#8fd6f7'], 40); api.yaz(x, y, T('🌨️ Kar fırtınası! Kartopu bitmiyor!', '🌨️ Snow storm! Throw and throw!')); }
       if (o.o === 'altin') api.yaz(x, y, T('Altın kartopu! İlk vuran kazanır!', 'Golden snowball! First hit wins!'));
       if (o.o === 'bitti') api.sac(x, y, ['#ffd166', '#e0323e', '#35b24a', '#33a7ff'], 50);
     },

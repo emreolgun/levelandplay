@@ -34,6 +34,10 @@
     [T('🎄 Köyün en büyük ağacı! Herkes seni izliyor.', '🎄 The biggest tree in the village! Everyone is watching.')],
   ];
 
+  // Ağacın altındaki paket: süslerin yarısı asılınca açılır, her ağaçtan başka bir arkadaş çıkar
+  const ARKADAS = ['🦊', '🐿️', '🦉', '🐰', '🤖', '🦄', '🐻', '🦖', '🐙', '🐉'];
+  let paket = 0;                          // açıldığı an, 0: kapalı
+
   // ---------- Panolar ----------
   function pano(html, dugmeler) {
     Pano.ac(html, dugmeler);
@@ -68,7 +72,7 @@
     mod = 'gorev'; no = n;
     b = M.kur(BOLUMLER[n - 1]);
     asili = M.bos(b);
-    duzeltme = ipucuSayisi = 0;
+    duzeltme = ipucuSayisi = paket = 0;
     temizEkran();
     kutuKur(Object.keys(b.kutu), false, [['ipucu', '', ipucu], ['bastan', T('🔄 Baştan', '🔄 Restart'), bastan]]);
     oyunEkrani(true);
@@ -277,6 +281,7 @@
     if (parlayan && parlayan.dal === i) parlayan = null;
     Ses.cal(asili[i] ? (kod[0] === 'z' ? 'can' : 'yildiz') : 'dur');
     if (asili[i]) sac(...dalYeri(i), 8);
+    if (!paket && asili.filter((s, k) => s && !b.donuk[k]).length * 2 >= asili.length - Object.keys(b.donuk).length) { paket = saat || 0.01; sac(78, 610, 30); Ses.cal('hediye'); yaz(T('Paketten bir arkadaş çıktı!', 'A friend jumped out of the gift!')); }
     gosterge();
     if (asili.includes(null)) return;
     if (M.bitti(b, asili)) {
@@ -441,6 +446,11 @@
     }
     c.save(); c.translate(yer.x, yer.y); c.scale(o, o);
     if (mod === 'gorev') gorevAgaci(); else C.tasarim(c, tasarim, saat);
+    if (mod === 'gorev') {
+      const z = saat - paket, zip = paket && !sakin ? Math.abs(Math.sin(z * 4)) * (z < 2 || sonra ? 34 : 7) : 0;
+      c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#000'; c.font = '52px system-ui';
+      c.save(); c.translate(78, 655 - zip); if (!paket && !sakin) c.rotate(Math.max(0, Math.sin(saat * 1.3)) ** 6 * Math.sin(saat * 30) * 0.12); c.fillText(paket ? ARKADAS[no - 1] : '🎁', 0, 0); c.restore();
+    }
     const hop = sonra && !sakin ? Math.abs(Math.sin(saat * 8)) * 22 : 0;
     Karakterler.karamel(c, -175, 656 - hop, 0.85, { hava: hop > 5 });
     Karakterler.paytak(c, 170, 656 - hop * 0.8, 0.95, { kanat: sonra ? Math.sin(saat * 15) * 0.8 : Math.sin(saat * 2) * 0.1 });

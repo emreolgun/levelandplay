@@ -33,13 +33,13 @@
     anlat: T('Gece şehrinde neon yolda kay. Her elmas müziğin bir vuruşu: ritmi yakala, şehri ışıldat!', 'Ride the neon road at night. Every gem is a beat: catch the rhythm and light up the city!'),
     adlar: T(['İlk Vuruş', 'Mavi Bulvar', 'Mor Köprü', 'Kızıl Tünel', 'Turkuaz Hat', 'Çatı Yolu', 'Gece Yarısı', 'Yıldız Hızı'], ['First Beat', 'Blue Avenue', 'Purple Bridge', 'Red Tunnel', 'Turquoise Line', 'Rooftop Road', 'Midnight', 'Star Speed']),
     yeni: n => [
-      [T('◀ ▶ ile şerit değiştir. Ekranı kaydırman da olur.', '◀ ▶ change lanes. You can also swipe.'), T('💎 Elmasları topla. 10 elmasta bir puan katlanır.', '💎 Collect gems. Every 10 in a row makes points bigger.'), T('🟥 Kırmızı duvardan kaç!', '🟥 Stay away from red walls!')],
+      [T('◀ ▶ ile şerit değiştir. Ekranı kaydırman da olur.', '◀ ▶ change lanes. You can also swipe.'), T('💎 Elmasları topla. 10 elmasta bir puan katlanır.', '💎 Collect gems. Every 10 in a row makes points bigger.'), T('🟥 Kırmızı duvardan kaç!', '🟥 Stay away from red walls!'), T('🌠 Şarkının ortasında bir sürpriz var…', '🌠 There is a surprise in the middle of the song…')],
       [T('⬆ Alçak çitlerin üstünden zıpla.', '⬆ Jump over the low fences.'), T('⚡ Şimşek 8 saniye iki kat puan verir.', '⚡ Lightning gives double points for 8 seconds.')],
       [T('🎵 Yarım vuruşlarda da elmas var. Kulağını aç!', '🎵 Now there are gems between the beats, too. Listen!')], [T('🚧 Bazen iki şerit birden kapanır. Açık olanı bul.', '🚧 Sometimes two lanes close. Find the open one.')],
       [T('❤️ 25 elmas üst üste toplarsan bir can geri gelir.', '❤️ Get 25 gems in a row to win back a heart.')], [T('🏙️ Hız artıyor! Gözün ileride olsun.', '🏙️ Faster now! Look far ahead.')], [T('🌃 Gece yarısı: çitler ve duvarlar sıklaştı.', '🌃 Midnight: more fences and more walls.')], [T('🌠 En hızlı parça. Ritmi bırakma!', '🌠 The fastest song. Keep the beat!')],
     ][n - 1],
     ekran(a) { document.getElementById('tuslar').hidden = !a; },
-    basla(n) { t.s = M.yeni(n); t.v = 0; t.parla = t.sars = 0; },
+    basla(n) { t.s = M.yeni(n); t.v = 0; t.parla = t.sars = t.yagmur = 0; },
     devam() { t.v = Math.max(0, t.v - 2); bagla(); t.bekle = t.v; },          // moladan sonra iki vuruş geriden
     dur() { muzik.ctx = null; },
     adim(dt) {
@@ -54,7 +54,7 @@
       M.adim(s, t.v, dt);
       for (const q of s.olaylar) {
         if (q.o === 'elmas' || q.o === 'guc') { const p = yer(q.s, 0); A.sac(p.x, p.y - 20, [TEMA[s.no - 1][2], '#fff'], q.o === 'guc' ? 24 : 5); if (q.o === 'guc') { Ses.cal('guc'); A.mesaj(T('⚡ İki kat puan!', '⚡ Double points!'), 1.5); } else if (Ses.ses() && sesVar()) { const k = AKOR[s.b.gam][Math.floor(t.v / 4) % 4]; Ses.nota(hz(k[s.alinan % 3] + 24), sesVar().currentTime, 0.16, { tur: 'sine', guc: 0.07 }); } if (s.kombo === 20 || s.kombo === 50 || s.kombo === 100) A.mesaj(`🔥 ${s.kombo} ${T('kombo!', 'combo!')}`, 1.3); }
-        else if (q.o === 'carp') { Ses.cal('carpma'); t.sars = 0.3; } else if (q.o === 'zipla') Ses.cal('kayma'); else if (q.o === 'can') { Ses.cal('can'); A.mesaj(T('❤️ Bir can geri geldi!', '❤️ You got a heart back!'), 1.5); }
+        else if (q.o === 'yagmur') { Ses.cal('guc'); t.yagmur = 6; A.mesaj(T('🌠 Elmas yağmuru!', '🌠 Gem rain!'), 2); } else if (q.o === 'carp') { Ses.cal('carpma'); t.sars = 0.3; } else if (q.o === 'zipla') Ses.cal('kayma'); else if (q.o === 'can') { Ses.cal('can'); A.mesaj(T('❤️ Bir can geri geldi!', '❤️ You got a heart back!'), 1.5); }
       }
       s.olaylar.length = 0;
       A.ust(`${innerWidth < 480 ? '❤️' + s.can : '❤️'.repeat(s.can) + '🖤'.repeat(M.CAN - s.can)} 💎${s.alinan} ${s.kombo > 4 ? '🔥' + s.kombo + (M.carpan(s) > 1 ? ' ×' + M.carpan(s) : '') : ''}`);
@@ -86,6 +86,8 @@
     const par = A.sakin ? 0.3 : t.parla;
     c.save(); if (t.sars > 0 && !A.sakin) c.translate(Math.sin(t.sars * 90) * 7, 0);
     const g = c.createLinearGradient(0, 0, 0, ufuk); g.addColorStop(0, '#04030f'); g.addColorStop(1, zemin); c.fillStyle = g; c.fillRect(-10, 0, w + 20, h);
+    // elmas yağmurunda gökten ışıklar iner
+    if (t.yagmur > 0) { t.yagmur -= dt; c.lineWidth = 3; for (let i = 0; i < 26; i++) { const x = ((i * 0.381) % 1) * w, y = A.sakin ? (i * 0.17 % 1) * ufuk : ((i * 0.17 + saat * 0.7) % 1) * ufuk; c.strokeStyle = i % 2 ? r1 : r2; c.globalAlpha = Math.min(1, t.yagmur) * 0.8; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 26); c.stroke(); } c.globalAlpha = 1; }
     // neon güneş
     const R = Math.min(w, h) * 0.2; const gg = c.createLinearGradient(0, ufuk - R, 0, ufuk); gg.addColorStop(0, r2); gg.addColorStop(1, r1); c.fillStyle = gg; c.globalAlpha = 0.85; c.beginPath(); c.arc(kacX, ufuk, R * (1 + par * 0.05), Math.PI, 0); c.fill(); c.globalAlpha = 1; c.fillStyle = zemin; for (let i = 0; i < 5; i++) c.fillRect(kacX - R * 1.1, ufuk - R * 0.12 - i * R * 0.16, R * 2.2, R * (0.07 - i * 0.011));
     // şehir: kombo arttıkça pencereler yanar
@@ -117,7 +119,7 @@
     const p = yer(q.s, f), b = genis * p.o; c.globalAlpha = Math.min(1, (2.6 - f) * 2);
     if (q.tur === 'duvar') { const y = b * 0.62; c.fillStyle = 'rgba(255,40,70,.35)'; c.fillRect(p.x - b * 0.44, p.y - y, b * 0.88, y); c.strokeStyle = '#ff4058'; c.lineWidth = Math.max(1.5, 5 * p.o); c.strokeRect(p.x - b * 0.44, p.y - y, b * 0.88, y); c.beginPath(); c.moveTo(p.x - b * 0.2, p.y - y * 0.75); c.lineTo(p.x + b * 0.2, p.y - y * 0.25); c.moveTo(p.x + b * 0.2, p.y - y * 0.75); c.lineTo(p.x - b * 0.2, p.y - y * 0.25); c.stroke(); }
     else if (q.tur === 'cit') { const y = b * 0.2; c.fillStyle = '#ffb300'; c.fillRect(p.x - b * 0.45, p.y - y, b * 0.9, y * 0.55); c.fillStyle = '#1b1238'; for (let i = 0; i < 4; i++) c.fillRect(p.x - b * 0.4 + i * b * 0.22, p.y - y, b * 0.09, y * 0.55); c.fillStyle = '#ffb300'; c.fillRect(p.x - b * 0.42, p.y - y, b * 0.05, y); c.fillRect(p.x + b * 0.37, p.y - y, b * 0.05, y); }
-    else { const z = (q.hava ? 0.62 : 0.24) * b, k = b * 0.15 * (q.tur === 'guc' ? 1.5 : 1), y = p.y - z; c.fillStyle = q.tur === 'guc' ? '#ffe14d' : r2; c.globalAlpha *= 0.25; c.beginPath(); c.arc(p.x, y, k * 2, 0, 7); c.fill(); c.globalAlpha = Math.min(1, (2.6 - f) * 2); c.beginPath(); if (q.tur === 'guc') { c.moveTo(p.x + k * 0.2, y - k * 1.3); c.lineTo(p.x - k * 0.7, y + k * 0.2); c.lineTo(p.x, y + k * 0.2); c.lineTo(p.x - k * 0.2, y + k * 1.3); c.lineTo(p.x + k * 0.8, y - k * 0.3); c.lineTo(p.x + k * 0.1, y - k * 0.3); } else { const d = Math.abs(Math.cos(saat * 3 + q.v)) * 0.5 + 0.5; c.moveTo(p.x, y - k * 1.2); c.lineTo(p.x + k * d, y); c.lineTo(p.x, y + k * 1.2); c.lineTo(p.x - k * d, y); } c.closePath(); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, 2.5 * p.o); c.stroke(); }
+    else { const z = (q.hava ? 0.62 : 0.24) * b, k = b * 0.15 * (q.tur === 'guc' ? 1.5 : 1), y = p.y - z; c.fillStyle = q.tur === 'guc' || q.bonus ? '#ffe14d' : r2; c.globalAlpha *= 0.25; c.beginPath(); c.arc(p.x, y, k * 2, 0, 7); c.fill(); c.globalAlpha = Math.min(1, (2.6 - f) * 2); c.beginPath(); if (q.tur === 'guc') { c.moveTo(p.x + k * 0.2, y - k * 1.3); c.lineTo(p.x - k * 0.7, y + k * 0.2); c.lineTo(p.x, y + k * 0.2); c.lineTo(p.x - k * 0.2, y + k * 1.3); c.lineTo(p.x + k * 0.8, y - k * 0.3); c.lineTo(p.x + k * 0.1, y - k * 0.3); } else { const d = Math.abs(Math.cos(saat * 3 + q.v)) * 0.5 + 0.5; c.moveTo(p.x, y - k * 1.2); c.lineTo(p.x + k * d, y); c.lineTo(p.x, y + k * 1.2); c.lineTo(p.x - k * d, y); } c.closePath(); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = Math.max(1, 2.5 * p.o); c.stroke(); }
     c.globalAlpha = 1;
   }
   // Uçan kaykayda kulaklıklı kayakçı (arkadan)

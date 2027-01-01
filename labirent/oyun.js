@@ -20,14 +20,14 @@
   let saat = 0, parcalar = [], yazilar = [];
 
   const YENI = [
-    [T('🧊 Buzda bir kayaya çarpana kadar durmadan kayarsın.', '🧊 On ice you slide and slide. A rock stops you.'), T('🚪 Bütün yavruları kurtarınca iglunun kapısı açılır.', '🚪 Save all the babies. Then the igloo opens.'), T(`💡 Takılırsan İpucu düğmesi sıradaki önemli yeri parlatır, yolu sen bulursun. Her bölümde ${IPUCU.hak} hakkın var, her biri ${IPUCU.puan} puan götürür.`, `💡 Need help? Press Hint. It shows an important place. You have ${IPUCU.hak} hints. One hint costs ${IPUCU.puan} points.`)],
-    [T('↩️ Yanlış yere kaydıysan Geri al düğmesi bir önceki yerine döndürür.', '↩️ Wrong way? Press Undo to go back.')],
+    [T('🧊 Buzda bir kayaya çarpana kadar durmadan kayarsın.', '🧊 On ice you slide and slide. A rock stops you.'), T('🚪 Bütün yavruları kurtarınca iglunun kapısı açılır.', '🚪 Save all the babies. Then the igloo opens.'), T('🌀 Sihirli tünelin birinden girersen öbüründen çıkarsın!', '🌀 Go into one magic tunnel. Come out of the other one!')],
+    [T('↩️ Yanlış yere kaydıysan Geri al düğmesi bir önceki yerine döndürür.', '↩️ Wrong way? Press Undo to go back.'), T(`💡 Takılırsan İpucu düğmesi sıradaki önemli yeri parlatır, yolu sen bulursun. Her bölümde ${IPUCU.hak} hakkın var, her biri ${IPUCU.puan} puan götürür.`, `💡 Need help? Press Hint. It shows an important place. You have ${IPUCU.hak} hints. One hint costs ${IPUCU.puan} points.`)],
     [T('☃️ Yumuşak karın üstünde durursun. Yeni yollar açar!', '☃️ Soft snow stops you. Use it to find new ways!')],
     [T('🌊 Suya kayma, üşürsün!', '🌊 Don’t go into the water. It is very cold!')],
     [T('💔 İnce buzdan bir kez geçebilirsin. Sonra kırılır, altından su çıkar.', '💔 You can cross thin ice only one time. Then it breaks!')],
     [T('🔑 Kilitli kapıyı açmak için önce anahtarı al.', '🔑 First get the key. Then open the door.')],
     [T('💨 Rüzgâr seni ok yönüne çevirir.', '💨 The wind pushes you. Follow the arrows.')],
-    [T('🌀 Tünelin birinden girersen öbüründen çıkarsın, kaymaya da devam edersin.', '🌀 Go into one tunnel. Come out of the other one!')],
+    [T('🌀 Tüneller geri döndü! Çıkınca da kaymaya devam edersin, bunu kullan.', '🌀 The tunnels are back! You keep sliding when you come out. Use it!')],
     [T(`👣 ${ad('yeti')} devriye geziyor! Sen her kaydığında bir adım atar. Gideceği yer okla görünür, ona çarpma.`, `👣 ${ad('yeti')} is walking here! You move, then ${ad('yeti')} takes one step. The arrow shows where. Don’t touch!`)],
     [T(`🖤 Burası çok karanlık. ${ad('karamel')} burnuyla yalnızca yakınını aydınlatır.`, `🖤 It is very dark here. The nose of ${ad('karamel')} is your light.`)],
     [T('🌪️ Rüzgâr, anahtar ve devriye bir arada!', `🌪️ Wind, a key and ${ad('yeti')}, all together!`)],
