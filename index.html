@@ -27,16 +27,16 @@
   .ust .bosluk { flex: 1; }
   @media (max-width: 480px) { .ust .rozet { padding: 6px 10px; font-size: .95rem; } }
   .ust a { color: inherit; text-decoration: none; }
-  .marka { position: absolute; left: 0; right: 0; top: clamp(66px, 9vh, 92px); text-align: center; color: var(--baslik); }
+  .marka { position: absolute; left: 0; right: 0; top: clamp(58px, 7vh, 76px); text-align: center; color: var(--baslik); }
   /* Logo ortak/logo.js içinde çizilir */
-  .logo { --boy: min(13.2vw, 128px, 27vh); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 calc(var(--boy) * .02); margin: 0; line-height: 0; }
-  .logo span { display: flex; }
-  .logo svg { height: var(--boy); width: auto; overflow: visible; }
+  .logo { --boy: min(26.5vw, 190px, 30vh); display: flex; justify-content: center; align-items: center; gap: calc(var(--boy) * .03); margin: 0; line-height: 0; }
+  .logo img { width: auto; height: calc(var(--boy) * .9); border-radius: 24%; box-shadow: 0 6px 22px rgba(7, 11, 32, .45); }
+  .logo svg { height: var(--boy); width: auto; aspect-ratio: 540/224; overflow: visible; }
   .logo .h { animation: kon .5s calc(var(--n) * 45ms) backwards cubic-bezier(.3, 1.5, .6, 1); }
   @keyframes kon { from { translate: 0 -60px; opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .logo .h { animation: none; } }
-  @media (max-width: 620px) and (orientation: portrait) { .logo { --boy: min(23vw, 104px); flex-direction: column; align-items: center; } .logo span { margin-top: calc(var(--boy) * -.2); } .marka { top: 72px !important; } }
-  .marka p { display: inline-block; margin-top: 4px; padding: 5px 16px; border-radius: 14px; background: rgba(10, 20, 42, .72); color: #fff; font-size: clamp(1rem, 2.4vw, 1.3rem); font-weight: 800; }
+  @media (max-width: 620px) and (orientation: portrait) { .marka { top: 78px; } }
+  .marka p { display: inline-block; margin-top: 8px; padding: 5px 16px; border-radius: 14px; background: rgba(10, 20, 42, .72); color: #fff; font-size: clamp(1rem, 2.4vw, 1.3rem); font-weight: 800; }
   /* Oyun listesi: koyu zemin, her oyunun kendi rengi (--r1, --r2) */
   main { position: relative; margin-top: -26px; border-radius: 26px 26px 0 0; background: #0e1430; color: #eef2ff; padding: 28px max(16px, env(safe-area-inset-left)) 48px; }
   section { max-width: 980px; margin: 0 auto 30px; }
